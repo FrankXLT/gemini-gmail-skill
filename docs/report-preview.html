@@ -9,6 +9,9 @@
 <script>
 (function(){var d=document.documentElement,m=document.querySelector('meta[name="color-scheme"]'),v={white:1,paper:1,dark:1,"dark-paper":1},t=null;try{t=new URLSearchParams(location.search).get("theme")}catch(e){}if(!v[t]){var k=["oaw_theme_v99","quiet-ui-site-theme","gmail_skill_theme"];for(var i=0;i<k.length;i++){try{var s=localStorage.getItem(k[i]);if(v[s]){t=s;break}}catch(e){}}}t=v[t]?t:"white";d.setAttribute("data-theme",t);d.classList.remove("no-js");d.classList.add("js");if(m)m.setAttribute("content",(t==="dark"||t==="dark-paper")?"dark":"light")})();
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&amp;display=swap" rel="stylesheet" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="./assets/oaw_tokens.css">
 <link rel="stylesheet" href="./assets/oaw_topbar.css">
 <link rel="stylesheet" href="./assets/site.css">
@@ -36,13 +39,13 @@
             <svg class="oaw-pop-check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/agy-nexus-mcp/" rel="noopener noreferrer">
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Antigravity Nexus</span><span class="oaw-pop-row-sub">Steer Antigravity IDE &amp; track quota %</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Antigravity Nexus</span><span class="oaw-pop-row-sub">Per-chat Overwatch leases, 8-model quota &amp; Cross-Chat Relay Room</span></span>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/quiet-ui-skills/" rel="noopener noreferrer">
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">OAW Design System Skills</span><span class="oaw-pop-row-sub">4-theme tokens, SVG compilers &amp; layout checks</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Quiet User Interface Skills</span><span class="oaw-pop-row-sub">4-theme design system, SVG compilers &amp; DOM layout audits</span></span>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/mcp-adv-netutils/" rel="noopener noreferrer">
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Advanced Network Utils w/ MCP</span><span class="oaw-pop-row-sub">38 MCP tools &amp; 20 Network Studio views</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Advanced Network Utilities</span><span class="oaw-pop-row-sub">38-tool pure-Go MCP server, 20-view Network Studio &amp; 9-chapter docs</span></span>
           </a></li>
         </ul>
         <div class="oaw-pop-mobile-tabs">
@@ -73,7 +76,7 @@
       <div id="oawPillarPopover" class="oaw-popover oaw-pillar-popover" popover="auto" role="region" aria-label="Open Agentic Workbench pillars">
         <div class="oaw-pop-kicker">Open Agentic Workbench</div>
         <ul class="oaw-pop-list">
-          <li><a class="oaw-pop-row" href="https://www.oaworkbench.org/" rel="noopener noreferrer"><span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Home</span><span class="oaw-pop-row-sub">Open Agentic Workbench overview</span></span></a></li>
+          <li><a class="oaw-pop-row" href="https://oaworkbench.org/" rel="noopener noreferrer"><span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Home</span><span class="oaw-pop-row-sub">Open Agentic Workbench overview</span></span></a></li>
           <li><a class="oaw-pop-row" href="https://learn.oaworkbench.org/" rel="noopener noreferrer"><span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Learn</span><span class="oaw-pop-row-sub">Interactive engineering worlds</span></span></a></li>
           <li><a class="oaw-pop-row is-active" href="https://projects.oaworkbench.org/" rel="noopener noreferrer"><span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Projects</span><span class="oaw-pop-row-sub">Open-source developer tools</span></span><span class="oaw-pop-badge">Active</span></a></li>
           <li><a class="oaw-pop-row" href="https://research.oaworkbench.org/" rel="noopener noreferrer"><span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Research</span><span class="oaw-pop-row-sub">Long-form provenance studies</span></span><span class="oaw-pop-badge">Preview</span></a></li>
@@ -145,7 +148,7 @@
       <a href="./index.html">Overview</a> ·
       <a href="./how-it-works.html">How It Works</a> ·
       <a href="./report-preview.html">Report Preview</a> ·
-      <a href="https://www.oaworkbench.org/" rel="noopener noreferrer">OAW Home</a> ·
+      <a href="https://oaworkbench.org/" rel="noopener noreferrer">OAW Home</a> ·
       <a href="https://projects.oaworkbench.org/" rel="noopener noreferrer">OAW Projects</a> ·
       <a href="https://github.com/FrankXLT/gemini-gmail-skill" rel="noopener noreferrer">GitHub</a>
     </nav>
