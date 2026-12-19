@@ -1,0 +1,566 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frankxlt.github.io/gemini-gmail-skill/release/schemas/nexus-weekly-report.schema.json",
+  "title": "GeminiGmailSkillWeeklyReportPayload",
+  "description": "Decoupled JSON data contract for the v3.3 Trifecta Quiet UI Weekly Throughput & Steering Report.",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "release_date": "2026-12-18",
+  "license": "MIT",
+  "upstream_slug": "gemini-gmail-skill",
+  "type": "object",
+  "required": [
+    "version",
+    "schema_version",
+    "report_meta",
+    "horizons",
+    "tabs",
+    "weeks",
+    "domain_series",
+    "signal_series",
+    "labels",
+    "sankey",
+    "chord",
+    "steering_queue"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "schema_version": {
+      "type": "string",
+      "description": "Semver schema identifier (e.g. 1.0.0)."
+    },
+    "report_meta": {
+      "type": "object",
+      "required": [
+        "title",
+        "generated_at",
+        "default_horizon",
+        "all_time_categorized",
+        "active_filters",
+        "active_labels"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date"
+        },
+        "default_horizon": {
+          "type": "string",
+          "enum": [
+            "12w",
+            "30d",
+            "7d"
+          ]
+        },
+        "all_time_categorized": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_filters": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_labels": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "horizons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "week_start",
+          "after",
+          "before",
+          "range",
+          "gmail_query"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "week_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "after": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          },
+          "range": {
+            "type": "string"
+          },
+          "gmail_query": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "tabs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tab",
+          "id",
+          "color",
+          "stroke",
+          "uncat_color",
+          "uncat_stroke",
+          "total_7d",
+          "cat_7d",
+          "uncat_7d",
+          "uncat_12w",
+          "uncat_30d",
+          "gmail_query_7d"
+        ],
+        "properties": {
+          "tab": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "uncat_color": {
+            "type": "string"
+          },
+          "uncat_stroke": {
+            "type": "string"
+          },
+          "total_7d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "cat_7d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncat_7d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncat_12w": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncat_30d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gmail_query_7d": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "weeks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "key",
+          "label",
+          "after",
+          "before",
+          "has_full_census",
+          "uncat_total",
+          "uncat_by_tab",
+          "domains_by_tab",
+          "signals_by_tab",
+          "gmail_query_uncat",
+          "gmail_query_all"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "before": {
+            "type": "string"
+          },
+          "has_full_census": {
+            "type": "boolean"
+          },
+          "uncat_total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncat_by_tab": {
+            "type": "object"
+          },
+          "cat_total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cat_by_tab": {
+            "type": "object"
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "domains_by_tab": {
+            "type": "object"
+          },
+          "signals_by_tab": {
+            "type": "object"
+          },
+          "gmail_query_uncat": {
+            "type": "string"
+          },
+          "gmail_query_all": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "domain_series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "color",
+          "stroke",
+          "qterm"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "qterm": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "signal_series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "color",
+          "stroke",
+          "qterm"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "qterm": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "group",
+          "bg",
+          "dot",
+          "count_7d",
+          "by_tab_7d",
+          "all_time",
+          "gmail_query_all"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "bg": {
+            "type": "string"
+          },
+          "dot": {
+            "type": "string"
+          },
+          "count_7d": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "by_tab_7d": {
+            "type": "object"
+          },
+          "all_time": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "gmail_query_all": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sankey": {
+      "type": "object",
+      "required": [
+        "nodes",
+        "links"
+      ],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "label",
+              "column",
+              "color",
+              "stroke",
+              "gmail_query",
+              "sample_subjects"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "color": {
+                "type": "string"
+              },
+              "stroke": {
+                "type": "string"
+              },
+              "gmail_query": {
+                "type": "string"
+              },
+              "sample_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "source",
+              "target",
+              "value",
+              "gmail_query",
+              "sample_subjects",
+              "tab"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "gmail_query": {
+                "type": "string"
+              },
+              "sample_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "tab": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "chord": {
+      "type": "object",
+      "required": [
+        "categories",
+        "macros",
+        "pills",
+        "matrix"
+      ],
+      "properties": {
+        "categories": {
+          "type": "array"
+        },
+        "macros": {
+          "type": "array"
+        },
+        "pills": {
+          "type": "array"
+        },
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "macro",
+              "pill",
+              "count",
+              "tab_breakdown",
+              "sample_subjects"
+            ],
+            "properties": {
+              "macro": {
+                "type": "string"
+              },
+              "pill": {
+                "type": "string"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tab_breakdown": {
+                "type": "object"
+              },
+              "sample_subjects": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "steering_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rank",
+          "sender",
+          "domain",
+          "count",
+          "unit",
+          "tabs",
+          "proposed_primary",
+          "proposed_secondary",
+          "dot",
+          "bg",
+          "gmail_query",
+          "note",
+          "actions"
+        ],
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sender": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "unit": {
+            "type": "string"
+          },
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "proposed_primary": {
+            "type": "string"
+          },
+          "proposed_secondary": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "dot": {
+            "type": "string"
+          },
+          "bg": {
+            "type": "string"
+          },
+          "gmail_query": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/FrankXLT/gemini-gmail-skill/security/advisories/new
+    about: Report a security vulnerability, credential leak, or unsafe filter/skill behavior privately.

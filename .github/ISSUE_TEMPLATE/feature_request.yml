@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose an improvement or new capability for gemini-gmail-skill.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Zero-PII & Zero-Secrets Reminder:** Use `.example` domains and synthetic examples only. Do not include real email addresses, Sheet/Drive IDs, or credentials.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What workflow gap, friction point, or limitation are you trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_behavior
+    attributes:
+      label: Proposed Behavior
+      description: Describe the behavior, schema field, skill rule, or UI change you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What workarounds or alternative designs did you consider, and why are they less suitable?
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context
+      description: Related workflow IDs (WF-01..WF-04), safety constraints, or references.
+    validations:
+      required: false

@@ -1,0 +1,41 @@
+# Gmail Management Skill for Gemini Agent (v1.0.0)
+
+> Calm, human-in-the-loop Gmail organizer for Gemini agents combining Observing-mode triage against a 6-tab Google Sheet Ledger, a strictly read-only Quiet UI v3.3 Weekly Throughput & Steering Report (with Drive No-JS parity), 90-day promo probation & 3-part receipt trials, and a deterministic bin-packed native Gmail filter shard compiler (`<= 1,350` chars/shard).
+
+- **Live Website:** https://frankxlt.github.io/gemini-gmail-skill/
+- **Repository:** https://github.com/FrankXLT/gemini-gmail-skill
+- **Release Bundle:** `release/` (`release/manifest.json`, `v1.0.0`, Schema `1.0.0`)
+- **License:** MIT
+
+## 1. Quick Verification & Release Bundle
+
+The canonical, self-contained distribution directory for runtime skill loading and checksum parity is `release/`:
+
+- `release/manifest.json` — Official `v1.0.0` inventory, schema version (`1.0.0`), byte lengths, and SHA-256 digests (`skills/`, `schemas/`, `examples/`).
+
+Run all local integrity, zero-PII, unit test, schema, and Pages staging gates from the repository root:
+
+```bash
+python3 scripts/verify_manifest.py --strict --json
+python3 scripts/pii_scan.py --root . --json
+python3 -m unittest discover -s tests -v
+python3 scripts/stage_pages.py --out _site --check
+check-jsonschema --schemafile release/schemas/nexus-weekly-report.schema.json release/examples/sample-data.json
+```
+
+## 2. Core Skills & Contracts
+
+- [release/skills/nexus-email-triage.md](release/skills/nexus-email-triage.md): Observing-mode triage against the 6-tab ledger (`Labels`, `Rules`, `Expirations`, `History`, `Legacy_Migration`, `Sender_Hygiene`), 12 flat Tier B macro categories + 7 Tier A severity/utility pills + `Paperless/*`, `Auto-Starred` non-inbox reply rescue, `CATEGORY_PROMOTIONS` (`-is:starred`) false-positive `IMPORTANT` cleanup, and tab-based retention lifecycles.
+- [release/skills/nexus-filter-compiler.md](release/skills/nexus-filter-compiler.md): Deterministic bin-packed native Gmail filter shard compiler (`<= 1,350` chars OR-grouped; `~500–700` chars / `< 850` ceiling cross-clause), `older_than:30d` backtesting, all-time alias discovery (`in:anywhere`, `includeTrash=true`), sequential single-label shard creation, and `protected_do_not_delete` legacy hook guards.
+- [release/skills/nexus-inbox-hygiene.md](release/skills/nexus-inbox-hygiene.md): `Sender_Hygiene` read-only dry-run audits for the 3-part `Paperless/Candidate` receipt trial rubric (settled payment + itemized/PDF + masked payment/invoice ID; `summary_only` skipped) and 90-day zero-engagement promo probation (`orders == replies == opened == starred == genuine_important == 0`) with RFC 8058 `AUTOMATIC` vs. `eligible_trash_no_click` safety gating.
+- [release/skills/nexus-weekly-report.md](release/skills/nexus-weekly-report.md): Strictly read-only Quiet UI v3.3 Weekly Report generator with `<script type="application/json" id="nexus-report-data">`, literal UTF-8 `<title>`, 3 aligned stacked bar charts, zero-jitter Sankey & 3-sector Chord, Drive No-JS radio parity, and green Approve / blue Hold Steering Queue controls.
+- [release/schemas/nexus-weekly-report.schema.json](release/schemas/nexus-weekly-report.schema.json): Canonical Draft 2020-12 JSON Schema (`version: "1.0.0"`, `schema_version: "1.0.0"`) for weekly report payloads.
+- [release/examples/sample-data.json](release/examples/sample-data.json): 100% synthetic 12-week dataset using fictional `.example` domains only (zero PII).
+- [release/examples/example-report-v1.0.0.html](release/examples/example-report-v1.0.0.html): Pre-hydrated standalone Quiet UI v3.3 HTML report artifact matching the JSON Schema and example payload.
+
+## 3. Architecture & Workflows
+
+- [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md): System overview, 6-tab Google Sheet Ledger schema, Approve/Hold workflow, orthogonal color architecture, filter shard compiler rules, hygiene gates, and version comparison workflow.
+- [docs/WORKFLOWS.md](docs/WORKFLOWS.md): Operational contracts (`WF-01` Manifest Parity, `WF-02` Ledger & Observing Triage, `WF-03` Weekly Report & Steering Queue, `WF-04` Native Filter Compiler), Common Terms Glossary, and Pre-Release Gates.
+- [AGENTS.md](AGENTS.md): AI coding and runtime agent onboarding guide, verification commands, zero-PII/zero-secrets policy, and human-in-the-loop invariants.
+- [docs/index.html](docs/index.html), [docs/how-it-works.html](docs/how-it-works.html), [docs/report-preview.html](docs/report-preview.html): 4-theme OAW GitHub Pages preview portal staged via [scripts/stage_pages.py](scripts/stage_pages.py).

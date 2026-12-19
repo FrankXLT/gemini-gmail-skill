@@ -1,0 +1,74 @@
+{
+  "name": "Gmail Management Skill for Gemini Agent",
+  "slug": "gemini-gmail-skill",
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "release_date": "2026-12-18",
+  "license": "MIT",
+  "repository_target": "https://github.com/FrankXLT/gemini-gmail-skill (Pages: https://frankxlt.github.io/gemini-gmail-skill/)",
+  "files": [
+    {
+      "path": "skills/nexus-email-triage.md",
+      "type": "skill",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "ee6093a5cd828972d29e2ca0bb4c1de233d5e1151a4eabee1f3f8709906be301",
+      "bytes": 7313,
+      "description": "Orthogonal triage, Observing mode, Auto-Starred rescue, false-positive IMPORTANT cleanup, and tab lifecycles."
+    },
+    {
+      "path": "skills/nexus-filter-compiler.md",
+      "type": "skill",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "597665b859f5f64fd6a1c5ff3bcea21a61ea686bce09d58ada586c42ba522044",
+      "bytes": 3682,
+      "description": "Deterministic bin-packed native Gmail filter shard compiler (<1,350 chars/shard) with backtest and AST guards."
+    },
+    {
+      "path": "skills/nexus-inbox-hygiene.md",
+      "type": "skill",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "727a014fc486229e5a141ec561619b773d518ddc3bc614786b440fd6a07b0aee",
+      "bytes": 3413,
+      "description": "3-part Paperless/Candidate receipt trial rubric and 90-day promo probation / RFC 8058 safe unsubscribe gate."
+    },
+    {
+      "path": "skills/nexus-weekly-report.md",
+      "type": "skill",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "b0f568c4e57be7f99fa7670eb092b1c2202e923d35fba6670e3c18d24424c13a",
+      "bytes": 2379,
+      "description": "Dual-mode Quiet UI weekly report generator (Canvas + Drive No-JS parity) and JSON data contract."
+    },
+    {
+      "path": "schemas/nexus-weekly-report.schema.json",
+      "type": "schema",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "2bf93aeef1b1cc26fdc568128385c90c026730cddd51298baca6f457ed6e708b",
+      "bytes": 12286,
+      "description": "JSON Schema (Draft 2020-12) for the v3.3 Trifecta Quiet UI Weekly Throughput & Steering Report."
+    },
+    {
+      "path": "examples/sample-data.json",
+      "type": "sample_data",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "e25982eab794382b78bb9da6b749d673fed5ad11d44c4a43ecdf50c38a61ed52",
+      "bytes": 95299,
+      "description": "100% anonymized synthetic 12-week dataset using fictional .example domains."
+    },
+    {
+      "path": "examples/example-report-v1.0.0.html",
+      "type": "example_report",
+      "version": "1.0.0",
+      "release_date": "2026-12-18",
+      "sha256": "c44e2290653a2c05cf3db5facc834c24a298784efbad8fd32200a4f0d7e25e29",
+      "bytes": 422484,
+      "description": "Pre-hydrated standalone Quiet UI v3.3 example report with UTF-8 title, Drive No-JS parity, 3 stacked bar charts, Sankey, 3-sector Chord, and green Approve / blue Hold buttons."
+    }
+  ]
+}

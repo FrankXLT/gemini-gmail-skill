@@ -1,0 +1,3989 @@
+{
+  "version": "1.0.0",
+  "schema_version": "1.0.0",
+  "report_meta": {
+    "title": "Gemini Gmail Skill \u00b7 Weekly Throughput Report (Sample)",
+    "generated_at": "2026-12-18",
+    "default_horizon": "12w",
+    "all_time_categorized": 18420,
+    "active_filters": 142,
+    "active_labels": 24
+  },
+  "horizons": [
+    {
+      "id": "12w",
+      "label": "12w",
+      "week_start": 0,
+      "after": "2026/09/26",
+      "before": "2026/12/19",
+      "range": "Sep 26 \u2013 Dec 18, 2026",
+      "gmail_query": "has:nouserlabels -in:sent -in:chat after:2026/09/26 before:2026/12/19"
+    },
+    {
+      "id": "30d",
+      "label": "30d",
+      "week_start": 8,
+      "after": "2026/11/21",
+      "before": "2026/12/19",
+      "range": "Nov 21 \u2013 Dec 18, 2026",
+      "gmail_query": "has:nouserlabels -in:sent -in:chat after:2026/11/21 before:2026/12/19"
+    },
+    {
+      "id": "7d",
+      "label": "7d",
+      "week_start": 11,
+      "after": "2026/12/12",
+      "before": "2026/12/19",
+      "range": "Dec 12 \u2013 Dec 18, 2026",
+      "gmail_query": "-in:sent -in:chat after:2026/12/12 before:2026/12/19"
+    }
+  ],
+  "tabs": [
+    {
+      "tab": "Promotions",
+      "id": "promotions",
+      "color": "#334155",
+      "stroke": "#1e293b",
+      "uncat_color": "#d97706",
+      "uncat_stroke": "#b45309",
+      "total_7d": 297,
+      "cat_7d": 294,
+      "uncat_7d": 3,
+      "uncat_12w": 658,
+      "uncat_30d": 52,
+      "gmail_query_7d": "category:promotions after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+    },
+    {
+      "tab": "Updates",
+      "id": "updates",
+      "color": "#1e40af",
+      "stroke": "#1e3a8a",
+      "uncat_color": "#f59e0b",
+      "uncat_stroke": "#b45309",
+      "total_7d": 163,
+      "cat_7d": 161,
+      "uncat_7d": 2,
+      "uncat_12w": 125,
+      "uncat_30d": 14,
+      "gmail_query_7d": "category:updates after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+    },
+    {
+      "tab": "Social",
+      "id": "social",
+      "color": "#0f766e",
+      "stroke": "#115e59",
+      "uncat_color": "#ea580c",
+      "uncat_stroke": "#9a3412",
+      "total_7d": 38,
+      "cat_7d": 37,
+      "uncat_7d": 1,
+      "uncat_12w": 95,
+      "uncat_30d": 10,
+      "gmail_query_7d": "category:social after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+    },
+    {
+      "tab": "Forums",
+      "id": "forums",
+      "color": "#6d28d9",
+      "stroke": "#5b21b6",
+      "uncat_color": "#c026d3",
+      "uncat_stroke": "#86198f",
+      "total_7d": 16,
+      "cat_7d": 16,
+      "uncat_7d": 0,
+      "uncat_12w": 19,
+      "uncat_30d": 1,
+      "gmail_query_7d": "category:forums after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+    },
+    {
+      "tab": "Primary",
+      "id": "primary",
+      "color": "#065f46",
+      "stroke": "#064e3b",
+      "uncat_color": "#dc2626",
+      "uncat_stroke": "#991b1b",
+      "total_7d": 26,
+      "cat_7d": 26,
+      "uncat_7d": 0,
+      "uncat_12w": 44,
+      "uncat_30d": 4,
+      "gmail_query_7d": "category:primary after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+    }
+  ],
+  "weeks": [
+    {
+      "index": 0,
+      "key": "2026-09-26",
+      "label": "Sep 26\u2013Oct 2",
+      "after": "2026/09/26",
+      "before": "2026/10/03",
+      "has_full_census": false,
+      "uncat_total": 171,
+      "uncat_by_tab": {
+        "Promotions": 118,
+        "Updates": 22,
+        "Social": 18,
+        "Forums": 4,
+        "Primary": 9
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 26,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 3,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/09/26 before:2026/10/03",
+      "gmail_query_all": "-in:sent -in:chat after:2026/09/26 before:2026/10/03"
+    },
+    {
+      "index": 1,
+      "key": "2026-10-03",
+      "label": "Oct 3\u20139",
+      "after": "2026/10/03",
+      "before": "2026/10/10",
+      "has_full_census": false,
+      "uncat_total": 148,
+      "uncat_by_tab": {
+        "Promotions": 104,
+        "Updates": 19,
+        "Social": 15,
+        "Forums": 3,
+        "Primary": 7
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/10/03 before:2026/10/10",
+      "gmail_query_all": "-in:sent -in:chat after:2026/10/03 before:2026/10/10"
+    },
+    {
+      "index": 2,
+      "key": "2026-10-10",
+      "label": "Oct 10\u201316",
+      "after": "2026/10/10",
+      "before": "2026/10/17",
+      "has_full_census": false,
+      "uncat_total": 135,
+      "uncat_by_tab": {
+        "Promotions": 96,
+        "Updates": 17,
+        "Social": 13,
+        "Forums": 3,
+        "Primary": 6
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 32,
+          "Updates": 16,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/10/10 before:2026/10/17",
+      "gmail_query_all": "-in:sent -in:chat after:2026/10/10 before:2026/10/17"
+    },
+    {
+      "index": 3,
+      "key": "2026-10-17",
+      "label": "Oct 17\u201323",
+      "after": "2026/10/17",
+      "before": "2026/10/24",
+      "has_full_census": false,
+      "uncat_total": 121,
+      "uncat_by_tab": {
+        "Promotions": 88,
+        "Updates": 15,
+        "Social": 11,
+        "Forums": 2,
+        "Primary": 5
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 26,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 3,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/10/17 before:2026/10/24",
+      "gmail_query_all": "-in:sent -in:chat after:2026/10/17 before:2026/10/24"
+    },
+    {
+      "index": 4,
+      "key": "2026-10-24",
+      "label": "Oct 24\u201330",
+      "after": "2026/10/24",
+      "before": "2026/10/31",
+      "has_full_census": false,
+      "uncat_total": 100,
+      "uncat_by_tab": {
+        "Promotions": 72,
+        "Updates": 13,
+        "Social": 9,
+        "Forums": 2,
+        "Primary": 4
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/10/24 before:2026/10/31",
+      "gmail_query_all": "-in:sent -in:chat after:2026/10/24 before:2026/10/31"
+    },
+    {
+      "index": 5,
+      "key": "2026-10-31",
+      "label": "Oct 31\u2013Nov 6",
+      "after": "2026/10/31",
+      "before": "2026/11/07",
+      "has_full_census": false,
+      "uncat_total": 79,
+      "uncat_by_tab": {
+        "Promotions": 54,
+        "Updates": 11,
+        "Social": 8,
+        "Forums": 2,
+        "Primary": 4
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 32,
+          "Updates": 16,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/10/31 before:2026/11/07",
+      "gmail_query_all": "-in:sent -in:chat after:2026/10/31 before:2026/11/07"
+    },
+    {
+      "index": 6,
+      "key": "2026-11-07",
+      "label": "Nov 7\u201313",
+      "after": "2026/11/07",
+      "before": "2026/11/14",
+      "has_full_census": false,
+      "uncat_total": 59,
+      "uncat_by_tab": {
+        "Promotions": 41,
+        "Updates": 8,
+        "Social": 6,
+        "Forums": 1,
+        "Primary": 3
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 26,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 3,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/11/07 before:2026/11/14",
+      "gmail_query_all": "-in:sent -in:chat after:2026/11/07 before:2026/11/14"
+    },
+    {
+      "index": 7,
+      "key": "2026-11-14",
+      "label": "Nov 14\u201320",
+      "after": "2026/11/14",
+      "before": "2026/11/21",
+      "has_full_census": false,
+      "uncat_total": 47,
+      "uncat_by_tab": {
+        "Promotions": 33,
+        "Updates": 6,
+        "Social": 5,
+        "Forums": 1,
+        "Primary": 2
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/11/14 before:2026/11/21",
+      "gmail_query_all": "-in:sent -in:chat after:2026/11/14 before:2026/11/21"
+    },
+    {
+      "index": 8,
+      "key": "2026-11-21",
+      "label": "Nov 21\u201327",
+      "after": "2026/11/21",
+      "before": "2026/11/28",
+      "has_full_census": false,
+      "uncat_total": 36,
+      "uncat_by_tab": {
+        "Promotions": 24,
+        "Updates": 5,
+        "Social": 4,
+        "Forums": 1,
+        "Primary": 2
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 32,
+          "Updates": 16,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/11/21 before:2026/11/28",
+      "gmail_query_all": "-in:sent -in:chat after:2026/11/21 before:2026/11/28"
+    },
+    {
+      "index": 9,
+      "key": "2026-11-28",
+      "label": "Nov 28\u2013Dec 4",
+      "after": "2026/11/28",
+      "before": "2026/12/05",
+      "has_full_census": false,
+      "uncat_total": 24,
+      "uncat_by_tab": {
+        "Promotions": 16,
+        "Updates": 4,
+        "Social": 3,
+        "Forums": 0,
+        "Primary": 1
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 26,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 3,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/11/28 before:2026/12/05",
+      "gmail_query_all": "-in:sent -in:chat after:2026/11/28 before:2026/12/05"
+    },
+    {
+      "index": 10,
+      "key": "2026-12-05",
+      "label": "Dec 5\u201311",
+      "after": "2026/12/05",
+      "before": "2026/12/12",
+      "has_full_census": false,
+      "uncat_total": 15,
+      "uncat_by_tab": {
+        "Promotions": 9,
+        "Updates": 3,
+        "Social": 2,
+        "Forums": 0,
+        "Primary": 1
+      },
+      "cat_total": null,
+      "cat_by_tab": {
+        "Promotions": 0,
+        "Updates": 0,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "total": null,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 28,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 13,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/12/05 before:2026/12/12",
+      "gmail_query_all": "-in:sent -in:chat after:2026/12/05 before:2026/12/12"
+    },
+    {
+      "index": 11,
+      "key": "2026-12-12",
+      "label": "Dec 12\u201318",
+      "after": "2026/12/12",
+      "before": "2026/12/19",
+      "has_full_census": true,
+      "uncat_total": 6,
+      "uncat_by_tab": {
+        "Promotions": 3,
+        "Updates": 2,
+        "Social": 1,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "cat_total": 534,
+      "cat_by_tab": {
+        "Promotions": 294,
+        "Updates": 161,
+        "Social": 37,
+        "Forums": 16,
+        "Primary": 26
+      },
+      "total": 540,
+      "domains_by_tab": {
+        "Shopping & Retail": {
+          "Promotions": 32,
+          "Updates": 16,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Dining & Entertainment": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Finance & Insurance": {
+          "Promotions": 0,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Personal & Family": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "Technology & Software": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Work & Career": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Education": {
+          "Promotions": 1,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "News & Media": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Home & Utilities": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Health & Wellness": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "Travel & Transit": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "Government & Civic": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "signals_by_tab": {
+        "Digest": {
+          "Promotions": 20,
+          "Updates": 10,
+          "Social": 2,
+          "Forums": 1,
+          "Primary": 0
+        },
+        "Action-Event": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Action-Reminder": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "Orders": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "IMPORTANT": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Action-Review": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Security": {
+          "Promotions": 0,
+          "Updates": 4,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "STARRED": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 4
+        },
+        "Paperless/Email": {
+          "Promotions": 0,
+          "Updates": 2,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        }
+      },
+      "gmail_query_uncat": "has:nouserlabels -in:sent -in:chat after:2026/12/12 before:2026/12/19",
+      "gmail_query_all": "-in:sent -in:chat after:2026/12/12 before:2026/12/19"
+    }
+  ],
+  "domain_series": [
+    {
+      "name": "Shopping & Retail",
+      "color": "#e3d7ff",
+      "stroke": "#8b66db",
+      "qterm": "label:\"Shopping & Retail\""
+    },
+    {
+      "name": "Dining & Entertainment",
+      "color": "#83334c",
+      "stroke": "#83334c",
+      "qterm": "label:\"Dining & Entertainment\""
+    },
+    {
+      "name": "Finance & Insurance",
+      "color": "#076239",
+      "stroke": "#076239",
+      "qterm": "label:\"Finance & Insurance\""
+    },
+    {
+      "name": "Personal & Family",
+      "color": "#f691b2",
+      "stroke": "#cc4b76",
+      "qterm": "label:\"Personal & Family\""
+    },
+    {
+      "name": "Technology & Software",
+      "color": "#4a86e8",
+      "stroke": "#2d68c8",
+      "qterm": "label:\"Technology & Software\""
+    },
+    {
+      "name": "Work & Career",
+      "color": "#1c4587",
+      "stroke": "#1c4587",
+      "qterm": "label:\"Work & Career\""
+    },
+    {
+      "name": "Education",
+      "color": "#b3efd3",
+      "stroke": "#289c66",
+      "qterm": "label:\"Education\""
+    },
+    {
+      "name": "News & Media",
+      "color": "#a479e2",
+      "stroke": "#7d4ec4",
+      "qterm": "label:\"News & Media\""
+    },
+    {
+      "name": "Home & Utilities",
+      "color": "#16a765",
+      "stroke": "#16a765",
+      "qterm": "label:\"Home & Utilities\""
+    },
+    {
+      "name": "Health & Wellness",
+      "color": "#43d692",
+      "stroke": "#15995c",
+      "qterm": "label:\"Health & Wellness\""
+    },
+    {
+      "name": "Travel & Transit",
+      "color": "#b6cff5",
+      "stroke": "#3b73c9",
+      "qterm": "label:\"Travel & Transit\""
+    },
+    {
+      "name": "Government & Civic",
+      "color": "#41236d",
+      "stroke": "#41236d",
+      "qterm": "label:\"Government & Civic\""
+    }
+  ],
+  "signal_series": [
+    {
+      "name": "Digest",
+      "color": "#cccccc",
+      "stroke": "#737373",
+      "qterm": "label:Digest"
+    },
+    {
+      "name": "Action-Event",
+      "color": "#fad165",
+      "stroke": "#b88e14",
+      "qterm": "label:Action-Event"
+    },
+    {
+      "name": "Action-Reminder",
+      "color": "#ffad47",
+      "stroke": "#c77712",
+      "qterm": "label:Action-Reminder"
+    },
+    {
+      "name": "Orders",
+      "color": "#7a4706",
+      "stroke": "#5c3504",
+      "qterm": "label:Orders"
+    },
+    {
+      "name": "IMPORTANT",
+      "color": "#d97706",
+      "stroke": "#b45309",
+      "qterm": "is:important"
+    },
+    {
+      "name": "Action-Review",
+      "color": "#fb4c2f",
+      "stroke": "#d9381e",
+      "qterm": "label:Action-Review"
+    },
+    {
+      "name": "Security",
+      "color": "#822111",
+      "stroke": "#64190d",
+      "qterm": "label:Security"
+    },
+    {
+      "name": "STARRED",
+      "color": "#0f766e",
+      "stroke": "#0d5f59",
+      "qterm": "is:starred"
+    },
+    {
+      "name": "Paperless/Email",
+      "color": "#2da2bb",
+      "stroke": "#1d7e94",
+      "qterm": "(label:\"Paperless/Email\" OR label:\"Paperless/Attachment\" OR label:\"Paperless/Complete\")"
+    }
+  ],
+  "labels": [
+    {
+      "name": "Shopping & Retail",
+      "group": "Macro",
+      "bg": "#e3d7ff",
+      "dot": "#8b66db",
+      "count_7d": 48,
+      "by_tab_7d": {
+        "Promotions": 32,
+        "Updates": 16,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 1200,
+      "gmail_query_all": "label:\"Shopping & Retail\""
+    },
+    {
+      "name": "Dining & Entertainment",
+      "group": "Macro",
+      "bg": "#83334c",
+      "dot": "#83334c",
+      "count_7d": 45,
+      "by_tab_7d": {
+        "Promotions": 30,
+        "Updates": 15,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 1125,
+      "gmail_query_all": "label:\"Dining & Entertainment\""
+    },
+    {
+      "name": "Finance & Insurance",
+      "group": "Macro",
+      "bg": "#076239",
+      "dot": "#076239",
+      "count_7d": 14,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 14,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 1050,
+      "gmail_query_all": "label:\"Finance & Insurance\""
+    },
+    {
+      "name": "Personal & Family",
+      "group": "Macro",
+      "bg": "#f691b2",
+      "dot": "#cc4b76",
+      "count_7d": 11,
+      "by_tab_7d": {
+        "Promotions": 1,
+        "Updates": 1,
+        "Social": 4,
+        "Forums": 0,
+        "Primary": 5
+      },
+      "all_time": 975,
+      "gmail_query_all": "label:\"Personal & Family\""
+    },
+    {
+      "name": "Technology & Software",
+      "group": "Macro",
+      "bg": "#4a86e8",
+      "dot": "#2d68c8",
+      "count_7d": 15,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 12,
+        "Social": 0,
+        "Forums": 3,
+        "Primary": 0
+      },
+      "all_time": 900,
+      "gmail_query_all": "label:\"Technology & Software\""
+    },
+    {
+      "name": "Work & Career",
+      "group": "Macro",
+      "bg": "#1c4587",
+      "dot": "#1c4587",
+      "count_7d": 13,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 11,
+        "Social": 2,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 825,
+      "gmail_query_all": "label:\"Work & Career\""
+    },
+    {
+      "name": "Education",
+      "group": "Macro",
+      "bg": "#b3efd3",
+      "dot": "#289c66",
+      "count_7d": 13,
+      "by_tab_7d": {
+        "Promotions": 1,
+        "Updates": 10,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 2
+      },
+      "all_time": 750,
+      "gmail_query_all": "label:\"Education\""
+    },
+    {
+      "name": "News & Media",
+      "group": "Macro",
+      "bg": "#a479e2",
+      "dot": "#7d4ec4",
+      "count_7d": 9,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 9,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 675,
+      "gmail_query_all": "label:\"News & Media\""
+    },
+    {
+      "name": "Home & Utilities",
+      "group": "Macro",
+      "bg": "#16a765",
+      "dot": "#16a765",
+      "count_7d": 8,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 8,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 600,
+      "gmail_query_all": "label:\"Home & Utilities\""
+    },
+    {
+      "name": "Health & Wellness",
+      "group": "Macro",
+      "bg": "#43d692",
+      "dot": "#15995c",
+      "count_7d": 10,
+      "by_tab_7d": {
+        "Promotions": 1,
+        "Updates": 7,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 2
+      },
+      "all_time": 525,
+      "gmail_query_all": "label:\"Health & Wellness\""
+    },
+    {
+      "name": "Travel & Transit",
+      "group": "Macro",
+      "bg": "#b6cff5",
+      "dot": "#3b73c9",
+      "count_7d": 9,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 6,
+        "Social": 0,
+        "Forums": 3,
+        "Primary": 0
+      },
+      "all_time": 450,
+      "gmail_query_all": "label:\"Travel & Transit\""
+    },
+    {
+      "name": "Government & Civic",
+      "group": "Macro",
+      "bg": "#41236d",
+      "dot": "#41236d",
+      "count_7d": 5,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 5,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 375,
+      "gmail_query_all": "label:\"Government & Civic\""
+    },
+    {
+      "name": "Digest",
+      "group": "Purpose",
+      "bg": "#cccccc",
+      "dot": "#737373",
+      "count_7d": 33,
+      "by_tab_7d": {
+        "Promotions": 20,
+        "Updates": 10,
+        "Social": 2,
+        "Forums": 1,
+        "Primary": 0
+      },
+      "all_time": 640,
+      "gmail_query_all": "label:Digest"
+    },
+    {
+      "name": "Action-Event",
+      "group": "Purpose",
+      "bg": "#fad165",
+      "dot": "#b88e14",
+      "count_7d": 11,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 9,
+        "Social": 2,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 585,
+      "gmail_query_all": "label:Action-Event"
+    },
+    {
+      "name": "Action-Reminder",
+      "group": "Purpose",
+      "bg": "#ffad47",
+      "dot": "#c77712",
+      "count_7d": 8,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 8,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 530,
+      "gmail_query_all": "label:Action-Reminder"
+    },
+    {
+      "name": "Orders",
+      "group": "Purpose",
+      "bg": "#7a4706",
+      "dot": "#5c3504",
+      "count_7d": 8,
+      "by_tab_7d": {
+        "Promotions": 1,
+        "Updates": 7,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 475,
+      "gmail_query_all": "label:Orders"
+    },
+    {
+      "name": "Action-Review",
+      "group": "Purpose",
+      "bg": "#fb4c2f",
+      "dot": "#d9381e",
+      "count_7d": 9,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 5,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 4
+      },
+      "all_time": 365,
+      "gmail_query_all": "label:Action-Review"
+    },
+    {
+      "name": "Security",
+      "group": "Purpose",
+      "bg": "#822111",
+      "dot": "#64190d",
+      "count_7d": 4,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 4,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 310,
+      "gmail_query_all": "label:Security"
+    },
+    {
+      "name": "Paperless/Email",
+      "group": "Ingestion",
+      "bg": "#2da2bb",
+      "dot": "#1d7e94",
+      "count_7d": 2,
+      "by_tab_7d": {
+        "Promotions": 0,
+        "Updates": 2,
+        "Social": 0,
+        "Forums": 0,
+        "Primary": 0
+      },
+      "all_time": 200,
+      "gmail_query_all": "(label:\"Paperless/Email\" OR label:\"Paperless/Attachment\" OR label:\"Paperless/Complete\")"
+    }
+  ],
+  "sankey": {
+    "nodes": [
+      {
+        "id": "d_retail",
+        "label": "shop.example \u00b7 catalog.example",
+        "column": 0,
+        "color": "#e3d7ff",
+        "stroke": "#8b66db",
+        "gmail_query": "(from:shop.example OR from:catalog.example)",
+        "sample_subjects": [
+          "Weekend home goods sale",
+          "Winter clearance preview"
+        ]
+      },
+      {
+        "id": "d_orders",
+        "label": "orders.market.example \u00b7 parcel.example",
+        "column": 0,
+        "color": "#7a4706",
+        "stroke": "#5c3504",
+        "gmail_query": "(from:orders.market.example OR from:parcel.example)",
+        "sample_subjects": [
+          "Order confirmation #10482",
+          "Package out for delivery"
+        ]
+      },
+      {
+        "id": "d_dine",
+        "label": "bistro.example \u00b7 stream.example",
+        "column": 0,
+        "color": "#83334c",
+        "stroke": "#83334c",
+        "gmail_query": "(from:bistro.example OR from:stream.example)",
+        "sample_subjects": [
+          "Table reservation confirmed",
+          "New episode available"
+        ]
+      },
+      {
+        "id": "d_fin",
+        "label": "bank.example \u00b7 card.example",
+        "column": 0,
+        "color": "#076239",
+        "stroke": "#076239",
+        "gmail_query": "(from:bank.example OR from:card.example)",
+        "sample_subjects": [
+          "Monthly statement ready",
+          "Direct deposit posted"
+        ]
+      },
+      {
+        "id": "d_tech",
+        "label": "git.example \u00b7 cloud.example",
+        "column": 0,
+        "color": "#4a86e8",
+        "stroke": "#2d68c8",
+        "gmail_query": "(from:git.example OR from:cloud.example)",
+        "sample_subjects": [
+          "CI workflow failed on main",
+          "Monthly usage summary"
+        ]
+      },
+      {
+        "id": "d_fam",
+        "label": "family.example \u00b7 neighbors.example",
+        "column": 0,
+        "color": "#f691b2",
+        "stroke": "#cc4b76",
+        "gmail_query": "(from:family.example OR from:neighbors.example)",
+        "sample_subjects": [
+          "Dinner plans this Sunday",
+          "Block newsletter"
+        ]
+      },
+      {
+        "id": "d_news",
+        "label": "daily.example \u00b7 civic.example",
+        "column": 0,
+        "color": "#a479e2",
+        "stroke": "#7d4ec4",
+        "gmail_query": "(from:daily.example OR from:civic.example)",
+        "sample_subjects": [
+          "Morning briefing",
+          "Quarterly tax reminder"
+        ]
+      },
+      {
+        "id": "d_new",
+        "label": "newstore.example \u00b7 relay.example",
+        "column": 0,
+        "color": "#d97706",
+        "stroke": "#b45309",
+        "gmail_query": "has:nouserlabels newer_than:7d",
+        "sample_subjects": [
+          "Welcome to rewards",
+          "Your receipt summary"
+        ]
+      },
+      {
+        "id": "t_promo",
+        "label": "Promotions",
+        "column": 1,
+        "color": "#334155",
+        "stroke": "#1e293b",
+        "gmail_query": "category:promotions",
+        "sample_subjects": [
+          "Promotional circulars"
+        ]
+      },
+      {
+        "id": "t_updates",
+        "label": "Updates",
+        "column": 1,
+        "color": "#1e40af",
+        "stroke": "#1e3a8a",
+        "gmail_query": "category:updates",
+        "sample_subjects": [
+          "Statements & receipts"
+        ]
+      },
+      {
+        "id": "t_social",
+        "label": "Social",
+        "column": 1,
+        "color": "#0f766e",
+        "stroke": "#115e59",
+        "gmail_query": "category:social",
+        "sample_subjects": [
+          "Community notifications"
+        ]
+      },
+      {
+        "id": "t_forums",
+        "label": "Forums",
+        "column": 1,
+        "color": "#6d28d9",
+        "stroke": "#5b21b6",
+        "gmail_query": "category:forums",
+        "sample_subjects": [
+          "Mailing list digests"
+        ]
+      },
+      {
+        "id": "t_primary",
+        "label": "Primary",
+        "column": 1,
+        "color": "#065f46",
+        "stroke": "#064e3b",
+        "gmail_query": "category:primary",
+        "sample_subjects": [
+          "Direct correspondence"
+        ]
+      },
+      {
+        "id": "m_shop",
+        "label": "Shopping & Retail",
+        "column": 2,
+        "color": "#e3d7ff",
+        "stroke": "#8b66db",
+        "gmail_query": "label:\"Shopping & Retail\"",
+        "sample_subjects": [
+          "Store promos & deliveries"
+        ]
+      },
+      {
+        "id": "m_dine",
+        "label": "Dining & Entertainment",
+        "column": 2,
+        "color": "#83334c",
+        "stroke": "#83334c",
+        "gmail_query": "label:\"Dining & Entertainment\"",
+        "sample_subjects": [
+          "Dining & streaming"
+        ]
+      },
+      {
+        "id": "m_fin",
+        "label": "Finance & Insurance",
+        "column": 2,
+        "color": "#076239",
+        "stroke": "#076239",
+        "gmail_query": "label:\"Finance & Insurance\"",
+        "sample_subjects": [
+          "Bank statements"
+        ]
+      },
+      {
+        "id": "m_tech",
+        "label": "Technology & Software",
+        "column": 2,
+        "color": "#4a86e8",
+        "stroke": "#2d68c8",
+        "gmail_query": "label:\"Technology & Software\"",
+        "sample_subjects": [
+          "Alerts & repos"
+        ]
+      },
+      {
+        "id": "m_pers",
+        "label": "Personal & Family",
+        "column": 2,
+        "color": "#f691b2",
+        "stroke": "#cc4b76",
+        "gmail_query": "label:\"Personal & Family\"",
+        "sample_subjects": [
+          "Personal notes"
+        ]
+      },
+      {
+        "id": "m_news",
+        "label": "News & Media",
+        "column": 2,
+        "color": "#a479e2",
+        "stroke": "#7d4ec4",
+        "gmail_query": "label:\"News & Media\"",
+        "sample_subjects": [
+          "Daily newsletters"
+        ]
+      },
+      {
+        "id": "m_gov",
+        "label": "Government & Civic",
+        "column": 2,
+        "color": "#41236d",
+        "stroke": "#41236d",
+        "gmail_query": "label:\"Government & Civic\"",
+        "sample_subjects": [
+          "Civic notices"
+        ]
+      },
+      {
+        "id": "m_uncat",
+        "label": "Uncategorized",
+        "column": 2,
+        "color": "#d97706",
+        "stroke": "#b45309",
+        "gmail_query": "has:nouserlabels",
+        "sample_subjects": [
+          "Awaiting approval"
+        ]
+      },
+      {
+        "id": "o_promo",
+        "label": "Promotions Routed",
+        "column": 3,
+        "color": "#64748b",
+        "stroke": "#475569",
+        "gmail_query": "category:promotions -has:nouserlabels",
+        "sample_subjects": [
+          "Auto-tagged promo"
+        ]
+      },
+      {
+        "id": "o_keep",
+        "label": "Transactional Keep",
+        "column": 3,
+        "color": "#076239",
+        "stroke": "#054428",
+        "gmail_query": "label:Orders OR label:Paperless/Email",
+        "sample_subjects": [
+          "Receipts & records"
+        ]
+      },
+      {
+        "id": "o_digest",
+        "label": "Digest",
+        "column": 3,
+        "color": "#cccccc",
+        "stroke": "#737373",
+        "gmail_query": "label:Digest",
+        "sample_subjects": [
+          "Newsletter digests"
+        ]
+      },
+      {
+        "id": "o_prot",
+        "label": "Protected Signals",
+        "column": 3,
+        "color": "#0f766e",
+        "stroke": "#0d5f59",
+        "gmail_query": "is:starred OR is:important",
+        "sample_subjects": [
+          "Preserved flags"
+        ]
+      },
+      {
+        "id": "o_review",
+        "label": "Action-Review Only",
+        "column": 3,
+        "color": "#fb4c2f",
+        "stroke": "#d9381e",
+        "gmail_query": "label:Action-Review",
+        "sample_subjects": [
+          "Needs attention"
+        ]
+      },
+      {
+        "id": "o_steer",
+        "label": "Steering Queue",
+        "column": 3,
+        "color": "#d97706",
+        "stroke": "#b45309",
+        "gmail_query": "has:nouserlabels newer_than:7d",
+        "sample_subjects": [
+          "Pending decision"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "source": "d_retail",
+        "target": "t_promo",
+        "value": 165,
+        "tab": "Promotions",
+        "gmail_query": "from:shop.example category:promotions",
+        "sample_subjects": [
+          "Seasonal sale"
+        ]
+      },
+      {
+        "source": "d_orders",
+        "target": "t_updates",
+        "value": 54,
+        "tab": "Updates",
+        "gmail_query": "from:orders.market.example category:updates",
+        "sample_subjects": [
+          "Order #10482 shipped"
+        ]
+      },
+      {
+        "source": "d_dine",
+        "target": "t_promo",
+        "value": 82,
+        "tab": "Promotions",
+        "gmail_query": "from:bistro.example category:promotions",
+        "sample_subjects": [
+          "Weekly menu"
+        ]
+      },
+      {
+        "source": "d_dine",
+        "target": "t_updates",
+        "value": 24,
+        "tab": "Updates",
+        "gmail_query": "from:stream.example category:updates",
+        "sample_subjects": [
+          "Billing receipt"
+        ]
+      },
+      {
+        "source": "d_fin",
+        "target": "t_updates",
+        "value": 42,
+        "tab": "Updates",
+        "gmail_query": "from:bank.example category:updates",
+        "sample_subjects": [
+          "Statement ready"
+        ]
+      },
+      {
+        "source": "d_tech",
+        "target": "t_updates",
+        "value": 34,
+        "tab": "Updates",
+        "gmail_query": "from:git.example category:updates",
+        "sample_subjects": [
+          "CI notification"
+        ]
+      },
+      {
+        "source": "d_tech",
+        "target": "t_forums",
+        "value": 14,
+        "tab": "Forums",
+        "gmail_query": "from:git.example category:forums",
+        "sample_subjects": [
+          "Release thread"
+        ]
+      },
+      {
+        "source": "d_fam",
+        "target": "t_primary",
+        "value": 28,
+        "tab": "Primary",
+        "gmail_query": "from:family.example category:primary",
+        "sample_subjects": [
+          "Sunday dinner"
+        ]
+      },
+      {
+        "source": "d_fam",
+        "target": "t_social",
+        "value": 32,
+        "tab": "Social",
+        "gmail_query": "from:neighbors.example category:social",
+        "sample_subjects": [
+          "Community post"
+        ]
+      },
+      {
+        "source": "d_news",
+        "target": "t_promo",
+        "value": 48,
+        "tab": "Promotions",
+        "gmail_query": "from:daily.example category:promotions",
+        "sample_subjects": [
+          "Morning digest"
+        ]
+      },
+      {
+        "source": "d_news",
+        "target": "t_updates",
+        "value": 11,
+        "tab": "Updates",
+        "gmail_query": "from:civic.example category:updates",
+        "sample_subjects": [
+          "Civic bulletin"
+        ]
+      },
+      {
+        "source": "d_new",
+        "target": "t_promo",
+        "value": 3,
+        "tab": "Promotions",
+        "gmail_query": "has:nouserlabels category:promotions",
+        "sample_subjects": [
+          "Rewards welcome"
+        ]
+      },
+      {
+        "source": "d_new",
+        "target": "t_updates",
+        "value": 2,
+        "tab": "Updates",
+        "gmail_query": "has:nouserlabels category:updates",
+        "sample_subjects": [
+          "Receipt summary"
+        ]
+      },
+      {
+        "source": "d_new",
+        "target": "t_social",
+        "value": 1,
+        "tab": "Social",
+        "gmail_query": "has:nouserlabels category:social",
+        "sample_subjects": [
+          "New invite"
+        ]
+      },
+      {
+        "source": "t_promo",
+        "target": "m_shop",
+        "value": 165,
+        "tab": "Promotions",
+        "gmail_query": "category:promotions label:\"Shopping & Retail\"",
+        "sample_subjects": [
+          "Retail promo"
+        ]
+      },
+      {
+        "source": "t_promo",
+        "target": "m_dine",
+        "value": 82,
+        "tab": "Promotions",
+        "gmail_query": "category:promotions label:\"Dining & Entertainment\"",
+        "sample_subjects": [
+          "Dining promo"
+        ]
+      },
+      {
+        "source": "t_promo",
+        "target": "m_news",
+        "value": 48,
+        "tab": "Promotions",
+        "gmail_query": "category:promotions label:\"News & Media\"",
+        "sample_subjects": [
+          "Newsletter"
+        ]
+      },
+      {
+        "source": "t_promo",
+        "target": "m_uncat",
+        "value": 3,
+        "tab": "Promotions",
+        "gmail_query": "category:promotions has:nouserlabels",
+        "sample_subjects": [
+          "Unknown promo"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_shop",
+        "value": 54,
+        "tab": "Updates",
+        "gmail_query": "category:updates label:\"Shopping & Retail\"",
+        "sample_subjects": [
+          "Order updates"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_dine",
+        "value": 24,
+        "tab": "Updates",
+        "gmail_query": "category:updates label:\"Dining & Entertainment\"",
+        "sample_subjects": [
+          "Streaming billing"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_fin",
+        "value": 42,
+        "tab": "Updates",
+        "gmail_query": "category:updates label:\"Finance & Insurance\"",
+        "sample_subjects": [
+          "Bank alerts"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_tech",
+        "value": 34,
+        "tab": "Updates",
+        "gmail_query": "category:updates label:\"Technology & Software\"",
+        "sample_subjects": [
+          "Cloud alerts"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_gov",
+        "value": 11,
+        "tab": "Updates",
+        "gmail_query": "category:updates label:\"Government & Civic\"",
+        "sample_subjects": [
+          "Civic updates"
+        ]
+      },
+      {
+        "source": "t_updates",
+        "target": "m_uncat",
+        "value": 2,
+        "tab": "Updates",
+        "gmail_query": "category:updates has:nouserlabels",
+        "sample_subjects": [
+          "Unknown update"
+        ]
+      },
+      {
+        "source": "t_social",
+        "target": "m_pers",
+        "value": 32,
+        "tab": "Social",
+        "gmail_query": "category:social label:\"Personal & Family\"",
+        "sample_subjects": [
+          "Social digest"
+        ]
+      },
+      {
+        "source": "t_social",
+        "target": "m_uncat",
+        "value": 1,
+        "tab": "Social",
+        "gmail_query": "category:social has:nouserlabels",
+        "sample_subjects": [
+          "Unknown social"
+        ]
+      },
+      {
+        "source": "t_forums",
+        "target": "m_tech",
+        "value": 14,
+        "tab": "Forums",
+        "gmail_query": "category:forums label:\"Technology & Software\"",
+        "sample_subjects": [
+          "Forum digest"
+        ]
+      },
+      {
+        "source": "t_primary",
+        "target": "m_pers",
+        "value": 28,
+        "tab": "Primary",
+        "gmail_query": "category:primary label:\"Personal & Family\"",
+        "sample_subjects": [
+          "Family reply"
+        ]
+      },
+      {
+        "source": "m_shop",
+        "target": "o_promo",
+        "value": 165,
+        "tab": "Promotions",
+        "gmail_query": "label:\"Shopping & Retail\" category:promotions",
+        "sample_subjects": [
+          "Promos routed"
+        ]
+      },
+      {
+        "source": "m_shop",
+        "target": "o_keep",
+        "value": 54,
+        "tab": "Updates",
+        "gmail_query": "label:\"Shopping & Retail\" label:Orders",
+        "sample_subjects": [
+          "Receipts kept"
+        ]
+      },
+      {
+        "source": "m_dine",
+        "target": "o_promo",
+        "value": 82,
+        "tab": "Promotions",
+        "gmail_query": "label:\"Dining & Entertainment\" category:promotions",
+        "sample_subjects": [
+          "Promos routed"
+        ]
+      },
+      {
+        "source": "m_dine",
+        "target": "o_keep",
+        "value": 24,
+        "tab": "Updates",
+        "gmail_query": "label:\"Dining & Entertainment\" label:Orders",
+        "sample_subjects": [
+          "Billing kept"
+        ]
+      },
+      {
+        "source": "m_fin",
+        "target": "o_keep",
+        "value": 32,
+        "tab": "Updates",
+        "gmail_query": "label:\"Finance & Insurance\" label:Paperless/Email",
+        "sample_subjects": [
+          "Statements kept"
+        ]
+      },
+      {
+        "source": "m_fin",
+        "target": "o_prot",
+        "value": 10,
+        "tab": "Updates",
+        "gmail_query": "label:\"Finance & Insurance\" is:important",
+        "sample_subjects": [
+          "Important alerts"
+        ]
+      },
+      {
+        "source": "m_tech",
+        "target": "o_review",
+        "value": 12,
+        "tab": "Updates",
+        "gmail_query": "label:\"Technology & Software\" label:Action-Review",
+        "sample_subjects": [
+          "CI failures"
+        ]
+      },
+      {
+        "source": "m_tech",
+        "target": "o_digest",
+        "value": 36,
+        "tab": "Forums",
+        "gmail_query": "label:\"Technology & Software\" label:Digest",
+        "sample_subjects": [
+          "Tech digests"
+        ]
+      },
+      {
+        "source": "m_news",
+        "target": "o_digest",
+        "value": 48,
+        "tab": "Promotions",
+        "gmail_query": "label:\"News & Media\" label:Digest",
+        "sample_subjects": [
+          "Daily news"
+        ]
+      },
+      {
+        "source": "m_gov",
+        "target": "o_keep",
+        "value": 11,
+        "tab": "Updates",
+        "gmail_query": "label:\"Government & Civic\"",
+        "sample_subjects": [
+          "Civic records"
+        ]
+      },
+      {
+        "source": "m_pers",
+        "target": "o_prot",
+        "value": 28,
+        "tab": "Primary",
+        "gmail_query": "label:\"Personal & Family\" is:starred",
+        "sample_subjects": [
+          "Protected family mail"
+        ]
+      },
+      {
+        "source": "m_pers",
+        "target": "o_digest",
+        "value": 32,
+        "tab": "Social",
+        "gmail_query": "label:\"Personal & Family\" category:social",
+        "sample_subjects": [
+          "Neighborhood digest"
+        ]
+      },
+      {
+        "source": "m_uncat",
+        "target": "o_steer",
+        "value": 6,
+        "tab": "Updates",
+        "gmail_query": "has:nouserlabels newer_than:7d",
+        "sample_subjects": [
+          "Steering queue"
+        ]
+      }
+    ]
+  },
+  "chord": {
+    "categories": [
+      {
+        "name": "Promotions",
+        "color": "#334155",
+        "stroke": "#1e293b",
+        "total_7d": 297,
+        "cat_7d": 294,
+        "share_pct": 55.0,
+        "gmail_query": "category:promotions after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+      },
+      {
+        "name": "Updates",
+        "color": "#1e40af",
+        "stroke": "#1e3a8a",
+        "total_7d": 163,
+        "cat_7d": 161,
+        "share_pct": 30.2,
+        "gmail_query": "category:updates after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+      },
+      {
+        "name": "Social",
+        "color": "#0f766e",
+        "stroke": "#115e59",
+        "total_7d": 38,
+        "cat_7d": 37,
+        "share_pct": 7.0,
+        "gmail_query": "category:social after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+      },
+      {
+        "name": "Forums",
+        "color": "#6d28d9",
+        "stroke": "#5b21b6",
+        "total_7d": 16,
+        "cat_7d": 16,
+        "share_pct": 3.0,
+        "gmail_query": "category:forums after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+      },
+      {
+        "name": "Primary",
+        "color": "#065f46",
+        "stroke": "#064e3b",
+        "total_7d": 26,
+        "cat_7d": 26,
+        "share_pct": 4.8,
+        "gmail_query": "category:primary after:2026/12/12 before:2026/12/19 -in:sent -in:chat"
+      }
+    ],
+    "macros": [
+      {
+        "name": "Shopping & Retail",
+        "color": "#e3d7ff",
+        "stroke": "#8b66db",
+        "count_7d": 48,
+        "share_pct": 24.0,
+        "by_tab": {
+          "Promotions": 32,
+          "Updates": 16,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Shopping & Retail\""
+      },
+      {
+        "name": "Dining & Entertainment",
+        "color": "#83334c",
+        "stroke": "#83334c",
+        "count_7d": 45,
+        "share_pct": 22.5,
+        "by_tab": {
+          "Promotions": 30,
+          "Updates": 15,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Dining & Entertainment\""
+      },
+      {
+        "name": "Finance & Insurance",
+        "color": "#076239",
+        "stroke": "#076239",
+        "count_7d": 14,
+        "share_pct": 7.0,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 14,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Finance & Insurance\""
+      },
+      {
+        "name": "Personal & Family",
+        "color": "#f691b2",
+        "stroke": "#cc4b76",
+        "count_7d": 11,
+        "share_pct": 5.5,
+        "by_tab": {
+          "Promotions": 1,
+          "Updates": 1,
+          "Social": 4,
+          "Forums": 0,
+          "Primary": 5
+        },
+        "gmail_query": "label:\"Personal & Family\""
+      },
+      {
+        "name": "Technology & Software",
+        "color": "#4a86e8",
+        "stroke": "#2d68c8",
+        "count_7d": 15,
+        "share_pct": 7.5,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 12,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Technology & Software\""
+      },
+      {
+        "name": "Work & Career",
+        "color": "#1c4587",
+        "stroke": "#1c4587",
+        "count_7d": 13,
+        "share_pct": 6.5,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 11,
+          "Social": 2,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Work & Career\""
+      },
+      {
+        "name": "Education",
+        "color": "#b3efd3",
+        "stroke": "#289c66",
+        "count_7d": 13,
+        "share_pct": 6.5,
+        "by_tab": {
+          "Promotions": 1,
+          "Updates": 10,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "gmail_query": "label:\"Education\""
+      },
+      {
+        "name": "News & Media",
+        "color": "#a479e2",
+        "stroke": "#7d4ec4",
+        "count_7d": 9,
+        "share_pct": 4.5,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 9,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"News & Media\""
+      },
+      {
+        "name": "Home & Utilities",
+        "color": "#16a765",
+        "stroke": "#16a765",
+        "count_7d": 8,
+        "share_pct": 4.0,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 8,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Home & Utilities\""
+      },
+      {
+        "name": "Health & Wellness",
+        "color": "#43d692",
+        "stroke": "#15995c",
+        "count_7d": 10,
+        "share_pct": 5.0,
+        "by_tab": {
+          "Promotions": 1,
+          "Updates": 7,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 2
+        },
+        "gmail_query": "label:\"Health & Wellness\""
+      },
+      {
+        "name": "Travel & Transit",
+        "color": "#b6cff5",
+        "stroke": "#3b73c9",
+        "count_7d": 9,
+        "share_pct": 4.5,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 6,
+          "Social": 0,
+          "Forums": 3,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Travel & Transit\""
+      },
+      {
+        "name": "Government & Civic",
+        "color": "#41236d",
+        "stroke": "#41236d",
+        "count_7d": 5,
+        "share_pct": 2.5,
+        "by_tab": {
+          "Promotions": 0,
+          "Updates": 5,
+          "Social": 0,
+          "Forums": 0,
+          "Primary": 0
+        },
+        "gmail_query": "label:\"Government & Civic\""
+      }
+    ],
+    "pills": [
+      {
+        "name": "Digest",
+        "color": "#cccccc",
+        "stroke": "#737373",
+        "qterm": "label:Digest"
+      },
+      {
+        "name": "Action-Event",
+        "color": "#fad165",
+        "stroke": "#b88e14",
+        "qterm": "label:Action-Event"
+      },
+      {
+        "name": "Action-Reminder",
+        "color": "#ffad47",
+        "stroke": "#c77712",
+        "qterm": "label:Action-Reminder"
+      },
+      {
+        "name": "Orders",
+        "color": "#7a4706",
+        "stroke": "#5c3504",
+        "qterm": "label:Orders"
+      },
+      {
+        "name": "IMPORTANT",
+        "color": "#d97706",
+        "stroke": "#b45309",
+        "qterm": "is:important"
+      },
+      {
+        "name": "Action-Review",
+        "color": "#fb4c2f",
+        "stroke": "#d9381e",
+        "qterm": "label:Action-Review"
+      },
+      {
+        "name": "Security",
+        "color": "#822111",
+        "stroke": "#64190d",
+        "qterm": "label:Security"
+      },
+      {
+        "name": "STARRED",
+        "color": "#0f766e",
+        "stroke": "#0d5f59",
+        "qterm": "is:starred"
+      },
+      {
+        "name": "Paperless/Email",
+        "color": "#2da2bb",
+        "stroke": "#1d7e94",
+        "qterm": "(label:\"Paperless/Email\" OR label:\"Paperless/Attachment\" OR label:\"Paperless/Complete\")"
+      }
+    ],
+    "matrix": [
+      {
+        "macro": "Shopping & Retail",
+        "pill": "Orders",
+        "count": 54,
+        "tab_breakdown": {
+          "Updates": 50,
+          "Promotions": 4
+        },
+        "sample_subjects": [
+          "Order #10482 confirmation"
+        ]
+      },
+      {
+        "macro": "Shopping & Retail",
+        "pill": "Digest",
+        "count": 48,
+        "tab_breakdown": {
+          "Promotions": 48
+        },
+        "sample_subjects": [
+          "Weekly circular"
+        ]
+      },
+      {
+        "macro": "Dining & Entertainment",
+        "pill": "Orders",
+        "count": 24,
+        "tab_breakdown": {
+          "Updates": 24
+        },
+        "sample_subjects": [
+          "Streaming receipt"
+        ]
+      },
+      {
+        "macro": "Dining & Entertainment",
+        "pill": "Action-Event",
+        "count": 8,
+        "tab_breakdown": {
+          "Updates": 8
+        },
+        "sample_subjects": [
+          "Reservation reminder"
+        ]
+      },
+      {
+        "macro": "Finance & Insurance",
+        "pill": "Paperless/Email",
+        "count": 22,
+        "tab_breakdown": {
+          "Updates": 22
+        },
+        "sample_subjects": [
+          "Monthly statement PDF"
+        ]
+      },
+      {
+        "macro": "Finance & Insurance",
+        "pill": "IMPORTANT",
+        "count": 10,
+        "tab_breakdown": {
+          "Updates": 10
+        },
+        "sample_subjects": [
+          "Deposit alert"
+        ]
+      },
+      {
+        "macro": "Finance & Insurance",
+        "pill": "Security",
+        "count": 4,
+        "tab_breakdown": {
+          "Updates": 4
+        },
+        "sample_subjects": [
+          "New sign-in alert"
+        ]
+      },
+      {
+        "macro": "Technology & Software",
+        "pill": "Action-Review",
+        "count": 12,
+        "tab_breakdown": {
+          "Updates": 12
+        },
+        "sample_subjects": [
+          "Build failed on main"
+        ]
+      },
+      {
+        "macro": "Technology & Software",
+        "pill": "Digest",
+        "count": 36,
+        "tab_breakdown": {
+          "Forums": 14,
+          "Updates": 22
+        },
+        "sample_subjects": [
+          "Release notes digest"
+        ]
+      },
+      {
+        "macro": "News & Media",
+        "pill": "Digest",
+        "count": 48,
+        "tab_breakdown": {
+          "Promotions": 48
+        },
+        "sample_subjects": [
+          "Morning briefing"
+        ]
+      },
+      {
+        "macro": "Personal & Family",
+        "pill": "STARRED",
+        "count": 28,
+        "tab_breakdown": {
+          "Primary": 28
+        },
+        "sample_subjects": [
+          "Family reply"
+        ]
+      },
+      {
+        "macro": "Personal & Family",
+        "pill": "Action-Event",
+        "count": 6,
+        "tab_breakdown": {
+          "Primary": 6
+        },
+        "sample_subjects": [
+          "Weekend invite"
+        ]
+      },
+      {
+        "macro": "Government & Civic",
+        "pill": "Action-Reminder",
+        "count": 5,
+        "tab_breakdown": {
+          "Updates": 5
+        },
+        "sample_subjects": [
+          "Filing deadline reminder"
+        ]
+      },
+      {
+        "macro": "Home & Utilities",
+        "pill": "Paperless/Email",
+        "count": 6,
+        "tab_breakdown": {
+          "Updates": 6
+        },
+        "sample_subjects": [
+          "Utility bill ready"
+        ]
+      },
+      {
+        "macro": "Health & Wellness",
+        "pill": "Action-Reminder",
+        "count": 4,
+        "tab_breakdown": {
+          "Updates": 4
+        },
+        "sample_subjects": [
+          "Appointment reminder"
+        ]
+      },
+      {
+        "macro": "Travel & Transit",
+        "pill": "Action-Event",
+        "count": 7,
+        "tab_breakdown": {
+          "Updates": 7
+        },
+        "sample_subjects": [
+          "Itinerary confirmation"
+        ]
+      }
+    ]
+  },
+  "steering_queue": [
+    {
+      "rank": 1,
+      "sender": "New Bistro Marketplace",
+      "domain": "orders.newbistro.example",
+      "count": 3,
+      "unit": "threads",
+      "tabs": [
+        "Updates"
+      ],
+      "proposed_primary": "Dining & Entertainment",
+      "proposed_secondary": [
+        "Orders"
+      ],
+      "dot": "#83334c",
+      "bg": "#83334c",
+      "gmail_query": "from:orders.newbistro.example",
+      "note": "Recurring itemized pickup receipts with card last-4; approve to route into Dining & Entertainment + Orders and queue for Paperless/Candidate trial.",
+      "actions": [
+        "Approve",
+        "Hold"
+      ]
+    },
+    {
+      "rank": 2,
+      "sender": "Regional Civic Portal",
+      "domain": "notices.civic.example",
+      "count": 2,
+      "unit": "threads",
+      "tabs": [
+        "Updates"
+      ],
+      "proposed_primary": "Government & Civic",
+      "proposed_secondary": [
+        "Digest"
+      ],
+      "dot": "#41236d",
+      "bg": "#41236d",
+      "gmail_query": "from:notices.civic.example",
+      "note": "Quarterly public meeting and service bulletin updates; zero promotional links detected.",
+      "actions": [
+        "Approve",
+        "Hold"
+      ]
+    },
+    {
+      "rank": 3,
+      "sender": "Autumn Catalog Outlet",
+      "domain": "promo.autumncatalog.example",
+      "count": 14,
+      "unit": "threads (90d)",
+      "tabs": [
+        "Promotions"
+      ],
+      "proposed_primary": "Unsubscribe + Trash",
+      "proposed_secondary": [
+        "eligible_unsub_trash"
+      ],
+      "dot": "#059669",
+      "bg": "#ecfdf5",
+      "gmail_query": "from:promo.autumncatalog.example category:promotions",
+      "note": "90+ day zero-engagement promo sender (0 orders, 0 replies, 0 opens, 0 stars across parent domain); RFC 8058 AUTOMATIC unsubscribe verified.",
+      "actions": [
+        "Approve",
+        "Hold"
+      ]
+    },
+    {
+      "rank": 4,
+      "sender": "Flash Deals Relay",
+      "domain": "mail.flashdeals-relay.example",
+      "count": 11,
+      "unit": "threads (90d)",
+      "tabs": [
+        "Promotions"
+      ],
+      "proposed_primary": "Route to Trash (No Click)",
+      "proposed_secondary": [
+        "eligible_trash_no_click"
+      ],
+      "dot": "#dc2626",
+      "bg": "#fef2f2",
+      "gmail_query": "from:mail.flashdeals-relay.example",
+      "note": "90+ day zero-engagement affiliate mailer with MANUAL-only web unsubscribe link; recommend silent filter-to-Trash without clicking links.",
+      "actions": [
+        "Approve",
+        "Hold"
+      ]
+    },
+    {
+      "rank": 5,
+      "sender": "Neighborhood Bike Club",
+      "domain": "list.bikeclub.example",
+      "count": 4,
+      "unit": "threads",
+      "tabs": [
+        "Social",
+        "Primary"
+      ],
+      "proposed_primary": "Personal & Family",
+      "proposed_secondary": [
+        "Split-Tab",
+        "Action-Event"
+      ],
+      "dot": "#f691b2",
+      "bg": "#f691b2",
+      "gmail_query": "from:list.bikeclub.example",
+      "note": "Split-tab thread: route ride announcements to Personal & Family + Action-Event while preserving calendar invites in Primary.",
+      "actions": [
+        "Approve",
+        "Hold"
+      ]
+    }
+  ]
+}

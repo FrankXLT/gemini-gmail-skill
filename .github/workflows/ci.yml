@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify release manifest
+        run: python3 scripts/verify_manifest.py --strict --json
+
+      - name: Scan repository for PII and secrets
+        run: python3 scripts/pii_scan.py --root . --json
+
+      - name: Validate sample data against JSON Schema
+        run: |
+          python3 -m pip install --no-cache-dir check-jsonschema==0.40.0
+          check-jsonschema --schemafile release/schemas/nexus-weekly-report.schema.json release/examples/sample-data.json
+
+      - name: Stage and verify GitHub Pages site
+        run: python3 scripts/stage_pages.py --out _site --check
