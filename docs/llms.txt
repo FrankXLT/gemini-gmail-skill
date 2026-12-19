@@ -1,8 +1,8 @@
 # Gmail Management Skill for Gemini Agent (v1.0.0)
 
-> Calm, human-in-the-loop Gmail organizer for Gemini agents combining Observing-mode triage against a 6-tab Google Sheet Ledger, a strictly read-only Quiet UI v3.3 Weekly Throughput & Steering Report (with Drive No-JS parity), 90-day promo probation & 3-part receipt trials, and a deterministic bin-packed native Gmail filter shard compiler (`<= 1,350` chars/shard).
+> Built for Gemini Agent: 4 drop-in Markdown skills (not an IDE plugin, MCP server, or local CLI app) for calm, human-in-the-loop Gmail organization combining Observing-mode triage against a 6-tab Google Sheet Ledger, a strictly read-only Quiet UI v3.3 Weekly Throughput & Steering Report (with Drive No-JS parity), 90-day promo probation & 3-part receipt trials, and a deterministic bin-packed native Gmail filter shard compiler (`<= 1,350` chars/shard).
 
-- **Live Website:** https://frankxlt.github.io/gemini-gmail-skill/
+- **Live Website:** https://projects.oaworkbench.org/gemini-gmail-skill/
 - **Repository:** https://github.com/FrankXLT/gemini-gmail-skill
 - **Release Bundle:** `release/` (`release/manifest.json`, `v1.0.0`, Schema `1.0.0`)
 - **License:** MIT
@@ -36,6 +36,6 @@ check-jsonschema --schemafile release/schemas/nexus-weekly-report.schema.json re
 ## 3. Architecture & Workflows
 
 - [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md): System overview, 6-tab Google Sheet Ledger schema, Approve/Hold workflow, orthogonal color architecture, filter shard compiler rules, hygiene gates, and version comparison workflow.
-- [docs/WORKFLOWS.md](docs/WORKFLOWS.md): Operational contracts (`WF-01` Manifest Parity, `WF-02` Ledger & Observing Triage, `WF-03` Weekly Report & Steering Queue, `WF-04` Native Filter Compiler), Common Terms Glossary, and Pre-Release Gates.
-- [AGENTS.md](AGENTS.md): AI coding and runtime agent onboarding guide, verification commands, zero-PII/zero-secrets policy, and human-in-the-loop invariants.
-- [docs/index.html](docs/index.html), [docs/how-it-works.html](docs/how-it-works.html), [docs/report-preview.html](docs/report-preview.html): 4-theme OAW GitHub Pages preview portal staged via [scripts/stage_pages.py](scripts/stage_pages.py).
+- [WORKFLOWS.md](WORKFLOWS.md): Operational contracts (`WF-01` Manifest Parity, `WF-02` Ledger & Observing Triage, `WF-03` Weekly Report & Steering Queue, `WF-04` Native Filter Compiler), Common Terms Glossary, and Pre-Release Gates.
+- [AGENTS.md](https://github.com/FrankXLT/gemini-gmail-skill/blob/main/AGENTS.md): AI coding and runtime agent onboarding guide, verification commands, zero-PII/zero-secrets policy, and human-in-the-loop invariants.
+- [index.html](index.html) (`/`), [demo/](demo/) (`/demo/`), [docs/](docs/) (`/docs/`, 6-chapter Docs Hub: `#gemini-setup-guide`, `#schedules-observing`, `#hygiene-trials`, `#decisions`, `#glossary`, `#reference-index`), [search-index.json](search-index.json) (plus [assets/oaw_search.css](assets/oaw_search.css), [assets/oaw_search.js](assets/oaw_search.js), [assets/docs.css](assets/docs.css), [assets/docs.js](assets/docs.js), and redirect stubs [how-it-works.html](how-it-works.html), [report-preview.html](report-preview.html)): 4-theme OAW GitHub Pages portal with global search staged via [scripts/stage_pages.py](https://github.com/FrankXLT/gemini-gmail-skill/blob/main/scripts/stage_pages.py).

@@ -2,11 +2,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-v1.0.0-brightgreen.svg)](release/manifest.json)
-[![Pages Live Hub](https://img.shields.io/badge/Live%20Hub-GitHub%20Pages-0ea5e9.svg)](https://frankxlt.github.io/gemini-gmail-skill/)
+[![Built for Gemini Agent](https://img.shields.io/badge/Built%20for-Gemini%20Agent-4285F4.svg)](#get-started-in-gemini-four-steps)
+[![Live Hub](https://img.shields.io/badge/Live%20Hub-OAW%20Projects-0ea5e9.svg)](https://projects.oaworkbench.org/gemini-gmail-skill/)
 [![OAW Projects](https://img.shields.io/badge/OAW-Projects-6366f1.svg)](https://projects.oaworkbench.org/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-FrankXLT-ea4aaa.svg)](https://github.com/sponsors/FrankXLT)
 
-**A calm, human-in-the-loop Gmail organizer for Gemini agents.** Keep your inbox tidy with simple top-level labels, a clear weekly summary, and fast built-in Gmail filters—without ever letting an AI delete emails behind your back.
+**Built for Gemini Agent — 4 drop-in Markdown skills for calm, human-in-the-loop Gmail organization.** Not an IDE plugin, MCP server, or local CLI app: these files run directly inside Gemini with **Gmail** and a private **6-tab Google Sheet Ledger** in Google Drive—without ever letting an AI delete emails behind your back.
 
 ---
 
@@ -18,30 +19,49 @@ Gmail Management Skill solves this by putting **you** in the driver's seat. Your
 
 ---
 
-## How It Works (Four Simple Steps)
+## Get Started in Gemini (Four Steps)
 
-1. **Watch safely first** — Your agent scans incoming mail without altering unknown senders or deleting messages. It rescues genuine human replies that landed out of sight, removes mistaken "Important" stars from pure store ads, and notes recurring senders in a shared Google Sheet.
-2. **Review a calm weekly summary** — Once a week, you open a clean, read-only HTML report ([view live sample](release/examples/example-report-v1.0.0.html)) showing where your mail went, along with a simple queue featuring green **Approve** and blue **Hold** buttons and direct **Open in Gmail** links.
-3. **Turn approved choices into fast built-in Gmail rules** — Only the suggestions you approve are compiled into native Gmail filters that sort routine mail automatically at delivery time, using zero AI tokens afterward.
-4. **Check that your local files match the release** — Before updating or sharing skills, run a one-line integrity check to confirm your local copy matches the official `v1.0.0` release checksums.
+No Python install or command line is required to use the skills—everything lives in four modular Markdown files inside [`release/skills/`](release/skills/).
+
+1. **Drop the 4 modular skill files into Gemini** — Add all four files from [`release/skills/`](release/skills/) to your Gemini setup:
+   - [`nexus-email-triage.md`](release/skills/nexus-email-triage.md) — Observing-mode triage, `Auto-Starred` reply rescue, and flat top-level labels
+   - [`nexus-inbox-hygiene.md`](release/skills/nexus-inbox-hygiene.md) — 3-part `Paperless/Candidate` receipt trials and 90-day promo probation
+   - [`nexus-weekly-report.md`](release/skills/nexus-weekly-report.md) — Read-only Canvas / HTML weekly report and Steering Queue ([view live sample](release/examples/example-report-v1.0.0.html))
+   - [`nexus-filter-compiler.md`](release/skills/nexus-filter-compiler.md) — Bin-packed native Gmail filter shard compiler (`<= 1,350` chars/shard)
+2. **Connect Gmail and your private Google Sheet Ledger** — Connect **Gmail** and a private **6-tab Google Sheet Ledger** in **Google Drive**. This depersonalized design keeps your messages and rules strictly inside your own account.
+3. **Run the two recurring schedules** — Turn on **Nightly Observing Backfill** (watch-only classification and reply rescue) and **Weekly Read-Only Report** (calm trend digest and pending suggestions).
+4. **Review and steer with Approve or Hold** — Open the weekly **Canvas / HTML report**, check each item with **Open in Gmail** links, click green **Approve** or blue **Hold**, and share the decision bar back in chat.
 
 ---
 
-## Quickstart for Humans & AI Agents
+## Privacy & Depersonalized Example Data
 
-Everything needed to install or run the skill lives inside **`release/`**, the single clean distribution folder:
+This repository, [`release/examples/sample-data.json`](release/examples/sample-data.json), and the interactive example report use fictional **`.example`** domains only. There are **zero** real email addresses, private domains, Google Drive/Sheet IDs, or personal mailbox counts anywhere in the project. When you run the skills inside Gemini, your inbox data stays in your own Gmail and Google Drive account—nothing is sent to a third-party server.
 
-- [`release/manifest.json`](release/manifest.json) — Official `v1.0.0` inventory, file versions, and SHA-256 checksums.
-- [`release/skills/*.md`](release/skills/) — The four modular Gemini skills (`nexus-email-triage.md`, `nexus-inbox-hygiene.md`, `nexus-weekly-report.md`, `nexus-filter-compiler.md`).
-- [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json) — JSON Schema (Draft 2020-12) for the weekly report data payload.
-- [`release/examples/example-report-v1.0.0.html`](release/examples/example-report-v1.0.0.html) — Ready-to-open interactive sample weekly report (works both in modern browsers and JS-free previews).
+---
+
+## Release Bundle (`release/`)
+
+Everything needed to load the skills or inspect the sample output lives inside **`release/`**:
+
+- [`release/skills/*.md`](release/skills/) — The four modular Gemini skills listed above.
+- [`release/examples/example-report-v1.0.0.html`](release/examples/example-report-v1.0.0.html) — Ready-to-open interactive sample weekly report (works both in modern browsers and Drive's No-JS previewer).
 - [`release/examples/sample-data.json`](release/examples/sample-data.json) — Anonymized 12-week synthetic dataset using `.example` domains.
+- [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json) — JSON Schema (Draft 2020-12) for the weekly report data payload.
+- [`release/manifest.json`](release/manifest.json) — Official `v1.0.0` inventory, file versions, and SHA-256 checksums.
 
-Verify release integrity locally at any time, or point AI crawlers/agents to [`docs/llms.txt`](docs/llms.txt):
+<details>
+<summary><strong>Optional: Verify Checksums Locally (Maintainers &amp; Developers)</strong></summary>
+
+Gemini users can skip this step. If you maintain a fork or want to verify local file checksums against `release/manifest.json` (`WF-01`), run:
 
 ```bash
 python3 scripts/verify_manifest.py --strict
 ```
+
+AI crawlers and coding agents can also start at [`docs/llms.txt`](docs/llms.txt).
+
+</details>
 
 ---
 
@@ -49,7 +69,7 @@ python3 scripts/verify_manifest.py --strict
 
 | Term | What It Means in Everyday Language |
 | :--- | :--- |
-| **Release Distribution Folder** | The [`release/`](release/) directory—the one clean folder containing the tested skills, data schema, examples, and checksum manifest ready for use. |
+| **4 Modular Gemini Skills** | Four drop-in Markdown files in [`release/skills/`](release/skills/) that guide Gemini directly—no IDE plugin, MCP server, or CLI app needed. |
 | **6-Tab Google Sheet Ledger** | Your central control spreadsheet (`Labels`, `Rules`, `Expirations`, `History`, `Legacy_Migration`, `Sender_Hygiene`) that tracks every rule and approval in one place. |
 | **Observing Mode** | Watch-only mode: the agent leaves unfamiliar senders untouched in Gmail and logs polite suggestions for your review instead of guessing. |
 | **Quiet UI Throughput Report** | A calm, read-only weekly HTML digest showing inbox trends, receipt candidates, and pending decisions without flashing alerts or cluttered controls. |
@@ -60,7 +80,9 @@ python3 scripts/verify_manifest.py --strict
 
 ## Documentation & Architecture
 
-- **Live Project Hub:** [https://frankxlt.github.io/gemini-gmail-skill/](https://frankxlt.github.io/gemini-gmail-skill/)
+- **Live Project Hub:** [https://projects.oaworkbench.org/gemini-gmail-skill/](https://projects.oaworkbench.org/gemini-gmail-skill/)
+- **Interactive Demo:** [https://projects.oaworkbench.org/gemini-gmail-skill/demo/](https://projects.oaworkbench.org/gemini-gmail-skill/demo/)
+- **Docs & Setup Guide:** [https://projects.oaworkbench.org/gemini-gmail-skill/docs/](https://projects.oaworkbench.org/gemini-gmail-skill/docs/)
 - **Workflows (`WF-01`–`WF-04`):** [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md)
 - **System Architecture & Ledger Spec:** [`architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md)
 - **Contributing Guide:** [`CONTRIBUTING.md`](CONTRIBUTING.md)

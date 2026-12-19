@@ -139,19 +139,117 @@
     ta.remove();
     return ok;
   };
-  document.addEventListener("click", (ev) => {
-    const btn = ev.target.closest?.(".oaw-copy-btn[data-copy-target]");
-    const target = btn && document.getElementById(btn.getAttribute("data-copy-target") || "");
+  const findCopyTip = (btn) => {
+    if (!btn) return null;
+    const inActions = btn.closest(".copy-actions")?.querySelector(".copy-tip");
+    if (inActions) return inActions;
+    if (btn.nextElementSibling?.classList?.contains("copy-tip")) return btn.nextElementSibling;
+    if (btn.previousElementSibling?.classList?.contains("copy-tip")) return btn.previousElementSibling;
+    return btn.closest(".copy-box, .quickstart-box, .copy-wrap")?.querySelector(".copy-tip") || null;
+  };
+  const setCopyBtnLabel = (btn, text) => {
+    const labelEl = btn.querySelector(".copy-btn-label");
+    if (labelEl) labelEl.textContent = text;
+    else if (!btn.querySelector("svg, .icon-copy, .icon-check")) btn.textContent = text;
+  };
+  const resetCopyState = (btn, tip = findCopyTip(btn)) => {
+    if (!btn) return;
+    window.clearTimeout(copyTimers.get(btn));
+    delete btn.dataset.copied;
+    delete btn.dataset.failed;
+    if (btn.dataset.copyLabel) setCopyBtnLabel(btn, btn.dataset.copyLabel);
+    if (tip) { tip.textContent = ""; delete tip.dataset.failed; }
+  };
+  const applyCopyResult = (btn, tip, ok) => {
+    window.clearTimeout(copyTimers.get(btn));
+    if (ok) {
+      delete btn.dataset.failed;
+      btn.dataset.copied = "true";
+      setCopyBtnLabel(btn, "Copied");
+      if (tip) { delete tip.dataset.failed; tip.textContent = "Copied"; }
+    } else {
+      delete btn.dataset.copied;
+      btn.dataset.failed = "true";
+      setCopyBtnLabel(btn, "Failed");
+      if (tip) { tip.dataset.failed = "true"; tip.textContent = "Copy failed"; }
+    }
+    copyTimers.set(btn, window.setTimeout(() => resetCopyState(btn, tip), 1800));
+  };
+  const handleCopyClick = (btn) => {
+    const target = document.getElementById(btn.getAttribute("data-copy-target") || "");
     const text = target ? String(target.value !== undefined ? target.value : target.textContent || "").trim() : "";
-    if (!btn || !text) return;
-    if (!btn.dataset.copyLabel) btn.dataset.copyLabel = btn.textContent.trim() || "Copy";
-    copyText(text).then((ok) => {
-      if (!ok) return;
-      btn.textContent = "Copied"; btn.dataset.copied = "true";
-      window.clearTimeout(copyTimers.get(btn));
-      copyTimers.set(btn, window.setTimeout(() => { btn.textContent = btn.dataset.copyLabel; delete btn.dataset.copied; }, 1800));
-    }).catch(() => { /* silent */ });
+    if (!text) return;
+    const labelEl = btn.querySelector(".copy-btn-label");
+    const tip = findCopyTip(btn);
+    if (!btn.dataset.copyLabel) btn.dataset.copyLabel = (labelEl ? labelEl.textContent : btn.textContent).trim() || "Copy";
+    copyText(text).then((ok) => applyCopyResult(btn, tip, Boolean(ok)))
+      .catch(() => applyCopyResult(btn, tip, false));
+  };
+  document.addEventListener("click", (ev) => {
+    const btn = ev.target.closest?.(".oaw-copy-btn[data-copy-target], .copy-btn[data-copy-target]");
+    if (btn) handleCopyClick(btn);
   });
+
+  const QUICKSTART_DEFAULTS = {
+    prompt: "Load the 4 skills from release/skills/ (nexus-email-triage.md, nexus-inbox-hygiene.md, nexus-weekly-report.md, nexus-filter-compiler.md). Connect Gmail and my private 6-tab Google Sheet Ledger (Labels, Rules, Expirations, History, Legacy_Migration, Sender_Hygiene) in Observing mode only. Never delete or unsubscribe automatically—emit proposed rows and a read-only weekly Quiet UI report for my Approve or Hold review.",
+    verify: "python3 scripts/verify_manifest.py --strict --json",
+    captionPrompt: "Ready-to-paste prompt for Gemini — zero CLI or MCP setup needed.",
+    captionVerify: "Optional local SHA-256 parity check for maintainers (WF-01).",
+  };
+  const setQuickstartMode = (box, mode) => {
+    const nextMode = mode === "verify" ? "verify" : "prompt";
+    const cmdEl = box.querySelector("#quickstart-cmd") || document.getElementById("quickstart-cmd");
+    if (!cmdEl) return;
+    const codeEl = cmdEl.tagName === "PRE" && cmdEl.firstElementChild?.tagName === "CODE" ? cmdEl.firstElementChild : cmdEl;
+    const modeAttr = nextMode === "verify" ? "data-mode-verify" : "data-mode-prompt";
+    const capAttr = nextMode === "verify" ? "data-caption-verify" : "data-caption-prompt";
+    codeEl.textContent = cmdEl.getAttribute(modeAttr) || box.getAttribute(modeAttr) || QUICKSTART_DEFAULTS[nextMode];
+    box.setAttribute("data-mode", nextMode);
+    box.querySelectorAll(".quickstart-toggle-btn[data-quickstart-mode]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-quickstart-mode") === nextMode));
+    });
+    const caption = box.querySelector("#quickstart-caption") || document.getElementById("quickstart-caption");
+    if (caption) caption.textContent = cmdEl.getAttribute(capAttr) || box.getAttribute(capAttr) || QUICKSTART_DEFAULTS[nextMode === "verify" ? "captionVerify" : "captionPrompt"];
+    const copyBtn = box.querySelector(".oaw-copy-btn[data-copy-target], .copy-btn[data-copy-target]");
+    if (copyBtn) resetCopyState(copyBtn);
+  };
+  document.addEventListener("click", (ev) => {
+    const toggle = ev.target.closest?.(".quickstart-toggle-btn[data-quickstart-mode]");
+    const box = toggle?.closest(".quickstart-box");
+    if (toggle && box) setQuickstartMode(box, toggle.getAttribute("data-quickstart-mode"));
+  });
+
+  const highlightTimers = new WeakMap();
+  const handlePillScroll = (pill, ev) => {
+    const targetId = pill.getAttribute("data-scroll-target");
+    const target = targetId ? document.getElementById(targetId) : null;
+    if (!target) return;
+    ev.preventDefault();
+    const scope = pill.parentElement || document;
+    scope.querySelectorAll(".hero-cmd-pill[data-scroll-target]").forEach((p) => {
+      const selected = p === pill;
+      p.classList.toggle("is-selected", selected);
+      p.setAttribute("aria-pressed", String(selected));
+    });
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    window.clearTimeout(highlightTimers.get(target));
+    target.classList.add("is-highlighted");
+    highlightTimers.set(target, window.setTimeout(() => target.classList.remove("is-highlighted"), 1800));
+  };
+  document.addEventListener("click", (ev) => {
+    const pill = ev.target.closest?.(".hero-cmd-pill[data-scroll-target]");
+    if (pill) handlePillScroll(pill, ev);
+  });
+
+  const syncDemoThemeLabel = (theme) => {
+    const label = document.getElementById("demoThemeLabel");
+    if (label && theme) label.textContent = theme;
+  };
+  syncDemoThemeLabel(root.getAttribute("data-theme") || "white");
+  window.addEventListener("oaw:theme-change", (ev) => syncDemoThemeLabel(ev.detail?.theme || root.getAttribute("data-theme")));
 
   const frame = document.getElementById("reportFrame"), empty = document.getElementById("reportEmptyState");
   if (frame || empty) {

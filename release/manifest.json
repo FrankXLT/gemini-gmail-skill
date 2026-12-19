@@ -5,7 +5,7 @@
   "schema_version": "1.0.0",
   "release_date": "2026-12-18",
   "license": "MIT",
-  "repository_target": "https://github.com/FrankXLT/gemini-gmail-skill (Pages: https://frankxlt.github.io/gemini-gmail-skill/)",
+  "repository_target": "https://github.com/FrankXLT/gemini-gmail-skill (Pages: https://projects.oaworkbench.org/gemini-gmail-skill/)",
   "files": [
     {
       "path": "skills/nexus-email-triage.md",

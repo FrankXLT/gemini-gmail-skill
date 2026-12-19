@@ -517,6 +517,72 @@ class StagePagesTests(unittest.TestCase):
             self.assertEqual(m_code, 1)
             self.assertIn("malformed", m_err)
 
+    def test_live_repo_stages_oaw_routes_and_search_index(self) -> None:
+        import re
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_site = Path(tmp) / "tmp_site"
+            code, _, err = _run_cli(stage_pages.main, ["--root", str(REPO_ROOT), "--out", str(tmp_site), "--check"])
+            self.assertEqual(code, 0, msg=err)
+            required = (
+                ".nojekyll", "index.html", "demo/index.html", "docs/index.html",
+                "how-it-works.html", "report-preview.html", "search-index.json",
+                "assets/oaw_tokens.css", "assets/oaw_topbar.css",
+                "assets/oaw_search.css", "assets/oaw_search.js",
+                "assets/site.css", "assets/site.js", "assets/docs.css", "assets/docs.js",
+            )
+            for rel in required:
+                self.assertTrue((tmp_site / rel).is_file(), msg=rel)
+            tokens_css = (REPO_ROOT / "docs/assets/oaw_tokens.css").read_text(encoding="utf-8")
+            site_css = (REPO_ROOT / "docs/assets/site.css").read_text(encoding="utf-8")
+            self.assertIn("font-size: 16px", tokens_css)
+            for css_text in (tokens_css, site_css):
+                self.assertNotIn("clamp(16px, calc(12.4px + 0.25vw), 22px)", css_text)
+                self.assertNotRegex(css_text, r"font-size:\s*clamp\([^)]*22px")
+            page_html = {
+                p: (tmp_site / p).read_text(encoding="utf-8")
+                for p in ("index.html", "demo/index.html", "docs/index.html")
+            }
+            for page, html in page_html.items():
+                for needle in ("btnContextSwitcher", "oaw_search.css", "oaw_search.js", "https://oaworkbench.org/"):
+                    self.assertIn(needle, html, msg=f"{page}: {needle}")
+                self.assertNotIn("www.oaworkbench.org", html, msg=page)
+                self.assertNotIn("<hr", html.lower(), msg=page)
+                self.assertRegex(
+                    html,
+                    r'(?s)<button[^>]*\bid=["\']btnContextSwitcher["\'][^>]*>(?:(?!</button>).)*?<svg\b',
+                    msg=page,
+                )
+            docs_html = page_html["docs/index.html"]
+            docs_css = (REPO_ROOT / "docs/assets/docs.css").read_text(encoding="utf-8")
+            docs_js = (REPO_ROOT / "docs/assets/docs.js").read_text(encoding="utf-8")
+            self.assertIn("docs.css", docs_html)
+            self.assertIn("docs.js", docs_html)
+            for asset_name, asset_text in (("docs.css", docs_css), ("docs.js", docs_js)):
+                self.assertNotIn("scroll-target-group", asset_text, msg=asset_name)
+                self.assertNotIn(":target-current", asset_text, msg=asset_name)
+            self.assertIn("everyday definitions glossary.", page_html["index.html"])
+            for cid in (
+                "gemini-setup-guide", "schedules-observing", "lifecycle", "observing-mode",
+                "hygiene-trials", "decisions", "glossary", "reference-index",
+            ):
+                self.assertIn(f'id="{cid}"', docs_html, msg=cid)
+            index_data = json.loads((tmp_site / "search-index.json").read_text(encoding="utf-8"))
+            self.assertEqual(index_data["project"], "gemini-gmail-skill")
+            self.assertTrue(index_data["items"])
+            self.assertIn("Key Files & Release Bundle", {item["title"] for item in index_data["items"]})
+            route_map = {"./": "index.html", "./docs/": "docs/index.html", "./demo/": "demo/index.html"}
+            for item in index_data["items"]:
+                for key in ("title", "path", "url", "summary"):
+                    self.assertIn(key, item)
+                self.assertFalse(item["path"].startswith("/"), msg=item["path"])
+                if "#" in item["path"]:
+                    base, frag = item["path"].split("#", 1)
+                    if base in route_map:
+                        self.assertIn(f'id="{frag}"', page_html[route_map[base]], msg=item["path"])
+            self.assertIn("./docs/", (tmp_site / "how-it-works.html").read_text(encoding="utf-8"))
+            self.assertIn("./demo/", (tmp_site / "report-preview.html").read_text(encoding="utf-8"))
+
 
 class VerifyManifestHardeningTests(unittest.TestCase):
     def test_bytes_mismatch_intra_symlink_release_subdir_and_proxy_bypass(self) -> None:

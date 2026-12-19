@@ -1,7 +1,7 @@
 # Workflows — `gemini-gmail-skill`
 
 - **Version:** `v1.0.0` (`2026-12-18`) · **Schema:** `1.0.0` · **License:** `MIT` · **Status:** `workflow_delta=update_existing`
-- **Source of Truth:** Reconciled against `architecture/ARCHITECTURE.md`, `release/manifest.json`, `release/skills/*.md`, `release/schemas/nexus-weekly-report.schema.json`, `release/examples/*`, `docs/llms.txt`, and `docs/{index,how-it-works,report-preview}.html`.
+- **Source of Truth:** Reconciled against `architecture/ARCHITECTURE.md`, `release/manifest.json`, `release/skills/*.md`, `release/schemas/nexus-weekly-report.schema.json`, `release/examples/*`, `docs/llms.txt`, `docs/index.html`, `docs/demo/index.html`, `docs/docs/index.html` (`#gemini-setup-guide`, `#schedules-observing`, `#hygiene-trials`, `#decisions`, `#glossary`, `#reference-index`), `docs/search-index.json`, `docs/assets/oaw_search.{css,js}`, `docs/assets/docs.{css,js}`, and legacy redirect stubs `docs/{how-it-works,report-preview}.html`.
 
 ---
 
@@ -53,5 +53,5 @@ Compile `approved` `Rules` rows into **Bin-Packed Filter Shards** using `release
 
 1. **SHA-256 & Unit Tests:** `python3 scripts/verify_manifest.py --strict --json` and `python3 -m unittest discover -s tests -v` pass with exit `0`.
 2. **Zero-PII & Schema Checks:** `python3 scripts/pii_scan.py --root . --json` (plus optional out-of-repo `--deny-file`) and `check-jsonschema --schemafile release/schemas/nexus-weekly-report.schema.json release/examples/sample-data.json` pass cleanly.
-3. **Pages & Visual Parity:** `python3 scripts/stage_pages.py --out _site --check` passes with zero broken links across `docs/index.html`, `docs/how-it-works.html`, `docs/report-preview.html`, `docs/llms.txt`, `release/examples/*`, and `architecture/ARCHITECTURE.md`; `release/examples/example-report-v1.0.0.html` passes `390px`/`768px`/`1440px` checks.
+3. **Pages & Visual Parity:** `python3 scripts/stage_pages.py --out _site --check` passes with zero broken links across `docs/index.html`, `docs/demo/index.html`, `docs/docs/index.html` (`#gemini-setup-guide`, `#schedules-observing`, `#hygiene-trials`, `#decisions`, `#glossary`, `#reference-index`), `docs/search-index.json`, `docs/assets/oaw_search.{css,js}`, `docs/assets/docs.{css,js}`, `docs/{how-it-works,report-preview}.html` (redirects), `docs/llms.txt`, `release/examples/*`, and `architecture/ARCHITECTURE.md`; `release/examples/example-report-v1.0.0.html` passes `390px`/`768px`/`1440px` checks.
 4. **No Foreign Repo Mutation:** All edits, tests, and release scripts operate strictly inside `gemini-gmail-skill`.
