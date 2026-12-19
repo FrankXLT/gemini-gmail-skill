@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Stage and check static site
         run: python3 scripts/stage_pages.py --out _site --check
