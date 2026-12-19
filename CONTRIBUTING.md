@@ -1,6 +1,6 @@
-# Contributing to Gmail Management Skill for Gemini Agent (`gemini-gmail-skill`)
+# Contributing to Gmail Management Skill for Gemini (`gemini-gmail-skill`)
 
-Thank you for your interest in contributing to **Gmail Management Skill for Gemini Agent** (`gemini-gmail-skill`). This guide covers the repository layout, prerequisites, local verification gates, modularity and zero-PII rules, and pull request workflow.
+Thank you for your interest in contributing to **Gmail Management Skill for Gemini** (`gemini-gmail-skill`). This guide covers the repository layout, prerequisites, local verification gates, modularity and zero-PII rules, and pull request workflow.
 
 ---
 
@@ -8,7 +8,7 @@ Thank you for your interest in contributing to **Gmail Management Skill for Gemi
 
 | Path | Responsibility |
 | :--- | :--- |
-| [`release/`](release/) | Canonical `v1.0.0` skill distribution: [`release/manifest.json`](release/manifest.json), [`release/skills/*.md`](release/skills/), [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json), and anonymized [`release/examples/`](release/examples/) |
+| [`release/`](release/) | Canonical `v1.1.0` skill distribution: [`release/manifest.json`](release/manifest.json), [`release/skills/*.md`](release/skills/), [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json), and anonymized [`release/examples/`](release/examples/) |
 | [`architecture/`](architecture/) | Technical system specification ([`architecture/ARCHITECTURE.md`](architecture/ARCHITECTURE.md)) and code-reader index ([`architecture/README.md`](architecture/README.md)) |
 | [`docs/`](docs/) | Operational workflows ([`docs/WORKFLOWS.md`](docs/WORKFLOWS.md)), agent index ([`docs/llms.txt`](docs/llms.txt)), and GitHub Pages showcase ([`docs/index.html`](docs/index.html)) |
 | [`scripts/`](scripts/) | Zero-dependency Python tooling: [`verify_manifest.py`](scripts/verify_manifest.py), [`pii_scan.py`](scripts/pii_scan.py), and [`stage_pages.py`](scripts/stage_pages.py) |

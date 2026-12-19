@@ -2,7 +2,7 @@
   "version": "1",
   "project": "gemini-gmail-skill",
   "projectTitle": "Gmail Management Skill",
-  "release": "1.0.0",
+  "release": "1.1.0",
   "items": [
     {
       "id": "gmail-skill-overview",
@@ -22,7 +22,7 @@
         "built for gemini",
         "human-in-the-loop",
         "overview",
-        "v1.0.0"
+        "v1.1.0"
       ]
     },
     {
@@ -231,7 +231,7 @@
         "important cleanup",
         "flat labels",
         "12 everyday categories",
-        "7 action tags"
+        "9 action tags"
       ]
     },
     {
@@ -276,7 +276,7 @@
     {
       "id": "gmail-skill-glossary",
       "title": "Common Terms & Everyday Definitions",
-      "summary": "Chapter 05: Everyday definitions for Gmail Tracking Sheet, Daily Inbox Check, Weekly Summary Report, Weekly Review List, 12 Everyday Categories & 7 Action Tags, Receipt Spotter (Optional), and Compact Built-In Gmail Filters.",
+      "summary": "Chapter 05: Everyday definitions for Gmail Tracking Sheet, Daily Inbox Check, Weekly Summary Report, Weekly Review List, 12 Everyday Categories & 9 Action Tags, Receipt Spotter (Optional), and Compact Built-In Gmail Filters.",
       "section": "Glossary",
       "scope": "projects",
       "pillar": "Projects",
@@ -291,7 +291,10 @@
         "weekly summary report",
         "weekly review list",
         "12 everyday categories",
-        "7 action tags",
+        "9 action tags",
+        "orders",
+        "receipts",
+        "statements",
         "receipt spotter",
         "compact built-in gmail filters"
       ]
@@ -320,7 +323,7 @@
     {
       "id": "skill-nexus-email-triage",
       "title": "Skill: nexus-email-triage.md (Daily Inbox Check)",
-      "summary": "Runs the Daily Inbox Check against your Gmail Tracking Sheet: sorts already-approved senders into 12 categories and 7 action tags, stars and returns buried human replies to your inbox, clears mistaken Important flags on pure store promotions, and logs unfamiliar senders without touching them.",
+      "summary": "Runs the Daily Inbox Check against your Gmail Tracking Sheet: sorts already-approved senders into 12 categories and 9 action tags (including separate Orders, Receipts, and Statements tags), stars and returns buried human replies to your inbox, clears mistaken Important flags on pure store promotions, and logs unfamiliar senders without touching them.",
       "section": "Skill",
       "scope": "projects",
       "pillar": "Projects",
@@ -450,7 +453,7 @@
     },
     {
       "id": "release-manifest-sha256",
-      "title": "Release v1.0.0 Manifest & SHA-256 Parity",
+      "title": "Release v1.1.0 Manifest & SHA-256 Parity",
       "summary": "Authoritative release/manifest.json inventory tracking byte sizes and SHA-256 checksums across skills/, schemas/, and examples/ for verify_manifest.py.",
       "section": "Release",
       "scope": "projects",

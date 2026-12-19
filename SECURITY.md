@@ -26,7 +26,7 @@
 
 Promotional senders undergo a strict **90-day zero-engagement probation** (`includeTrash=true`) across both sender address and parent brand domain:
 
-- **Zero-Engagement Requirement**: All 5 engagement signals must equal `0` (`orders_count`, `replies_count`, `opened_count`, `starred_count`, `genuine_important_count`). Any positive signal marks the brand `exempt_engaged`.
+- **Zero-Engagement Requirement**: All 5 engagement signals must equal `0` (`orders_count` checking both `Orders` and `Receipts`, `replies_count`, `opened_count`, `starred_count`, `genuine_important_count`). Any positive signal marks the brand `exempt_engaged`.
 - **RFC 8058 `AUTOMATIC` Only**: Only verified legitimate brands supporting RFC 8058 `List-Unsubscribe-Post` (`unsubscribeMethod == AUTOMATIC`) qualify for `eligible_unsub_trash`.
 - **No Web Unsubscribe Clicking**: Unknown, unverified, or `MANUAL`-only senders route to `eligible_trash_no_click` (silent filter-to-Trash)—agents must never follow or click web unsubscribe URLs.
 

@@ -1,9 +1,9 @@
 ---
 name: nexus-filter-compiler
 description: Compile approved sender, domain, and mailing-list rules from the Google Sheet ledger into deterministic, bin-packed native Gmail filter shards under 1,350 characters per shard while validating every top-level label against Labels tab definitions, discovering all-time historical aliases, scoping ISP/payment gateways and mixed-stream subjects, protecting hidden filter-target labels, and running backtest convergence checks.
-version: "1.0.0"
+version: "1.1.0"
 schema_version: "1.0.0"
-release_date: "2026-12-18"
+release_date: "2026-12-19"
 upstream_slug: "gemini-gmail-skill"
 license: MIT
 allowed-tools: gmail google_sheets
@@ -26,7 +26,11 @@ Turn approved `Rules` tab rows from the Google Sheet ledger into deterministic, 
 - **Deterministic shard & AST limits**: Cap OR-grouped shards at <= 1,350 characters, and keep nested `(from:(...) subject:(...))` cross-clause shards compact (~500–700 chars, strictly < 850 chars) to avoid Gmail AST expansion rejections.
 - **Single-user-label filter shards & sequential creation**: Emit serialized single-user-label shards for macro + action pill pairs and create filters strictly sequentially (1 creation per wave) to prevent write-lock races.
 - **All-time alias discovery**: Check `in:anywhere` (`includeTrash=true`) during migrations to capture infrequent historical payment, refund, marketplace, pharmacy, banking, and media sub-sender aliases.
-- **Surgical scoping & mixed-stream split patterns**: Never match bare consumer ISP or shared payment-gateway domains. Scope strictly to exact billing addresses (`from:billing@isp.example`), split POS platforms by merchant keyword, match ESP proxies by full address, and quote transactional phrases for subject-gated pills (`subject:(receipt OR "order confirmation" OR shipped OR delivered)`).
+- **Surgical scoping & mixed-stream split patterns**: Never match bare consumer ISP or shared payment-gateway domains. Scope strictly to exact billing addresses (`from:billing@isp.example`), split POS platforms by merchant keyword, match ESP proxies by full address, and emit **separate single-user-label subject-gated pill patterns** using quoted multi-word phrases:
+  - `Orders` (fulfillment & delivery tracking): `subject:("order confirmation" OR "order placed" OR "order processing" OR "processing your order" OR shipped OR shipping OR "out for delivery" OR delivered OR tracking)`
+  - `Receipts` (settled proof of payment): `subject:(receipt OR "paid invoice" OR "payment confirmation" OR "payment received" OR folio)`
+  - `Statements` (periodic account/billing statements & EOBs, paired with its macro category shard such as `Finance & Insurance` or `Home & Utilities`): `subject:("monthly statement" OR "account statement" OR "billing statement" OR "statement ready" OR "statement is available" OR "explanation of benefits" OR EOB)`
+  If a hybrid message combines fulfillment and settled payment (e.g., `"Order confirmation and receipt"`), match it with separate single-user-label `Orders` and `Receipts` shards orthogonally. Keep `Receipts` and `Statements` strictly separate from optional `Paperless/Candidate` rules—never couple or auto-add ingestion labels in compiled filter shards.
 - **Backtest before pushing**: Run a read-only `older_than:30d` check before compiling to verify hit count and catch collisions with `is:starred` or genuine `is:important`.
 - **Preserve existing filters & protect hidden targets**: Never delete/overwrite pre-existing user filters. Mark every preserved filter's target `labelId` as `protected_do_not_delete` before cleanup.
 - **Explicit approval gate**: Always emit a dry-run preview (shard count, char length, backtest hits, affected labels) before pushing live filters. Native filters never strip `IMPORTANT` or `STARRED`.

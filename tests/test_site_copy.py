@@ -185,6 +185,103 @@ class SiteCopyTests(unittest.TestCase):
         self.assertNotRegex(self.llms_txt, re.compile(r"\bgemini agent\b", re.IGNORECASE))
         self.assertNotRegex(self.llms_txt, re.compile(r"\bwatch-only\b", re.IGNORECASE))
 
+    def test_wave5_no_stale_seven_label_references(self) -> None:
+        stale_re = re.compile(
+            r"\b(?:7|seven)\s+(?:action\s+tags|quick\s+action\s+tags|tier\s+a|purpose/action|urgency/action|utility\s+labels|tags|pills)\b",
+            re.IGNORECASE,
+        )
+        targets = {
+            "index.html": self.index_html,
+            "demo/index.html": self.demo_html,
+            "docs_ch1_to_5": self.docs_ch1_to_5,
+            "docs_ch6": self.docs_ch6,
+            "README.md": self.readme_text,
+            "SECURITY.md": (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8"),
+            "search-index.json": json.dumps(self.search_items),
+            "llms.txt": self.llms_txt,
+            "docs/WORKFLOWS.md": (REPO_ROOT / "docs/WORKFLOWS.md").read_text(encoding="utf-8"),
+            "architecture/ARCHITECTURE.md": (REPO_ROOT / "architecture/ARCHITECTURE.md").read_text(encoding="utf-8"),
+            "nexus-email-triage.md": (REPO_ROOT / "release/skills/nexus-email-triage.md").read_text(encoding="utf-8"),
+            "nexus-inbox-hygiene.md": (REPO_ROOT / "release/skills/nexus-inbox-hygiene.md").read_text(encoding="utf-8"),
+            "nexus-filter-compiler.md": (REPO_ROOT / "release/skills/nexus-filter-compiler.md").read_text(encoding="utf-8"),
+            "nexus-weekly-report.md": (REPO_ROOT / "release/skills/nexus-weekly-report.md").read_text(encoding="utf-8"),
+        }
+        for label, text in targets.items():
+            with self.subTest(surface=label):
+                self.assertIsNone(stale_re.search(text), f"{label} still references 7 Tier A/action labels")
+
+    def test_wave5_nine_label_taxonomy_and_hex_parity(self) -> None:
+        for label, text in (
+            ("index.html", self.index_html),
+            ("docs_ch1_to_5", self.docs_ch1_to_5),
+            ("README.md", self.readme_text),
+            ("search-index.json", json.dumps(self.search_items)),
+        ):
+            with self.subTest(everyday_surface=label):
+                self.assertIn("9 action tags", text.lower())
+        self.assertIn("9 Tier A", self.docs_ch6)
+        self.assertIn("Receipts", self.demo_html)
+        self.assertIn("Statements", self.demo_html)
+
+        triage = (REPO_ROOT / "release/skills/nexus-email-triage.md").read_text(encoding="utf-8")
+        hygiene = (REPO_ROOT / "release/skills/nexus-inbox-hygiene.md").read_text(encoding="utf-8")
+        compiler = (REPO_ROOT / "release/skills/nexus-filter-compiler.md").read_text(encoding="utf-8")
+        report = (REPO_ROOT / "release/skills/nexus-weekly-report.md").read_text(encoding="utf-8")
+        arch = (REPO_ROOT / "architecture/ARCHITECTURE.md").read_text(encoding="utf-8")
+        security = (REPO_ROOT / "SECURITY.md").read_text(encoding="utf-8")
+
+        tier_a_specs = (
+            ("Security", "#822111", "#ffffff"),
+            ("Action-Review", "#fb4c2f", "#ffffff"),
+            ("Action-Reminder", "#ffad47", "#000000"),
+            ("Action-Event", "#fad165", "#000000"),
+            ("Orders", "#7a4706", "#ffffff"),
+            ("Receipts", "#a46a21", "#ffffff"),
+            ("Statements", "#434343", "#ffffff"),
+            ("Digest", "#cccccc", "#000000"),
+            ("Auto-Starred", "#e7e7e7", "#464646"),
+        )
+        for doc_name, doc_text in (
+            ("nexus-email-triage.md", triage),
+            ("nexus-weekly-report.md", report),
+            ("ARCHITECTURE.md", arch),
+        ):
+            with self.subTest(doc=doc_name):
+                self.assertIn("9 Tier A", doc_text if doc_name != "ARCHITECTURE.md" else arch.replace("Tier A — 9", "9 Tier A"))
+                for label_name, bg_hex, fg_hex in tier_a_specs:
+                    self.assertIn(label_name, doc_text)
+                    self.assertIn(f"`{bg_hex}` / `{fg_hex}`", doc_text)
+                self.assertIn("LABEL_HIDE", doc_text)
+
+        for token in ("Paperless/Candidate", "document type", "ingestion trial flag", "statement"):
+            self.assertIn(token, triage)
+
+        for token in (
+            "`Receipts`",
+            "`Statements`",
+            "`label:Orders`",
+            "`label:Receipts`",
+            "`label:Statements`",
+            "Paperless/Candidate",
+            "whether or not `Receipts` is already applied",
+            "non-promo/auth/order/receipt/statement",
+        ):
+            self.assertIn(token, hygiene)
+        self.assertIn("both `Orders` and `Receipts`", security)
+
+        for token in (
+            "`Orders`",
+            "`Receipts`",
+            "`Statements`",
+            '"order confirmation"',
+            '"order processing"',
+            '"paid invoice"',
+            '"monthly statement"',
+            '"explanation of benefits"',
+        ):
+            self.assertIn(token, compiler)
+        self.assertNotIn(" OR processing OR ", compiler)
+
 
 if __name__ == "__main__":
     unittest.main()

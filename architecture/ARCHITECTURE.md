@@ -1,6 +1,6 @@
-# Architecture — Gmail Management Skill for Gemini Agent (`v1.0.0`)
+# Architecture — Gmail Management Skill for Gemini (`v1.1.0`)
 
-**Release:** `v1.0.0` · **Report Schema:** `1.0.0` · **Date:** `2026-12-18` · **Slug:** `gemini-gmail-skill`
+**Release:** `v1.1.0` · **Report Schema:** `1.0.0` · **Date:** `2026-12-19` · **Slug:** `gemini-gmail-skill`
 
 ## 1. System Overview & Component Interaction
 
@@ -43,27 +43,36 @@ Every item awaiting judgment enters the weekly report's **Steering Queue**:
 ## 4. Core Functionalities & Safeguards
 
 ### Flattened Top-Level Orthogonal Taxonomy
-- **Tier A (Severity/Utility Ramp)**: `Security` (`#822111`), `Action-Review` (`#fb4c2f`), `Action-Reminder` (`#ffad47`), `Action-Event` (`#fad165`), `Orders` (`#7a4706`), `Digest` (`#cccccc`), `Auto-Starred` (`#e7e7e7`, `LABEL_HIDE`).
+- **Tier A — 9 Utility / Purpose / Action & Provenance Labels**:
+  - `Security` (`#822111` / `#ffffff`, Dark Red)
+  - `Action-Review` (`#fb4c2f` / `#ffffff`, Red)
+  - `Action-Reminder` (`#ffad47` / `#000000`, Orange)
+  - `Action-Event` (`#fad165` / `#000000`, Yellow)
+  - `Orders` (`#7a4706` / `#ffffff`, Brown) — strictly order-placed, processing, shipping, out-for-delivery, and delivery/fulfillment tracking
+  - `Receipts` (`#a46a21` / `#ffffff`, Dark Orange) — settled proof of payment (itemized HTML/PDF receipts, paid invoices, payment confirmations, folios, and thin `summary_only` receipts)
+  - `Statements` (`#434343` / `#ffffff`, Dark Gray) — recurring periodic account and billing statements (bank, credit card, investment, utility, insurance, EOBs), keeping macro category labels (`Finance & Insurance` / `Home & Utilities`) attached
+  - `Digest` (`#cccccc` / `#000000`, Light Gray)
+  - `Auto-Starred` (`#e7e7e7` / `#464646`, Soft Pewter, hidden `LABEL_HIDE`)
 - **Tier B (12 Chromatic Macro Categories)**: `Finance & Insurance`, `Home & Utilities`, `Health & Wellness`, `Education`, `Travel & Transit`, `Technology & Software`, `Work & Career`, `Government & Civic`, `News & Media`, `Shopping & Retail`, `Dining & Entertainment`, `Personal & Family`.
-- **Document-Ingestion Family (`Paperless/*` Teal/Aqua Ramp)**: `Paperless` -> `Paperless/Email` -> `Paperless/Candidate` (trial) -> `Paperless/Attachment` -> `Paperless/Complete`.
+- **Document-Ingestion Family (`Paperless/*` Teal/Aqua Ramp)**: `Paperless` -> `Paperless/Email` -> `Paperless/Candidate` (optional ingestion trial flag, orthogonal to `Receipts` and `Statements`) -> `Paperless/Attachment` -> `Paperless/Complete`.
 - Zero vendor sub-labels anywhere in Gmail.
 
 ### Bin-Packed Native Filter Shard Compiler
 - Caps OR-grouped filter shards at **<= 1,350 characters** and cross-clause `(from:(...) subject:(...))` shards at **~500–700 characters** (`< 850` ceiling).
-- Emits single-user-label shards created strictly sequentially (1 per wave).
+- Emits single-user-label shards created strictly sequentially (1 per wave), with separate subject-gated pill patterns (quoted multi-word phrases) for `Orders`, `Receipts`, and `Statements`.
 - Never matches bare consumer ISP or shared payment-gateway domains; splits POS platforms by merchant keyword and ESP relays by full address.
 
-### `Paperless/Candidate` Receipt Trial Rubric
-Requires all 3 criteria before qualifying:
+### `Paperless/Candidate` Receipt Trial Rubric (Orthogonal to `Receipts`)
+`Receipts` labels all settled payment proofs (archival-grade and `summary_only`), while `Paperless/Candidate` remains strictly the optional **ingestion trial flag**. Do not couple or collapse these labels or auto-enable `Paperless/Candidate` tagging. Qualifying for `Paperless/Candidate` requires all 3 criteria:
 1. Settled proof of payment/completion (no pre-orders or shipping-only updates).
 2. Itemized line-item breakdown in body **OR** attached PDF invoice/receipt (`filename:pdf`).
 3. Masked card last-4 / payment method **OR** invoice/transaction reference ID.
 
-Thin web-link confirmations log as `summary_only` and are skipped.
+Thin web-link confirmations log as `summary_only` (eligible for `Receipts`, skipped for `Paperless/Candidate`).
 
 ### 90-Day Zero-Engagement Promo Probation & RFC 8058 Safe Unsubscribe Gate
 - Checks `>= 90` days of history with `includeTrash=true` across both sender and parent brand domain.
-- Requires **all 5 engagement signals == 0**: `orders_count`, `replies_count`, `opened_count`, `starred_count`, `genuine_important_count`. Any hit marks the brand `exempt_engaged`.
+- Requires **all 5 engagement signals == 0**: `orders_count` (checking **both** `Orders` and `Receipts`), `replies_count`, `opened_count`, `starred_count`, `genuine_important_count`. Any hit marks the brand `exempt_engaged`.
 - **Verified legitimate brands** (`unsubscribeMethod == AUTOMATIC` / RFC 8058) qualify for `eligible_unsub_trash`.
 - **Unknown/sketchy or `MANUAL`-only senders** go to `eligible_trash_no_click` — never click web unsubscribe links.
 

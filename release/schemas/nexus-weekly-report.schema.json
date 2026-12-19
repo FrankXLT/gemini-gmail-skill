@@ -451,7 +451,32 @@
           "type": "array"
         },
         "pills": {
-          "type": "array"
+          "type": "array",
+          "description": "Axis 3 utility pills (9 Tier A labels including Receipts #a46a21/#ffffff and Statements #434343/#ffffff) plus IMPORTANT, STARRED, and Paperless/* signals.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "color"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "color": {
+                "type": "string"
+              },
+              "stroke": {
+                "type": "string"
+              },
+              "text_color": {
+                "type": "string"
+              },
+              "qterm": {
+                "type": "string"
+              }
+            }
+          }
         },
         "matrix": {
           "type": "array",

@@ -1,55 +1,55 @@
 {
-  "name": "Gmail Management Skill for Gemini Agent",
+  "name": "Gmail Management Skill for Gemini",
   "slug": "gemini-gmail-skill",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "schema_version": "1.0.0",
-  "release_date": "2026-12-18",
+  "release_date": "2026-12-19",
   "license": "MIT",
   "repository_target": "https://github.com/FrankXLT/gemini-gmail-skill (Pages: https://projects.oaworkbench.org/gemini-gmail-skill/)",
   "files": [
     {
       "path": "skills/nexus-email-triage.md",
       "type": "skill",
-      "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "ee6093a5cd828972d29e2ca0bb4c1de233d5e1151a4eabee1f3f8709906be301",
-      "bytes": 7313,
-      "description": "Orthogonal triage, Observing mode, Auto-Starred rescue, false-positive IMPORTANT cleanup, and tab lifecycles."
+      "version": "1.1.0",
+      "release_date": "2026-12-19",
+      "sha256": "e8622053db7e85c280685c5a4361741f7b5357990a447554552aec263b445f4f",
+      "bytes": 8759,
+      "description": "Orthogonal triage across 12 macro + 9 Tier A utility labels (Orders/Receipts/Statements split), Observing mode, Auto-Starred rescue, false-positive IMPORTANT cleanup, and tab lifecycles."
     },
     {
       "path": "skills/nexus-filter-compiler.md",
       "type": "skill",
-      "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "597665b859f5f64fd6a1c5ff3bcea21a61ea686bce09d58ada586c42ba522044",
-      "bytes": 3682,
-      "description": "Deterministic bin-packed native Gmail filter shard compiler (<1,350 chars/shard) with backtest and AST guards."
+      "version": "1.1.0",
+      "release_date": "2026-12-19",
+      "sha256": "afcc6d092396920b968d3e2543ba44c69f2649b9df25f32d7dd8369f4a86ee67",
+      "bytes": 4685,
+      "description": "Deterministic bin-packed native Gmail filter shard compiler (<1,350 chars/shard) with separate Orders/Receipts/Statements subject pills, backtest, and AST guards."
     },
     {
       "path": "skills/nexus-inbox-hygiene.md",
       "type": "skill",
-      "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "727a014fc486229e5a141ec561619b773d518ddc3bc614786b440fd6a07b0aee",
-      "bytes": 3413,
-      "description": "3-part Paperless/Candidate receipt trial rubric and 90-day promo probation / RFC 8058 safe unsubscribe gate."
+      "version": "1.1.0",
+      "release_date": "2026-12-19",
+      "sha256": "aa37b53070a60f1999e72def328de64468fee8bd17565a00d1602cfbe8641385",
+      "bytes": 5374,
+      "description": "3-part Paperless/Candidate receipt trial rubric (orthogonal to Receipts/Statements), Orders+Receipts zero-engagement check, and 90-day promo probation / RFC 8058 safe unsubscribe gate."
     },
     {
       "path": "skills/nexus-weekly-report.md",
       "type": "skill",
-      "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "b0f568c4e57be7f99fa7670eb092b1c2202e923d35fba6670e3c18d24424c13a",
-      "bytes": 2379,
-      "description": "Dual-mode Quiet UI weekly report generator (Canvas + Drive No-JS parity) and JSON data contract."
+      "version": "1.1.0",
+      "release_date": "2026-12-19",
+      "sha256": "861536997a41ebdd2dba6d3b4fc36865c13bcadb40edbfdd60c919a763625c8b",
+      "bytes": 3037,
+      "description": "Dual-mode Quiet UI weekly report generator (Canvas + Drive No-JS parity), 9 Tier A chord.pills hex parity (including Receipts/Statements), and JSON data contract."
     },
     {
       "path": "schemas/nexus-weekly-report.schema.json",
       "type": "schema",
       "version": "1.0.0",
       "release_date": "2026-12-18",
-      "sha256": "2bf93aeef1b1cc26fdc568128385c90c026730cddd51298baca6f457ed6e708b",
-      "bytes": 12286,
+      "sha256": "dbf790874166873406a08273bec40131d828c2d2d9474ae6dab0328e532968f2",
+      "bytes": 13039,
       "description": "JSON Schema (Draft 2020-12) for the v3.3 Trifecta Quiet UI Weekly Throughput & Steering Report."
     },
     {

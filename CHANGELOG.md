@@ -1,9 +1,20 @@
 # Changelog
 
-All notable changes to `gemini-gmail-skill` (**Gmail Management Skill for Gemini Agent**) will be documented in this file.
+All notable changes to `gemini-gmail-skill` (**Gmail Management Skill for Gemini**) will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.1.0] - 2026-12-19
+
+> Wave 5 (`v1.1.0`, Schema `1.0.0` backward-compatible) — Expands Tier A utility labels from 7 to 9 (adding `Receipts` and `Statements`), normalizes manifest naming to `Gmail Management Skill for Gemini`, and keeps `release/manifest.json` SHA-256 parity at `7/7`.
+
+### Changed
+- **9-Label Tier A Utility Taxonomy:** Split `Orders` (`#7a4706` / `#ffffff`, fulfillment & tracking only) from `Receipts` (`#a46a21` / `#ffffff`, all settled proof of payment including archival-grade and `summary_only`) and `Statements` (`#434343` / `#ffffff`, recurring periodic account/billing statements and EOBs keeping macro category labels attached) alongside `Security`, `Action-Review`, `Action-Reminder`, `Action-Event`, `Digest`, and `Auto-Starred` (`LABEL_HIDE`).
+- **Orthogonal Ingestion Flag:** Preserved `Paperless/Candidate` strictly as the optional 3-pillar ingestion trial flag—never coupled to or auto-enabled by `Receipts` or `Statements`.
+- **Skills (`v1.1.0`):** Updated `nexus-email-triage.md` (9-label palette, `statement` `IMPORTANT`-strip protection), `nexus-inbox-hygiene.md` (`Orders`+`Receipts` zero-engagement guardrail, `receipt/statement` important exclusion, Step 2–3 unlabeled-query fallbacks), `nexus-filter-compiler.md` (separate quoted subject-gated patterns including `"order processing"` / `"processing your order"` and orthogonal dual-shard hybrid handling), and `nexus-weekly-report.md` (9 Tier A `chord.pills` hex parity).
+- **Schema & Manifest (`release/`):** Updated `release/manifest.json` name to `"Gmail Management Skill for Gemini"`, bumped top-level and 4 `skills/*.md` entries to `1.1.0` (`2026-12-19`) with recomputed SHA-256 digests and byte lengths, and added backward-compatible `chord.pills.items` (`required: ["name", "color"]`) to `nexus-weekly-report.schema.json` (keeping `schema_version: "1.0.0"` and `v1.0.0` sample fixtures intact).
+- **Docs, Portal & Tests:** Synced `v1.1.0` badges, `9 action tags` everyday copy (preserving Wave 4 plain-English standards), honest `v1.0.0` demo snapshot note in `docs/demo/index.html`, `architecture/{ARCHITECTURE,README}.md`, `docs/WORKFLOWS.md`, `SECURITY.md`, `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `docs/llms.txt`, `docs/search-index.json`, and expanded Wave 5 assertions in `tests/test_site_copy.py`.
 
 ## [1.0.0] - 2026-12-18
 

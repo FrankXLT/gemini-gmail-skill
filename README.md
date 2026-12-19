@@ -1,7 +1,7 @@
 # Gmail Management Skill for Gemini (`gemini-gmail-skill`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v1.0.0-brightgreen.svg)](release/manifest.json)
+[![Version](https://img.shields.io/badge/Version-v1.1.0-brightgreen.svg)](release/manifest.json)
 [![Built for Gemini](https://img.shields.io/badge/Built%20for-Gemini-4285F4.svg)](#get-started-in-gemini-four-steps)
 [![Live Hub](https://img.shields.io/badge/Live%20Hub-OAW%20Projects-0ea5e9.svg)](https://projects.oaworkbench.org/gemini-gmail-skill/)
 [![OAW Projects](https://img.shields.io/badge/OAW-Projects-6366f1.svg)](https://projects.oaworkbench.org/)
@@ -28,7 +28,7 @@ Gmail Management Skill keeps **you** in charge with two distinct jobs and option
 Everything lives in four plain-text Markdown skill files inside [`release/skills/`](release/skills/)—no Python install or terminal commands needed.
 
 1. **Add the 4 Skills to Gemini** — Upload or paste the four Markdown skill files from [`release/skills/`](release/skills/) in Gemini Skills (or use Prompt 1 below with their public links):
-   - [`nexus-email-triage.md`](release/skills/nexus-email-triage.md) — Daily Inbox Check, buried-reply rescue, and 12 everyday categories + 7 action tags
+   - [`nexus-email-triage.md`](release/skills/nexus-email-triage.md) — Daily Inbox Check, buried-reply rescue, and 12 everyday categories + 9 action tags
    - [`nexus-inbox-hygiene.md`](release/skills/nexus-inbox-hygiene.md) — Optional Receipt Spotter and 90-day unread mailing-list check
    - [`nexus-weekly-report.md`](release/skills/nexus-weekly-report.md) — 100% read-only weekly visual summary report & weekly review list ([view live sample](release/examples/example-report-v1.0.0.html))
    - [`nexus-filter-compiler.md`](release/skills/nexus-filter-compiler.md) — Compact built-in Gmail filters for senders you approve
@@ -45,7 +45,7 @@ Please save these 4 custom Gmail management skills from their public Markdown fi
 3. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-weekly-report.md
 4. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-filter-compiler.md
 
-Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 7 action tags. Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.
+Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 9 action tags (including separate Orders, Receipts, and Statements tags). Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.
 ```
 
 ### Prompt 2 — Schedule Daily & Weekly Runs
@@ -74,7 +74,7 @@ Everything needed to load the skills or inspect the sample output lives inside *
 - [`release/examples/example-report-v1.0.0.html`](release/examples/example-report-v1.0.0.html) — Standalone interactive sample report that opens in any modern browser or Google Drive's static preview.
 - [`release/examples/sample-data.json`](release/examples/sample-data.json) — Fictional 12-week example data file using `.example` domains only.
 - [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json) — Report data format file defining the weekly summary payload structure.
-- [`release/manifest.json`](release/manifest.json) — Official `v1.0.0` release manifest with file inventory and SHA-256 checksums.
+- [`release/manifest.json`](release/manifest.json) — Official `v1.1.0` release manifest with file inventory and SHA-256 checksums.
 
 <details>
 <summary><strong>Optional: Verify Checksums Locally (Maintainers &amp; Developers)</strong></summary>
@@ -99,8 +99,8 @@ AI crawlers and coding tools can also start at [`docs/llms.txt`](docs/llms.txt).
 | **Daily Inbox Check** | Your nightly check-in: sorts mail from approved senders, stars and returns real human replies buried outside your inbox, clears mistaken yellow Important flags on store promos, leaves unfamiliar senders untouched, and never deletes, unsubscribes, or creates filters without approval. |
 | **Weekly Summary Report** | A calm, 100% read-only visual report you can open in Gemini Canvas, any browser, or Google Drive's preview—it never changes a single email, star, or label. |
 | **Weekly Review List** | The **Steering Queue** section inside your weekly report where you inspect new sender suggestions with **Open in Gmail** links and click green **Approve** or blue **Hold**. |
-| **12 Everyday Categories & 7 Action Tags** | A clean, flat set of Gmail labels (12 everyday topics such as Finance, Shopping, and Travel plus 7 quick action tags such as Security, Action-Review, or Orders) instead of hundreds of nested folders. |
-| **Receipt Spotter (Optional)** | An optional helper that separates real paid itemized receipts and PDF invoices from bare shipping notices, with an optional tag if you use a Paperless document archive. |
+| **12 Everyday Categories & 9 Action Tags** | A clean, flat set of Gmail labels (12 everyday topics such as Finance, Shopping, and Travel plus 9 action and record tags including Security, Action-Review, Orders, Receipts, and Statements) instead of hundreds of nested folders. |
+| **Receipt Spotter (Optional)** | An optional helper that separates real paid itemized receipts and PDF invoices from bare shipping notices, with an optional tag if you use a Paperless document archive—kept separate from your regular Receipts and Statements tags. |
 | **Compact Built-In Gmail Filters** | Fast, native Gmail filters built only for senders you explicitly approve, so future mail gets sorted automatically as soon as it arrives. |
 
 ---

@@ -192,11 +192,11 @@
       </div>
     </noscript>
     <header class="docs-hero">
-      <p class="section-kicker">Documentation &middot; Gmail Management Skill &middot; v1.0.0</p>
+      <p class="section-kicker">Documentation &middot; Gmail Management Skill &middot; v1.1.0</p>
       <h1 class="section-title">Gemini Setup Guide &amp; Everyday Docs</h1>
       <p class="section-lead">Built for Gemini: four drop-in Markdown skills&mdash;no command line, plugin, or server required. Turn on Google Workspace, let Gemini create your private tracking Google Sheet automatically, and stay in charge with a weekly Approve or Hold review.</p>
       <div class="docs-meta-line">
-        <span class="docs-chip">v1.0.0</span>
+        <span class="docs-chip">v1.1.0</span>
         <span class="docs-chip">6 chapters</span>
         <span class="docs-chip">4 Gemini skills</span>
         <span class="docs-chip">MIT</span>
@@ -267,7 +267,7 @@
 3. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-weekly-report.md
 4. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-filter-compiler.md
 
-Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 7 action tags. Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.</code></pre>
+Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 9 action tags (including separate Orders, Receipts, and Statements tags). Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.</code></pre>
               <div class="copy-actions">
                 <button type="button" class="copy-btn" data-copy-target="docs-quickstart-prompt-setup" aria-label="Copy Step 1 Gemini prompt"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
                 <span class="copy-tip" role="status" aria-live="polite"></span>
@@ -298,7 +298,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
       </div>
     </section>
 
-    <section id="schedules-observing" class="doc-chapter" tabindex="-1" data-keywords="schedule daily inbox check nightly weekly summary report read-only scheduled actions important promotions human replies 12 categories 7 tags optional cleanup">
+    <section id="schedules-observing" class="doc-chapter" tabindex="-1" data-keywords="schedule daily inbox check nightly weekly summary report read-only scheduled actions important promotions human replies 12 categories 9 tags orders receipts statements optional cleanup">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">02 &middot; Daily &amp; Weekly Rhythm</span>
         <h2 class="docs-chapter-title">Daily Inbox Check vs. Weekly Summary Report</h2>
@@ -317,7 +317,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
         </div>
       </div>
       <div class="docs-prose">
-        <p>Approved senders sort into <strong>12 everyday categories and 7 action tags</strong>&mdash;with <strong>zero vendor sub-folders</strong> to clutter Gmail. Bulk retention cleanups for old Promotions, Social, or Forums messages stay turned off unless you explicitly ask Gemini to run them.</p>
+        <p>Approved senders sort into <strong>12 everyday categories and 9 action tags</strong> (including separate <strong>Orders</strong>, <strong>Receipts</strong>, and <strong>Statements</strong> tags)&mdash;with <strong>zero vendor sub-folders</strong> to clutter Gmail. Bulk retention cleanups for old Promotions, Social, or Forums messages stay turned off unless you explicitly ask Gemini to run them.</p>
         <p><strong>Optional one-time helper:</strong> If you are retiring hundreds of old nested labels, an optional Google Apps Script cleanup helper is available for that migration. Most people never need it.</p>
       </div>
     </section>
@@ -330,7 +330,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
       </header>
       <div class="docs-prose">
         <h3>Optional Receipt Spotter (3-Part Check)</h3>
-        <p>Gemini separates real paid receipts and PDF invoices from bare shipping notices&mdash;with an optional tag if you use a Paperless document archive:</p>
+        <p>Gemini separates real paid receipts and PDF invoices from bare shipping notices&mdash;with an optional tag if you use a Paperless document archive, kept separate from your regular <strong>Receipts</strong> and <strong>Statements</strong> tags:</p>
         <ul class="docs-rubric-list">
           <li><strong>(a) Settled Payment:</strong> A confirmed paid invoice, settled charge, or completed order receipt&mdash;never an unpaid quote, pre-order, or bare shipping notice.</li>
           <li><strong>(b) Itemized Details or Attached PDF:</strong> Line-by-line items inside the email body or an attached PDF invoice. Bare link-only confirmations are skipped.</li>
@@ -406,12 +406,12 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
               <td data-label="Everyday Meaning">The decision checklist at the bottom of your weekly report (shown as the <strong>Steering Queue</strong> section in the sample preview) where you click green <strong>Approve</strong> or blue <strong>Hold</strong>.</td>
             </tr>
             <tr>
-              <th scope="row">12 Everyday Categories &amp; 7 Action Tags</th>
-              <td data-label="Everyday Meaning">The compact set of flat top-level Gmail labels (like Finance &amp; Insurance, Travel &amp; Transit, Orders, and Security) used instead of hundreds of cluttered vendor sub-folders.</td>
+              <th scope="row">12 Everyday Categories &amp; 9 Action Tags</th>
+              <td data-label="Everyday Meaning">The compact set of flat top-level Gmail labels (like Finance &amp; Insurance, Travel &amp; Transit, Security, Orders, Receipts, and Statements) used instead of hundreds of cluttered vendor sub-folders.</td>
             </tr>
             <tr>
               <th scope="row">Receipt Spotter (Optional)</th>
-              <td data-label="Everyday Meaning">An optional check that picks out real paid itemized receipts and PDF invoices from bare shipping notices, with an optional tag if you use a Paperless archive.</td>
+              <td data-label="Everyday Meaning">An optional check that picks out real paid itemized receipts and PDF invoices from bare shipping notices, with an optional tag if you use a Paperless archive&mdash;kept separate from your regular Receipts and Statements tags.</td>
             </tr>
             <tr>
               <th scope="row">Compact Built-In Gmail Filters</th>
@@ -422,7 +422,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
       </div>
     </section>
 
-    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms ledger tier a tier b cfg-cursor rfc 8058 shards quiet ui drive no-js sankey chord trifecta draft 2020-12 json schema wf-01 wf-02 wf-03 wf-04">
+    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms ledger tier a tier b cfg-cursor rfc 8058 shards quiet ui drive no-js sankey chord trifecta draft 2020-12 json schema wf-01 wf-02 wf-03 wf-04 receipts statements">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">06 &middot; Maintainer &amp; Technical Reference</span>
         <h2 class="docs-chapter-title">Maintainer &amp; Technical Reference</h2>
@@ -439,16 +439,16 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
         <h3>Internal Architecture, Ledger &amp; Filter Specifications</h3>
         <ul>
           <li><strong>6-Tab Google Sheet Ledger:</strong> <code>Labels</code>, <code>Rules</code> (holds <code>CFG-CURSOR</code>), <code>Expirations</code>, <code>History</code>, <code>Legacy_Migration</code> (<code>protected_do_not_delete</code> / <code>ready_to_delete_apps_script</code>), and <code>Sender_Hygiene</code> (<code>summary_only</code>, <code>exempt_engaged</code>, <code>eligible_unsub_trash</code>, <code>eligible_trash_no_click</code>).</li>
-          <li><strong>Taxonomy, Hygiene &amp; Filter Shard Limits:</strong> Orthogonal flat taxonomy (12 flat Tier B categories + 7 Tier A pills including <code>Auto-Starred</code>), 3-part <code>Paperless/Candidate</code> rubric (<code>filename:pdf</code>), <code>CATEGORY_PROMOTIONS</code> <code>-is:starred</code> false-positive cleanup, <code>RFC 8058</code> <code>AUTOMATIC</code> gating, <code>older_than:30d</code> backtest across <code>in:anywhere</code>, and bin-packed single-label filter shards (<code>&lt;= 1,350</code> chars OR-grouped; <code>~500&ndash;700</code> chars target, <code>&lt; 850</code> hard ceiling).</li>
-          <li><strong>Weekly Report Contract:</strong> Quiet UI v3.3 HTML with Drive No-JS radio parity, embedded <code>&lt;script type="application/json" id="nexus-report-data"&gt;</code>, Draft 2020-12 JSON Schema (<code>1.0.0</code>), 3 aligned stacked bar charts, Trifecta Sankey &amp; 3-sector Chord visualizations, synthetic <code>.example</code> fixtures, and WF-01 SHA-256 manifest verification.</li>
+          <li><strong>Taxonomy, Hygiene &amp; Filter Shard Limits:</strong> Orthogonal flat taxonomy (12 flat Tier B categories + 9 Tier A utility labels including <code>Orders</code>, <code>Receipts</code> <code>#a46a21</code>/<code>#ffffff</code>, <code>Statements</code> <code>#434343</code>/<code>#ffffff</code>, and <code>Auto-Starred</code>), orthogonal 3-part <code>Paperless/Candidate</code> rubric (<code>filename:pdf</code>; document type vs. ingestion trial flag), <code>orders_count</code> checking both <code>Orders</code> and <code>Receipts</code>, <code>CATEGORY_PROMOTIONS</code> <code>-is:starred</code> false-positive cleanup, <code>RFC 8058</code> <code>AUTOMATIC</code> gating, <code>older_than:30d</code> backtest across <code>in:anywhere</code>, and bin-packed single-label filter shards (<code>&lt;= 1,350</code> chars OR-grouped; <code>~500&ndash;700</code> chars target, <code>&lt; 850</code> hard ceiling) with separate subject-gated pill patterns.</li>
+          <li><strong>Weekly Report Contract:</strong> Quiet UI v3.3 HTML with Drive No-JS radio parity, embedded <code>&lt;script type="application/json" id="nexus-report-data"&gt;</code>, Draft 2020-12 JSON Schema (<code>1.0.0</code>), 3 aligned stacked bar charts, Trifecta Sankey &amp; 3-sector Chord visualizations (9 Tier A pills in <code>chord.pills</code>), synthetic <code>.example</code> fixtures, and WF-01 SHA-256 manifest verification.</li>
         </ul>
       </div>
       <div class="docs-prose"><h3>4 Modular Gemini Skills</h3></div>
       <ul class="docs-ref-list">
-        <li><a href="../release/skills/nexus-email-triage.md">nexus-email-triage.md</a><span>WF-02 observing triage, 12 flat Tier B categories + 7 Tier A pills, <code>Auto-Starred</code> rescue, and tab retention gates.</span></li>
-        <li><a href="../release/skills/nexus-inbox-hygiene.md">nexus-inbox-hygiene.md</a><span>WF-03 3-part <code>Paperless/Candidate</code> receipt rubric and 90-day promo probation with RFC 8058 safety gating.</span></li>
-        <li><a href="../release/skills/nexus-weekly-report.md">nexus-weekly-report.md</a><span>WF-03 read-only Quiet UI Weekly Report generator with Drive No-JS parity and Steering Queue.</span></li>
-        <li><a href="../release/skills/nexus-filter-compiler.md">nexus-filter-compiler.md</a><span>WF-04 <code>older_than:30d</code> backtesting and bin-packed native Gmail filter shards (<code>&lt;= 1,350</code> chars).</span></li>
+        <li><a href="../release/skills/nexus-email-triage.md">nexus-email-triage.md</a><span>WF-02 observing triage, 12 flat Tier B categories + 9 Tier A utility labels (<code>Orders</code>/<code>Receipts</code>/<code>Statements</code> split), <code>Auto-Starred</code> rescue, and tab retention gates.</span></li>
+        <li><a href="../release/skills/nexus-inbox-hygiene.md">nexus-inbox-hygiene.md</a><span>WF-03 3-part <code>Paperless/Candidate</code> receipt rubric (orthogonal to <code>Receipts</code>/<code>Statements</code>) and 90-day promo probation with <code>Orders</code>+<code>Receipts</code> zero-engagement and RFC 8058 gating.</span></li>
+        <li><a href="../release/skills/nexus-weekly-report.md">nexus-weekly-report.md</a><span>WF-03 read-only Quiet UI Weekly Report generator with Drive No-JS parity, 9 Tier A <code>chord.pills</code> hex parity, and Steering Queue.</span></li>
+        <li><a href="../release/skills/nexus-filter-compiler.md">nexus-filter-compiler.md</a><span>WF-04 <code>older_than:30d</code> backtesting, separate <code>Orders</code>/<code>Receipts</code>/<code>Statements</code> subject pills, and bin-packed native Gmail filter shards (<code>&lt;= 1,350</code> chars).</span></li>
       </ul>
       <div class="docs-prose"><h3>Background Architecture, Schema &amp; Release Files</h3></div>
       <ul class="docs-ref-list">
@@ -457,7 +457,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
         <li><a href="../release/schemas/nexus-weekly-report.schema.json">release/schemas/nexus-weekly-report.schema.json</a><span>Draft 2020-12 JSON Schema (<code>1.0.0</code>) for weekly report payloads.</span></li>
         <li><a href="../release/examples/sample-data.json">release/examples/sample-data.json</a><span>100% synthetic 12-week dataset using fictional <code>.example</code> domains only.</span></li>
         <li><a href="../release/examples/example-report-v1.0.0.html">release/examples/example-report-v1.0.0.html</a><span>Standalone Quiet UI sample report rendered from synthetic <code>.example</code> data.</span></li>
-        <li><a href="../release/manifest.json">release/manifest.json</a><span>Official v1.0.0 inventory, byte lengths, and SHA-256 checksums (WF-01).</span></li>
+        <li><a href="../release/manifest.json">release/manifest.json</a><span>Official v1.1.0 inventory, byte lengths, and SHA-256 checksums (WF-01).</span></li>
         <li><a href="../llms.txt">llms.txt</a><span>Machine-readable repository and documentation index for AI crawlers and agents.</span></li>
       </ul>
     </section>
@@ -481,7 +481,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
 </dialog>
 <footer class="oaw-site-footer">
   <div class="oaw-footer-inner">
-    <span>Gmail Management Skill &middot; v1.0.0 &middot; MIT Open Source</span>
+    <span>Gmail Management Skill &middot; v1.1.0 &middot; MIT Open Source</span>
     <nav class="oaw-footer-links" aria-label="Footer navigation">
       <a href="../">Overview</a>
       <a href="../demo/">Demo</a>

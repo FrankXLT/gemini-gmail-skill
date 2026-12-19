@@ -1,17 +1,17 @@
-# Gmail Management Skill for Gemini (v1.0.0)
+# Gmail Management Skill for Gemini (v1.1.0)
 
 > Built for Gemini: 4 drop-in Markdown skills (no command line, plugin, or server required) connecting Gmail and Google Drive to a private 6-tab Gmail Tracking Sheet for calm, human-reviewed inbox organization. **4-Step Setup:** upload or paste the 4 Markdown skills (or their public HTTPS links) in Gemini, enable Google Workspace so Gemini creates your private tracking Google Sheet automatically on first run, ask Gemini in chat to create the two Scheduled Actions (no pre-built settings toggles), and review weekly. The **Daily Inbox Check** sorts already-approved senders, stars and returns buried human replies to your inbox, clears mistaken Important markers on pure store promotions, logs unfamiliar senders in the tracking sheet without touching them in Gmail, and never deletes, unsubscribes, or creates filters without your approval. The **Weekly Summary Report** is 100% read-only—it never modifies any email, star, or label—and renders an interactive HTML report that works in Gemini Canvas or any browser as well as inside Google Drive's static preview, with **Approve** / **Hold** review controls plus optional **Receipt Spotter** (optional Paperless archive tag), optional **90-day unread mailing-list check**, and optional one-time **Apps Script old-folder cleanup**.
 
 - **Live Website:** https://projects.oaworkbench.org/gemini-gmail-skill/
 - **Repository:** https://github.com/FrankXLT/gemini-gmail-skill
-- **Release Bundle:** `release/` (`release/manifest.json`, `v1.0.0`, Schema `1.0.0`)
+- **Release Bundle:** `release/` (`release/manifest.json`, `v1.1.0`, Schema `1.0.0`)
 - **License:** MIT
 
 ## 1. Quick Verification & Release Bundle
 
 The canonical, self-contained distribution directory for runtime skill loading and checksum parity is `release/`:
 
-- `release/manifest.json` — Official `v1.0.0` inventory, schema version (`1.0.0`), byte lengths, and SHA-256 digests (`skills/`, `schemas/`, `examples/`).
+- `release/manifest.json` — Official `v1.1.0` inventory, schema version (`1.0.0`), byte lengths, and SHA-256 digests (`skills/`, `schemas/`, `examples/`).
 
 Run all local integrity, zero-PII, unit test, schema, and Pages staging gates from the repository root:
 
@@ -25,13 +25,13 @@ check-jsonschema --schemafile release/schemas/nexus-weekly-report.schema.json re
 
 ## 2. Core Skills & Contracts
 
-- [release/skills/nexus-email-triage.md](release/skills/nexus-email-triage.md): **Daily Inbox Check** against your 6-tab Gmail Tracking Sheet (`Labels`, `Rules`, `Expirations`, `History`, `Legacy_Migration`, `Sender_Hygiene`). Applies 12 flat category labels, 7 urgency/action pills, and optional `Paperless/*` archive tags for already-approved senders; stars and returns buried human replies (`Auto-Starred`); clears mistaken `IMPORTANT` markers on pure store promotions; logs unfamiliar senders as proposed rules without touching them in Gmail; and runs retention checks.
-- [release/skills/nexus-inbox-hygiene.md](release/skills/nexus-inbox-hygiene.md): Read-only audits in `Sender_Hygiene` for the optional **Receipt Spotter** (checks for settled payment, itemized/PDF details, and masked payment or invoice ID before suggesting a `Paperless/Candidate` tag) and the optional **90-day unread mailing-list check** (flags ignored promotions with zero orders, replies, opens, stars, or genuine important marks). Never deletes or unsubscribes without your approval.
-- [release/skills/nexus-weekly-report.md](release/skills/nexus-weekly-report.md): **100% read-only Weekly Summary Report** generator (never modifies any email, star, or label). Outputs a self-contained HTML digest embedding `<script type="application/json" id="nexus-report-data">`, stacked bar and flow charts, interactive tabs for Gemini Canvas or any browser plus Google Drive static preview compatibility, and green **Approve** / blue **Hold** review controls.
-- [release/skills/nexus-filter-compiler.md](release/skills/nexus-filter-compiler.md): Turns your approved rules into grouped native Gmail filters (`<= 1,350` char OR-grouped limit per filter shard; `< 850` char hard ceiling for nested cross-clause filters, ~500–700 char target) after 30-day lookback tests and sender alias discovery, creating one label shard at a time while leaving existing user filters and protected legacy hooks untouched.
+- [release/skills/nexus-email-triage.md](release/skills/nexus-email-triage.md): **Daily Inbox Check** against your 6-tab Gmail Tracking Sheet (`Labels`, `Rules`, `Expirations`, `History`, `Legacy_Migration`, `Sender_Hygiene`). Applies 12 flat category labels, 9 utility/action pills (separating `Orders` fulfillment/tracking, `Receipts` settled proof of payment, and `Statements` periodic billing/EOBs), and optional `Paperless/*` archive tags for already-approved senders; stars and returns buried human replies (`Auto-Starred`); clears mistaken `IMPORTANT` markers on pure store promotions; logs unfamiliar senders as proposed rules without touching them in Gmail; and runs retention checks.
+- [release/skills/nexus-inbox-hygiene.md](release/skills/nexus-inbox-hygiene.md): Read-only audits in `Sender_Hygiene` for the optional **Receipt Spotter** (checks for settled payment, itemized/PDF details, and masked payment or invoice ID before suggesting a `Paperless/Candidate` tag—kept strictly separate from the `Receipts` and `Statements` document-type labels) and the optional **90-day unread mailing-list check** (flags ignored promotions with zero orders/receipts, replies, opens, stars, or genuine important marks). Never deletes or unsubscribes without your approval.
+- [release/skills/nexus-weekly-report.md](release/skills/nexus-weekly-report.md): **100% read-only Weekly Summary Report** generator (never modifies any email, star, or label). Outputs a self-contained HTML digest embedding `<script type="application/json" id="nexus-report-data">`, stacked bar and flow charts (including all 9 utility pills such as `Receipts` `#a46a21`/`#ffffff` and `Statements` `#434343`/`#ffffff`), interactive tabs for Gemini Canvas or any browser plus Google Drive static preview compatibility, and green **Approve** / blue **Hold** review controls.
+- [release/skills/nexus-filter-compiler.md](release/skills/nexus-filter-compiler.md): Turns your approved rules into grouped native Gmail filters (`<= 1,350` char OR-grouped limit per filter shard; `< 850` char hard ceiling for nested cross-clause filters, ~500–700 char target) with separate subject-gated pill patterns for `Orders`, `Receipts`, and `Statements` after 30-day lookback tests and sender alias discovery, creating one label shard at a time while leaving existing user filters and protected legacy hooks untouched.
 - [release/schemas/nexus-weekly-report.schema.json](release/schemas/nexus-weekly-report.schema.json): Canonical JSON Schema (`version: "1.0.0"`, `schema_version: "1.0.0"`) for weekly report payloads.
-- [release/examples/sample-data.json](release/examples/sample-data.json): 100% fictional 12-week dataset using `.example` domains only (zero PII).
-- [release/examples/example-report-v1.0.0.html](release/examples/example-report-v1.0.0.html): Standalone sample Weekly Summary Report (`Nexus-Lite` template header populated with fictional `.example` sample senders) matching the JSON Schema and sample dataset.
+- [release/examples/sample-data.json](release/examples/sample-data.json): 100% fictional 12-week dataset using `.example` domains only (zero PII; `v1.0.0` snapshot predating `Receipts`/`Statements`).
+- [release/examples/example-report-v1.0.0.html](release/examples/example-report-v1.0.0.html): Standalone sample Weekly Summary Report (`Nexus-Lite` template header populated with fictional `.example` sample senders; `v1.0.0` snapshot predating `Receipts`/`Statements`) matching the JSON Schema and sample dataset.
 
 ## 3. Architecture & Workflows
 
