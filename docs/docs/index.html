@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Gemini Setup Guide and documentation hub for Gmail Management Skill: 4 drop-in Markdown skills, nightly observing mode, receipt and promo hygiene, Approve and Hold steering, and native filter shards.">
+<meta name="description" content="Setup guide for Gmail Management Skill in Gemini: four drop-in Markdown skills, safe daily inbox checks, 100% read-only weekly reports, optional receipt and mailing-list checks, and compact built-in Gmail filters.">
 <title>Gmail Management Skill · Gemini Setup Guide &amp; Docs</title>
 <link rel="canonical" href="https://projects.oaworkbench.org/gemini-gmail-skill/docs/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OAW Projects">
 <meta property="og:title" content="Gmail Management Skill · Gemini Setup Guide &amp; Docs">
-<meta property="og:description" content="Drop 4 Markdown skills into Gemini, connect Gmail and a private 6-tab Google Sheet Ledger, and steer your inbox weekly with Approve and Hold decisions.">
+<meta property="og:description" content="Add 4 Markdown skills to Gemini, enable Google Workspace so Gemini creates your private tracking Google Sheet, and review weekly suggestions with Approve or Hold.">
 <meta property="og:url" content="https://projects.oaworkbench.org/gemini-gmail-skill/docs/">
 <link rel="icon" href="data:,">
 <script>
@@ -50,7 +50,7 @@
         <ul class="oaw-pop-list">
           <li><a class="oaw-pop-row is-active" href="../">
             <span class="oaw-pop-icon-well" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="3.75" width="12.5" height="8.75" rx="1.6"/><path d="M2.25 4.75L8 8.85l5.75-4.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 1.1l.45 1.15 1.15.45-1.15.45-.45 1.15-.45-1.15-1.15-.45 1.15-.45z" fill="currentColor" stroke="none"/></svg></span>
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 drop-in Gemini skills, Quiet UI report &amp; filter shards</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 Gemini skills, weekly report &amp; built-in Gmail filters</span></span>
             <svg class="oaw-pop-check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/agy-nexus-mcp/" rel="noopener noreferrer">
@@ -171,16 +171,16 @@
       <ul id="docsTocList" class="docs-rail-list">
         <li><a class="docs-rail-link" href="#gemini-setup-guide"><span class="docs-toc-num">01</span><span class="docs-toc-label">4-Step Gemini Setup</span></a></li>
         <li>
-          <a class="docs-rail-link" href="#schedules-observing"><span class="docs-toc-num">02</span><span class="docs-toc-label">Schedules &amp; Observing Mode</span></a>
+          <a class="docs-rail-link" href="#schedules-observing"><span class="docs-toc-num">02</span><span class="docs-toc-label">Daily Check &amp; Weekly Report</span></a>
           <ul class="docs-rail-subs">
             <li><a class="docs-rail-link" href="#lifecycle"><span class="docs-toc-label">Two Schedules</span></a></li>
-            <li><a class="docs-rail-link" href="#observing-mode"><span class="docs-toc-label">Safety Guards</span></a></li>
+            <li><a class="docs-rail-link" href="#observing-mode"><span class="docs-toc-label">Safe Defaults</span></a></li>
           </ul>
         </li>
-        <li><a class="docs-rail-link" href="#hygiene-trials"><span class="docs-toc-num">03</span><span class="docs-toc-label">Receipts &amp; Promo Probation</span></a></li>
+        <li><a class="docs-rail-link" href="#hygiene-trials"><span class="docs-toc-num">03</span><span class="docs-toc-label">Receipts &amp; Mailing Lists</span></a></li>
         <li><a class="docs-rail-link" href="#decisions"><span class="docs-toc-num">04</span><span class="docs-toc-label">Approve, Hold &amp; Filters</span></a></li>
         <li><a class="docs-rail-link" href="#glossary"><span class="docs-toc-num">05</span><span class="docs-toc-label">Common Terms</span></a></li>
-        <li><a class="docs-rail-link" href="#reference-index"><span class="docs-toc-num">06</span><span class="docs-toc-label">Parity &amp; Technical Ref</span></a></li>
+        <li><a class="docs-rail-link" href="#reference-index"><span class="docs-toc-num">06</span><span class="docs-toc-label">Technical Reference</span></a></li>
       </ul>
     </nav>
   </aside>
@@ -194,13 +194,13 @@
     <header class="docs-hero">
       <p class="section-kicker">Documentation &middot; Gmail Management Skill &middot; v1.0.0</p>
       <h1 class="section-title">Gemini Setup Guide &amp; Everyday Docs</h1>
-      <p class="section-lead">Four drop-in Markdown skills&mdash;no IDE plugin, MCP server, or CLI install. Connect Gmail and a private 6-tab Google Sheet Ledger in Drive to run calm nightly triage, receipt &amp; promo hygiene, and weekly Approve/Hold steering.</p>
+      <p class="section-lead">Built for Gemini: four drop-in Markdown skills&mdash;no command line, plugin, or server required. Turn on Google Workspace, let Gemini create your private tracking Google Sheet automatically, and stay in charge with a weekly Approve or Hold review.</p>
       <div class="docs-meta-line">
         <span class="docs-chip">v1.0.0</span>
         <span class="docs-chip">6 chapters</span>
         <span class="docs-chip">4 Gemini skills</span>
         <span class="docs-chip">MIT</span>
-        <span class="docs-chip">.example data only</span>
+        <span class="docs-chip">.example samples only</span>
       </div>
     </header>
     <search class="docs-searchbar" aria-label="Filter documentation chapters">
@@ -212,151 +212,176 @@
     </search>
     <section id="docsEmptyState" hidden aria-live="polite">
       <h2 class="card-title">No chapters matched &ldquo;<span id="docsEmptyQuery"></span>&rdquo;</h2>
-      <p class="card-body">Try everyday keywords like <code>receipt</code>, <code>promo</code>, <code>schedule</code>, <code>ledger</code>, or reset to browse all chapters.</p>
+      <p class="card-body">Try everyday keywords like <code>receipt</code>, <code>mailing list</code>, <code>schedule</code>, <code>tracking sheet</code>, or reset to browse all chapters.</p>
       <div class="docs-empty-actions">
         <button type="button" id="docsResetSearchBtn" class="site-btn site-btn-primary">Reset Filter</button>
         <a class="docs-empty-jump" href="#gemini-setup-guide">01 &middot; Setup</a>
         <a class="docs-empty-jump" href="#schedules-observing">02 &middot; Schedules</a>
-        <a class="docs-empty-jump" href="#hygiene-trials">03 &middot; Receipts &amp; Promos</a>
+        <a class="docs-empty-jump" href="#hygiene-trials">03 &middot; Receipts &amp; Lists</a>
         <a class="docs-empty-jump" href="#decisions">04 &middot; Approve &amp; Hold</a>
       </div>
     </section>
 
-    <section id="gemini-setup-guide" class="doc-chapter" tabindex="-1" data-keywords="setup quickstart install 4 skills gemini ledger google sheet schedules verify manifest checksum">
+    <section id="gemini-setup-guide" class="doc-chapter" tabindex="-1" data-keywords="setup quickstart install 4 skills gemini tracking sheet google drive workspace scheduled actions prompts canvas">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">01 &middot; Getting Started</span>
-        <h2 class="docs-chapter-title">4-Step Gemini Setup Flow</h2>
-        <p class="docs-chapter-summary">Drop four Markdown skills into Gemini, connect Gmail and a private 6-tab Google Sheet Ledger, turn on two schedules, and review your weekly digest.</p>
+        <h2 class="docs-chapter-title">4-Step Gemini Setup</h2>
+        <p class="docs-chapter-summary">Add four Markdown skills to Gemini, enable Google Workspace so Gemini creates your private tracking Google Sheet, schedule two checks in chat, and review weekly.</p>
       </header>
       <div class="docs-subgrid">
         <article class="docs-mini-card">
           <span class="docs-badge">Step 1</span>
-          <h3>Add 4 Skill Files</h3>
-          <p>Drop the four modular Markdown files from <code>release/skills/*.md</code> directly into Gemini&mdash;no IDE plugin, MCP server, or local CLI runtime required.</p>
+          <h3>Add the 4 Skills to Gemini</h3>
+          <p>Upload or paste the four Markdown skill files in Gemini Skills&mdash;or paste the Tab 1 prompt below with their public links.</p>
         </article>
         <article class="docs-mini-card">
           <span class="docs-badge">Step 2</span>
-          <h3>Connect Gmail &amp; Ledger</h3>
-          <p>Connect <strong>Gmail</strong> and a private <strong>6-tab Google Sheet Ledger</strong> (<code>Labels</code>, <code>Rules</code>, <code>Expirations</code>, <code>History</code>, <code>Legacy_Migration</code>, <code>Sender_Hygiene</code>) in Drive.</p>
+          <h3>Enable Google Workspace &amp; Sheet</h3>
+          <p>Turn on the Google Workspace connection (Gmail and Drive) in Gemini settings. On first run, Gemini creates your private tracking Google Sheet automatically so you never build spreadsheet tabs by hand.</p>
         </article>
         <article class="docs-mini-card">
           <span class="docs-badge">Step 3</span>
-          <h3>Turn On 2 Recurring Schedules</h3>
-          <p>Enable <strong>Nightly Observing Backfill</strong> (watch-only triage) and <strong>Weekly Read-Only Report</strong> (Quiet UI HTML digest generation).</p>
+          <h3>Schedule Checks in Chat</h3>
+          <p>Ask Gemini in chat to create two Scheduled Actions (there are no pre-built settings toggles to hunt for). Use the Tab 2 prompt below.</p>
         </article>
         <article class="docs-mini-card">
           <span class="docs-badge is-emerald">Step 4</span>
-          <h3>Weekly Approve / Hold Steering</h3>
-          <p>Open the weekly HTML digest, click green <strong>Approve</strong> or blue <strong>Hold</strong> in the Steering Queue, and paste the decision bar back into Gemini chat.</p>
+          <h3>Review Weekly: Approve or Hold</h3>
+          <p>Open your weekly report in Gemini Canvas or Google Drive, check suggestions with <strong>Open in Gmail</strong> links, click green <strong>Approve</strong> or blue <strong>Hold</strong>, click <strong>Copy decisions</strong>, and paste that line back into Gemini chat.</p>
         </article>
       </div>
-      <div class="docs-prompt-box">
-        <div class="copy-box" style="flex:1 1 100%">
-          <pre id="docs-setup-prompt"><code>Load the 4 skills from release/skills/ (nexus-email-triage.md, nexus-inbox-hygiene.md, nexus-weekly-report.md, nexus-filter-compiler.md). Connect Gmail and my private 6-tab Google Sheet Ledger (Labels, Rules, Expirations, History, Legacy_Migration, Sender_Hygiene) in Observing mode only. Never delete or unsubscribe automatically—emit proposed rows and a read-only weekly Quiet UI report for my Approve or Hold review.</code></pre>
-          <div class="copy-actions">
-            <button class="copy-btn" type="button" data-copy-target="docs-setup-prompt">Copy</button>
-            <span class="copy-tip" role="status" aria-live="polite"></span>
+      <div id="docsQuickstartBox" class="quickstart-box" data-mode="setup" data-caption-setup="Paste into Gemini chat once — creates your private sheet without deleting mail or labeling unfamiliar senders." data-caption-schedule="Paste into Gemini chat to set up both recurring Scheduled Actions using Google Workspace.">
+        <div class="quickstart-box-top">
+          <span class="quickstart-kicker">Quickstart Prompts</span>
+          <div class="quickstart-toggle" role="group" aria-label="Quickstart prompt step">
+            <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="setup" aria-pressed="true">1 &middot; Save Skills &amp; Create Sheet</button>
+            <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="schedule" aria-pressed="false">2 &middot; Schedule Daily &amp; Weekly Runs</button>
           </div>
         </div>
-      </div>
-      <details class="disclosure-panel">
-        <summary>Optional: Verify Checksums Locally (Maintainers &amp; Developers)</summary>
-        <div class="disclosure-body">
-          <p>Gemini users can skip this step. Maintainers verifying SHA-256 parity against <code>release/manifest.json</code> (WF-01) can run:</p>
-          <div class="copy-box">
-            <pre id="docs-quickstart-cmd"><code>python3 scripts/verify_manifest.py --strict --json</code></pre>
-            <div class="copy-actions">
-              <button class="copy-btn" type="button" data-copy-target="docs-quickstart-cmd">Copy</button>
-              <span class="copy-tip" role="status" aria-live="polite"></span>
+        <div class="quickstart-panels">
+          <div class="quickstart-panel" data-quickstart-panel="setup">
+            <div class="copy-box">
+              <pre tabindex="0"><code id="docs-quickstart-prompt-setup">Please save these 4 custom Gmail management skills from their public Markdown files:
+1. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-email-triage.md
+2. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-inbox-hygiene.md
+3. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-weekly-report.md
+4. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-filter-compiler.md
+
+Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 7 action tags. Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.</code></pre>
+              <div class="copy-actions">
+                <button type="button" class="copy-btn" data-copy-target="docs-quickstart-prompt-setup" aria-label="Copy Step 1 Gemini prompt"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
+                <span class="copy-tip" role="status" aria-live="polite"></span>
+              </div>
             </div>
           </div>
-          <p>Inspect <a href="../release/manifest.json">release/manifest.json</a> or point crawlers to <a href="../llms.txt">llms.txt</a>.</p>
+          <div class="quickstart-panel" data-quickstart-panel="schedule" hidden="until-found">
+            <div class="copy-box">
+              <pre tabindex="0"><code id="docs-quickstart-prompt-schedule">Please create two recurring Scheduled Actions using my Google Workspace connection (Gmail and Google Drive) and my Gmail Tracking Sheet:
+
+1. Daily Inbox Check (runs every night): sort mail from senders I have already approved, star and return real human replies buried outside my inbox, clear Google's mistaken Important markers on pure store promotions, and log new recurring senders as suggestions in my sheet without touching them in Gmail. Never delete emails, unsubscribe, or create filters without my approval.
+
+2. Weekly Summary Report (runs once a week): generate a 100% read-only visual summary report in Gemini Canvas or Google Drive showing inbox trends, optional receipt and mailing-list checks, and my weekly review list with Open in Gmail links plus Approve and Hold buttons. Never modify any email, star, or label during this report run.</code></pre>
+              <div class="copy-actions">
+                <button type="button" class="copy-btn" data-copy-target="docs-quickstart-prompt-schedule" aria-label="Copy Step 2 Gemini prompt"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
+                <span class="copy-tip" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
         </div>
-      </details>
+        <div class="quickstart-box-bottom">
+          <span id="docs-quickstart-caption" class="quickstart-caption">Paste into Gemini chat once &mdash; creates your private sheet without deleting mail or labeling unfamiliar senders.</span>
+          <div class="quickstart-box-links"><a href="../demo/">Interactive Demo</a><a href="#reference-index">Technical Reference</a><a href="../release/manifest.json">Release Manifest</a><a href="https://github.com/FrankXLT/gemini-gmail-skill" rel="noopener noreferrer">GitHub</a></div>
+        </div>
+      </div>
+      <div class="docs-prose">
+        <p>Looking for local checksum verification or internal technical specs? Those live strictly in <a href="#reference-index">Chapter 06: Technical Reference</a>.</p>
+      </div>
     </section>
 
-    <section id="schedules-observing" class="doc-chapter" tabindex="-1" data-keywords="schedule nightly backfill weekly report observing mode proposed rules auto-starred important promotions tier a tier b cfg-cursor">
+    <section id="schedules-observing" class="doc-chapter" tabindex="-1" data-keywords="schedule daily inbox check nightly weekly summary report read-only scheduled actions important promotions human replies 12 categories 7 tags optional cleanup">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">02 &middot; Daily &amp; Weekly Rhythm</span>
-        <h2 class="docs-chapter-title">Two Recurring Schedules &amp; Safe Observing Mode</h2>
-        <p class="docs-chapter-summary">Watch-only nightly triage logs polite suggestions without touching unknown mail, while a weekly read-only digest summarizes trends.</p>
+        <h2 class="docs-chapter-title">Daily Inbox Check vs. Weekly Summary Report</h2>
+        <p class="docs-chapter-summary">The nightly check performs three safe, helpful actions while leaving unfamiliar senders untouched; the weekly summary report is 100% read-only.</p>
       </header>
       <div class="docs-subgrid">
         <div id="lifecycle" class="docs-mini-card">
-          <span class="docs-badge">Two Schedules &middot; WF-02 &amp; WF-03</span>
-          <h3>Nightly Observing Backfill &amp; Weekly Report</h3>
-          <p><strong>Nightly Observing Backfill</strong> runs watch-only triage against recent threads and updates your 6-tab Ledger. <strong>Weekly Read-Only Report</strong> renders a calm Quiet UI HTML digest (with Drive No-JS parity) without mutating Gmail labels or deleting messages.</p>
+          <span class="docs-badge">Two Scheduled Actions</span>
+          <h3>Daily Inbox Check &amp; Weekly Summary Report</h3>
+          <p><strong>Daily Inbox Check (nightly)</strong> sorts mail from senders you already approved, stars and returns real human replies buried outside your inbox, clears Google&rsquo;s mistaken yellow Important flags on pure store promotions, and logs new recurring senders as suggestions in your tracking sheet without touching them in Gmail. <strong>Weekly Summary Report (weekly)</strong> is 100% read-only&mdash;it never modifies a single email, star, or label, opens interactively in Gemini Canvas or any browser, and even works inside Google Drive&rsquo;s static preview.</p>
         </div>
         <div id="observing-mode" class="docs-mini-card">
-          <span class="docs-badge is-amber">Safety Guards</span>
-          <h3>Unlabeled Until Approved</h3>
-          <p>Unknown senders stay unlabeled in Gmail and log as <code>proposed</code> rows in <code>Rules</code>. <code>Auto-Starred</code> rescues genuine human replies on non-inbox threads, while false-positive <code>IMPORTANT</code> marks are stripped strictly on pure <code>CATEGORY_PROMOTIONS</code> <code>-is:starred</code> mail.</p>
+          <span class="docs-badge is-amber">Safe Defaults</span>
+          <h3>Unfamiliar Senders Stay Untouched</h3>
+          <p>New or unfamiliar senders stay completely unlabeled in Gmail and appear as suggestions in your tracking sheet for your review. Gemini never deletes emails, unsubscribes, or creates Gmail filters without your approval, and your manual stars and genuine Important messages stay permanently safe.</p>
         </div>
       </div>
       <div class="docs-prose">
-        <p>Every approved sender maps to an orthogonal flat taxonomy: <strong>12 flat Tier B categories</strong> plus <strong>7 Tier A utility pills</strong>, with <strong>zero vendor sub-folders</strong>. Bulk retention sweeps remain strictly locked behind explicit <code>CFG-CURSOR</code> confirmation.</p>
+        <p>Approved senders sort into <strong>12 everyday categories and 7 action tags</strong>&mdash;with <strong>zero vendor sub-folders</strong> to clutter Gmail. Bulk retention cleanups for old Promotions, Social, or Forums messages stay turned off unless you explicitly ask Gemini to run them.</p>
+        <p><strong>Optional one-time helper:</strong> If you are retiring hundreds of old nested labels, an optional Google Apps Script cleanup helper is available for that migration. Most people never need it.</p>
       </div>
     </section>
 
-    <section id="hygiene-trials" class="doc-chapter" tabindex="-1" data-keywords="receipts paperless candidate rubric filename pdf summary_only promo probation 90 day zero engagement rfc 8058 unsubscribe">
+    <section id="hygiene-trials" class="doc-chapter" tabindex="-1" data-keywords="optional receipt spotter paperless invoice pdf mailing list 90 days unread store promotions unsubscribe trash">
       <header class="docs-chapter-header">
-        <span class="docs-chapter-kicker">03 &middot; Inbox Hygiene</span>
-        <h2 class="docs-chapter-title">Receipt Trials &amp; 90-Day Promo Probation</h2>
-        <p class="docs-chapter-summary">High-detail receipts graduate to Paperless/Candidate only when all three proof criteria pass; zero-engagement promos stay gated behind RFC 8058 safety.</p>
+        <span class="docs-chapter-kicker">03 &middot; Optional Extras</span>
+        <h2 class="docs-chapter-title">Receipt Spotter &amp; 90-Day Mailing-List Check</h2>
+        <p class="docs-chapter-summary">Both features are completely optional&mdash;turn to them only if you want help spotting detailed receipts or clearing out store newsletters you never read.</p>
       </header>
       <div class="docs-prose">
-        <h3>3-Part <code>Paperless/Candidate</code> High-Detail Receipt Rubric</h3>
+        <h3>Optional Receipt Spotter (3-Part Check)</h3>
+        <p>Gemini separates real paid receipts and PDF invoices from bare shipping notices&mdash;with an optional tag if you use a Paperless document archive:</p>
         <ul class="docs-rubric-list">
-          <li><strong>(a) Settled Proof of Payment or Completion:</strong> Confirmed paid invoice, settled charge, or completed order receipt&mdash;never an unpaid quote or shipping estimate.</li>
-          <li><strong>(b) Itemized Breakdown or Attached PDF:</strong> Line-item quantities/totals in the body or an attached PDF (<code>filename:pdf</code>). Messages flagged <code>summary_only</code> are skipped.</li>
-          <li><strong>(c) Masked Card Last-4 or Invoice ID:</strong> Explicit masked payment method (e.g., card last-4 digits) or unique invoice/transaction reference number.</li>
+          <li><strong>(a) Settled Payment:</strong> A confirmed paid invoice, settled charge, or completed order receipt&mdash;never an unpaid quote, pre-order, or bare shipping notice.</li>
+          <li><strong>(b) Itemized Details or Attached PDF:</strong> Line-by-line items inside the email body or an attached PDF invoice. Bare link-only confirmations are skipped.</li>
+          <li><strong>(c) Card Last-4 or Invoice Number:</strong> A masked payment method (such as the last 4 digits of a card) or a clear invoice or order reference number.</li>
         </ul>
       </div>
       <div class="docs-subgrid">
         <article class="docs-mini-card">
-          <span class="docs-badge">90-Day Zero-Engagement</span>
-          <h4>5-Signal Probation Check</h4>
-          <p>A promotional sender qualifies only when all 5 signals equal zero (<code>== 0</code>): <code>orders_count</code>, <code>replies_count</code>, <code>opened_count</code>, <code>starred_count</code>, and <code>genuine_important_count</code>. Any hit marks the sender <code>exempt_engaged</code>.</p>
+          <span class="docs-badge">90 Quiet Days</span>
+          <h4>Checking Unread Store Mailing Lists</h4>
+          <p>A store mailing list is flagged only after 90+ days with zero orders, zero replies, zero opened emails, zero stars, and zero real account alerts. If you have ever interacted with that sender, it stays completely safe and untouched.</p>
         </article>
         <article class="docs-mini-card">
-          <span class="docs-badge is-amber">RFC 8058 Safety Gate</span>
-          <h4>Automatic One-Click vs. Trash Only</h4>
-          <p>Verified legitimate brands supporting RFC 8058 <code>AUTOMATIC</code> one-click unsubscribe enter <code>eligible_unsub_trash</code>. Unknown or <code>MANUAL</code> senders route to <code>eligible_trash_no_click</code>&mdash;the agent never clicks web unsubscribe links.</p>
+          <span class="docs-badge is-amber">Safe Unsubscribe Gate</span>
+          <h4>Verified One-Click vs. Filter to Trash</h4>
+          <p>Only after you approve, verified legitimate brands that support standard one-click unsubscribe headers can be unsubscribed and moved to Trash. For unknown or manual-link senders, Gemini never clicks web unsubscribe links&mdash;it only suggests sending future mail straight to Trash if you approve.</p>
         </article>
       </div>
     </section>
 
-    <section id="decisions" class="doc-chapter" tabindex="-1" data-keywords="approve hold steering queue decision bar open in gmail wf-04 native filter compilation older_than 30d in anywhere shard 1350 protected_do_not_delete">
+    <section id="decisions" class="doc-chapter" tabindex="-1" data-keywords="approve hold weekly review list steering queue open in gmail copy decisions built-in gmail filters existing filters">
       <header class="docs-chapter-header">
-        <span class="docs-chapter-kicker">04 &middot; Steering &amp; Automation</span>
-        <h2 class="docs-chapter-title">Weekly Approve &amp; Hold Steering &amp; Filter Compilation</h2>
-        <p class="docs-chapter-summary">Review suggested changes alongside direct Open in Gmail links, choose green Approve or blue Hold, and compile approved rules into native Gmail shards.</p>
+        <span class="docs-chapter-kicker">04 &middot; Weekly Review &amp; Filters</span>
+        <h2 class="docs-chapter-title">Approve, Hold &amp; Compact Built-In Gmail Filters</h2>
+        <p class="docs-chapter-summary">Check new suggestions with Open in Gmail links, click green Approve or blue Hold, and let Gemini bundle approved senders into compact built-in Gmail filters.</p>
       </header>
       <div class="hero-cta-row" style="justify-content:flex-start">
-        <span class="site-btn site-btn-approve">Approve (Green) &mdash; Promote &amp; Automate</span>
-        <span class="site-btn site-btn-hold">Hold (Blue) &mdash; Keep Observing</span>
-        <a class="site-btn site-btn-secondary" href="../demo/">Preview Steering Queue</a>
+        <span class="site-btn site-btn-approve">Approve (Green) &mdash; Put This Rule to Work</span>
+        <span class="site-btn site-btn-hold">Hold (Blue) &mdash; Keep Waiting</span>
+        <a class="site-btn site-btn-secondary" href="../demo/">Preview Sample Review List</a>
       </div>
       <div class="docs-prose">
-        <p>Inside the weekly Steering Queue, each row links directly via <strong>Open in Gmail</strong> so you can inspect original threads before choosing green <strong>Approve</strong> or blue <strong>Hold</strong>. Clicking selections builds a copy-ready decision bar to paste back to Gemini.</p>
-        <h3>WF-04 Native Gmail Filter Compilation</h3>
+        <p>At the bottom of your weekly report (labeled <strong>Steering Queue</strong> in the sample preview), every suggested sender or cleanup item includes an <strong>Open in Gmail</strong> link so you can inspect real threads before choosing green <strong>Approve</strong> or blue <strong>Hold</strong>. Click <strong>Copy decisions</strong> and paste that line back into Gemini chat.</p>
+        <h3>Compact Built-In Gmail Filters</h3>
         <ul>
-          <li><strong>History Backtest &amp; Alias Discovery:</strong> Approved rules backtest with <code>older_than:30d</code> and scan <code>in:anywhere</code> to catch sibling sender aliases before compiling.</li>
-          <li><strong>Bin-Packed Single-Label Shards:</strong> Rules pack into OR-grouped shards at <code>&lt;= 1,350</code> characters per query (cross-clause target <code>~500&ndash;700</code>, hard ceiling <code>&lt; 850</code>), created sequentially 1-per-wave so native Gmail filters sort mail with zero ongoing AI tokens.</li>
-          <li><strong>Legacy Hook Protection:</strong> Existing user filters and <code>protected_do_not_delete</code> legacy hooks remain permanently untouched and hard-blocked from Apps Script cleanup.</li>
+          <li><strong>Checks Past Mail First:</strong> Before creating a filter, Gemini tests each approved rule against older messages and looks for related sender addresses from the same company so nothing unexpected is caught.</li>
+          <li><strong>Compact, Automatic Rules:</strong> Approved senders are grouped cleanly into compact built-in Gmail filters&mdash;one label per rule, created one at a time&mdash;so future mail sorts automatically inside Gmail with zero ongoing AI usage.</li>
+          <li><strong>Existing Filters Stay Protected:</strong> Any Gmail filters you already created&mdash;and any special labels they depend on&mdash;remain permanently untouched.</li>
         </ul>
       </div>
     </section>
 
-    <section id="glossary" class="doc-chapter" tabindex="-1" data-keywords="glossary definitions release distribution folder 6-tab ledger observing mode quiet ui throughput report steering queue bin-packed filter shards">
+    <section id="glossary" class="doc-chapter" tabindex="-1" data-keywords="glossary common terms everyday definitions gmail tracking sheet daily inbox check weekly summary report review list categories action tags receipt spotter filters">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">05 &middot; Everyday Definitions</span>
         <h2 class="docs-chapter-title">Common Terms &amp; Everyday Definitions</h2>
-        <p class="docs-chapter-summary">Everyday definitions for the ledger tabs, safety modes, and filter terms used across the weekly report.</p>
+        <p class="docs-chapter-summary">Clear, jargon-free meanings for every phrase used on this site and in your weekly report.</p>
       </header>
       <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="glossary-caption">
         <table class="glossary-table">
-          <caption id="glossary-caption">Everyday definitions for terms in the workflows, ledger, and weekly report</caption>
+          <caption id="glossary-caption">Clear, everyday meanings for the phrases used in Gemini and your weekly report</caption>
           <thead>
             <tr>
               <th scope="col">Term</th>
@@ -365,46 +390,58 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Release Distribution Folder</th>
-              <td data-label="Everyday Meaning">The clean <code>release/</code> bundle holding tested skills, the JSON Schema, synthetic <code>.example</code> fixtures, and the SHA-256 manifest.</td>
+              <th scope="row">Gmail Tracking Sheet</th>
+              <td data-label="Everyday Meaning">Your private spreadsheet in Google Drive (created automatically by Gemini on first run) that keeps your categories, sender rules, history, and optional checks in one place.</td>
             </tr>
             <tr>
-              <th scope="row">6-Tab Google Sheet Ledger</th>
-              <td data-label="Everyday Meaning">Your private control spreadsheet (<code>Labels</code>, <code>Rules</code>, <code>Expirations</code>, <code>History</code>, <code>Legacy_Migration</code>, <code>Sender_Hygiene</code>) inside Google Drive.</td>
+              <th scope="row">Daily Inbox Check</th>
+              <td data-label="Everyday Meaning">The nightly scheduled run that sorts already-approved senders, stars and returns buried human replies, clears mistaken yellow Important flags on pure store promotions, and logs new recurring senders without touching them.</td>
             </tr>
             <tr>
-              <th scope="row">Observing Mode</th>
-              <td data-label="Everyday Meaning">Watch-only operation: unfamiliar senders remain unlabeled in Gmail while polite <code>proposed</code> suggestions accumulate for your review.</td>
+              <th scope="row">Weekly Summary Report</th>
+              <td data-label="Everyday Meaning">A 100% read-only visual report showing inbox trends and pending suggestions. Opens interactively in Gemini Canvas or any browser and even works inside Google Drive&rsquo;s static preview.</td>
             </tr>
             <tr>
-              <th scope="row">Quiet UI Throughput Report</th>
-              <td data-label="Everyday Meaning">A calm, read-only weekly HTML digest summarizing inbox volume, receipt trials, and pending decisions without cluttered alerts.</td>
+              <th scope="row">Weekly Review List</th>
+              <td data-label="Everyday Meaning">The decision checklist at the bottom of your weekly report (shown as the <strong>Steering Queue</strong> section in the sample preview) where you click green <strong>Approve</strong> or blue <strong>Hold</strong>.</td>
             </tr>
             <tr>
-              <th scope="row">Steering Queue</th>
-              <td data-label="Everyday Meaning">The interactive list inside the weekly report where you click green <strong>Approve</strong> or blue <strong>Hold</strong> before any rule or unsubscribe executes.</td>
+              <th scope="row">12 Everyday Categories &amp; 7 Action Tags</th>
+              <td data-label="Everyday Meaning">The compact set of flat top-level Gmail labels (like Finance &amp; Insurance, Travel &amp; Transit, Orders, and Security) used instead of hundreds of cluttered vendor sub-folders.</td>
             </tr>
             <tr>
-              <th scope="row">Bin-Packed Filter Shards</th>
-              <td data-label="Everyday Meaning">Compact OR-grouped native Gmail rules packed under <code>&lt;= 1,350</code> chars so approved senders sort automatically at delivery time.</td>
+              <th scope="row">Receipt Spotter (Optional)</th>
+              <td data-label="Everyday Meaning">An optional check that picks out real paid itemized receipts and PDF invoices from bare shipping notices, with an optional tag if you use a Paperless archive.</td>
+            </tr>
+            <tr>
+              <th scope="row">Compact Built-In Gmail Filters</th>
+              <td data-label="Everyday Meaning">Short, automatic Gmail rules created after you approve senders so future mail sorts itself at delivery time without needing AI.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms">
+    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms ledger tier a tier b cfg-cursor rfc 8058 shards quiet ui drive no-js sankey chord trifecta draft 2020-12 json schema wf-01 wf-02 wf-03 wf-04">
       <header class="docs-chapter-header">
-        <span class="docs-chapter-kicker">06 &middot; Integrity &amp; Reference</span>
-        <h2 class="docs-chapter-title">Version Parity &amp; Technical Reference</h2>
-        <p class="docs-chapter-summary">Verify local bundle parity with WF-01 and browse the four modular Gemini skills alongside architecture, schema, and synthetic fixtures.</p>
+        <span class="docs-chapter-kicker">06 &middot; Maintainer &amp; Technical Reference</span>
+        <h2 class="docs-chapter-title">Maintainer &amp; Technical Reference</h2>
+        <p class="docs-chapter-summary">Verify local bundle parity with WF-01 checksum verification, inspect the 6-tab Google Sheet Ledger, Draft 2020-12 JSON Schema, raw tab/status names, bin-packed filter shard limits, and modular release artifacts.</p>
       </header>
-      <div class="copy-box">
+      <div class="copy-box is-single-line">
         <pre id="docs-ref-verify-cmd"><code>python3 scripts/verify_manifest.py --strict --json</code></pre>
         <div class="copy-actions">
-          <button class="copy-btn" type="button" data-copy-target="docs-ref-verify-cmd">Copy</button>
+          <button class="copy-btn" type="button" data-copy-target="docs-ref-verify-cmd" aria-label="Copy manifest verification command">Copy</button>
           <span class="copy-tip" role="status" aria-live="polite"></span>
         </div>
+      </div>
+      <div class="docs-prose">
+        <h3>Internal Architecture, Ledger &amp; Filter Specifications</h3>
+        <ul>
+          <li><strong>6-Tab Google Sheet Ledger:</strong> <code>Labels</code>, <code>Rules</code> (holds <code>CFG-CURSOR</code>), <code>Expirations</code>, <code>History</code>, <code>Legacy_Migration</code> (<code>protected_do_not_delete</code> / <code>ready_to_delete_apps_script</code>), and <code>Sender_Hygiene</code> (<code>summary_only</code>, <code>exempt_engaged</code>, <code>eligible_unsub_trash</code>, <code>eligible_trash_no_click</code>).</li>
+          <li><strong>Taxonomy, Hygiene &amp; Filter Shard Limits:</strong> Orthogonal flat taxonomy (12 flat Tier B categories + 7 Tier A pills including <code>Auto-Starred</code>), 3-part <code>Paperless/Candidate</code> rubric (<code>filename:pdf</code>), <code>CATEGORY_PROMOTIONS</code> <code>-is:starred</code> false-positive cleanup, <code>RFC 8058</code> <code>AUTOMATIC</code> gating, <code>older_than:30d</code> backtest across <code>in:anywhere</code>, and bin-packed single-label filter shards (<code>&lt;= 1,350</code> chars OR-grouped; <code>~500&ndash;700</code> chars target, <code>&lt; 850</code> hard ceiling).</li>
+          <li><strong>Weekly Report Contract:</strong> Quiet UI v3.3 HTML with Drive No-JS radio parity, embedded <code>&lt;script type="application/json" id="nexus-report-data"&gt;</code>, Draft 2020-12 JSON Schema (<code>1.0.0</code>), 3 aligned stacked bar charts, Trifecta Sankey &amp; 3-sector Chord visualizations, synthetic <code>.example</code> fixtures, and WF-01 SHA-256 manifest verification.</li>
+        </ul>
       </div>
       <div class="docs-prose"><h3>4 Modular Gemini Skills</h3></div>
       <ul class="docs-ref-list">
@@ -434,11 +471,11 @@
   <div class="docs-toc-sheet-body">
     <nav class="docs-toc-modal-list" aria-label="Mobile chapters navigation">
       <a class="docs-rail-link" href="#gemini-setup-guide"><span class="docs-toc-num">01</span><span class="docs-toc-label">4-Step Gemini Setup</span></a>
-      <a class="docs-rail-link" href="#schedules-observing"><span class="docs-toc-num">02</span><span class="docs-toc-label">Schedules &amp; Observing Mode</span></a>
-      <a class="docs-rail-link" href="#hygiene-trials"><span class="docs-toc-num">03</span><span class="docs-toc-label">Receipts &amp; Promo Probation</span></a>
+      <a class="docs-rail-link" href="#schedules-observing"><span class="docs-toc-num">02</span><span class="docs-toc-label">Daily Check &amp; Weekly Report</span></a>
+      <a class="docs-rail-link" href="#hygiene-trials"><span class="docs-toc-num">03</span><span class="docs-toc-label">Receipts &amp; Mailing Lists</span></a>
       <a class="docs-rail-link" href="#decisions"><span class="docs-toc-num">04</span><span class="docs-toc-label">Approve, Hold &amp; Filters</span></a>
       <a class="docs-rail-link" href="#glossary"><span class="docs-toc-num">05</span><span class="docs-toc-label">Common Terms</span></a>
-      <a class="docs-rail-link" href="#reference-index"><span class="docs-toc-num">06</span><span class="docs-toc-label">Parity &amp; Technical Ref</span></a>
+      <a class="docs-rail-link" href="#reference-index"><span class="docs-toc-num">06</span><span class="docs-toc-label">Technical Reference</span></a>
     </nav>
   </div>
 </dialog>

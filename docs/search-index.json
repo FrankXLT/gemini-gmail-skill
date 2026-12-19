@@ -6,8 +6,8 @@
   "items": [
     {
       "id": "gmail-skill-overview",
-      "title": "Gmail Management Skill · Built for Gemini Agent",
-      "summary": "Four drop-in Markdown skills (no CLI, IDE plugin, or MCP server) connecting Gmail and a private 6-tab Google Sheet Ledger in Drive for calm, human-reviewed inbox organization.",
+      "title": "Gmail Management Skill · Built for Gemini",
+      "summary": "Four drop-in Markdown skills (no command line, plugin, or server required) connecting Gmail and a private Gmail Tracking Sheet in Google Drive for calm, human-reviewed inbox organization.",
       "section": "Overview",
       "scope": "projects",
       "pillar": "Projects",
@@ -18,8 +18,8 @@
         "gemini",
         "gmail",
         "markdown skills",
-        "6-tab ledger",
-        "built for gemini agent",
+        "gmail tracking sheet",
+        "built for gemini",
         "human-in-the-loop",
         "overview",
         "v1.0.0"
@@ -28,7 +28,7 @@
     {
       "id": "gmail-skill-setup",
       "title": "Get Started in Gemini (4 Steps)",
-      "summary": "Drop the 4 Markdown skills from release/skills/ into Gemini, connect Gmail and your 6-tab Google Sheet Ledger, enable the nightly and weekly schedules, and steer weekly.",
+      "summary": "Add the 4 Markdown skills to Gemini, enable Google Workspace so Gemini creates your private tracking Google Sheet automatically, ask Gemini in chat to create the two Scheduled Actions (Daily Inbox Check and Weekly Summary Report — no pre-built settings toggles), and review weekly.",
       "section": "Setup",
       "scope": "projects",
       "pillar": "Projects",
@@ -40,16 +40,17 @@
         "quickstart",
         "4 steps",
         "gemini",
-        "google sheet ledger",
-        "nightly observing backfill",
-        "weekly read-only report",
-        "verify_manifest"
+        "google workspace",
+        "scheduled actions",
+        "gmail tracking sheet",
+        "daily inbox check",
+        "weekly summary report"
       ]
     },
     {
       "id": "gmail-skill-modular-skills",
-      "title": "The 4 Drop-In Modular Skills",
-      "summary": "Observing Triage, Inbox Hygiene & Receipt Trials, Weekly Canvas Report & Steering Queue, and Built-In Filter Compiler—ordered by your weekly workflow.",
+      "title": "The 4 Drop-In Markdown Skills",
+      "summary": "Daily Inbox Check, Receipt Spotter & 90-day mailing-list check, 100% read-only Weekly Summary Report & Weekly Review List, and Compact Built-In Gmail Filters—ordered to match your weekly routine.",
       "section": "Skills",
       "scope": "projects",
       "pillar": "Projects",
@@ -59,17 +60,17 @@
       "keywords": [
         "4 skills",
         "modular",
-        "observing triage",
-        "inbox hygiene",
-        "weekly report",
-        "filter compiler",
+        "daily inbox check",
+        "receipt spotter",
+        "weekly summary report",
+        "gmail filters",
         "release/skills"
       ]
     },
     {
       "id": "gmail-skill-privacy",
       "title": "Privacy First: Fictional .example Data Only",
-      "summary": "Every sample report and 12-week dataset uses fictional .example domains only—zero real emails, Drive IDs, LAN hosts, or private counts; live data stays in your Google account.",
+      "summary": "Every sample report and 12-week dataset uses fictional .example domains only—zero real emails, Drive IDs, local hostnames, or private counts; live data stays inside your Google account.",
       "section": "Privacy",
       "scope": "projects",
       "pillar": "Projects",
@@ -80,16 +81,16 @@
         "privacy",
         "zero pii",
         ".example",
-        "synthetic data",
+        "fictional data",
         "google drive",
-        "private ledger",
+        "gmail tracking sheet",
         "security"
       ]
     },
     {
       "id": "gmail-skill-resources",
       "title": "Key Files & Release Bundle",
-      "summary": "Direct links to the standalone sample report, Draft 2020-12 JSON Schema, SHA-256 manifest, architecture guide, workflows, and llms.txt index.",
+      "summary": "Direct links to the standalone sample report, weekly report JSON Schema, SHA-256 checksum manifest, architecture guide, workflows guide, and llms.txt index.",
       "section": "Resources",
       "scope": "projects",
       "pillar": "Projects",
@@ -108,8 +109,8 @@
     },
     {
       "id": "gmail-skill-demo",
-      "title": "Interactive Weekly Report Demo (Quiet UI v3.3)",
-      "summary": "Explore the pre-hydrated 12-week synthetic .example report with 3 aligned stacked bar charts, zero-jitter Sankey and Chord views, Drive No-JS radio parity, and Approve/Hold controls.",
+      "title": "Interactive Weekly Summary Report Demo",
+      "summary": "Explore the pre-filled 12-week fictional .example report (Nexus-Lite is the template name populated with fictional .example sample senders) with stacked bar charts, flow views, Google Drive static preview compatibility, and Approve/Hold review controls.",
       "section": "Demo",
       "scope": "projects",
       "pillar": "Projects",
@@ -119,19 +120,19 @@
       "keywords": [
         "demo",
         "report preview",
-        "quiet ui v3.3",
-        "sankey",
-        "chord",
+        "weekly summary report",
+        "nexus-lite",
+        ".example",
         "stacked bar",
-        "drive no-js",
+        "static preview",
         "approve",
         "hold"
       ]
     },
     {
       "id": "gmail-skill-docs",
-      "title": "Docs · Gemini Setup Guide & Docs",
-      "summary": "Six-chapter Gemini Setup Guide and documentation hub covering the 4 Markdown skills, Two Recurring Schedules & Safe Observing Mode (WF-02 & WF-03), receipt and promo hygiene, Approve & Hold steering (WF-04), glossary, and WF-01 parity.",
+      "title": "Docs · Gemini Setup Guide & Everyday Docs",
+      "summary": "Six-chapter setup guide and everyday documentation covering the 4 Markdown skills, Daily Inbox Check vs. 100% read-only Weekly Summary Report, optional Receipt Spotter and 90-day mailing-list check, Approve & Hold review, common terms, and release parity.",
       "section": "Docs",
       "scope": "projects",
       "pillar": "Projects",
@@ -143,16 +144,17 @@
         "gemini setup guide",
         "how it works",
         "human-in-the-loop",
-        "observing mode",
-        "steering queue",
+        "daily inbox check",
+        "weekly summary report",
+        "weekly review list",
         "reversible",
         "guide"
       ]
     },
     {
       "id": "gmail-skill-gemini-setup-guide",
-      "title": "Gemini Setup Guide (4-Step Gemini Setup Flow)",
-      "summary": "Chapter 01: Step-by-step Gemini walkthrough to load the 4 Markdown skills, connect Gmail and the 6-tab Google Sheet Ledger, schedule nightly and weekly runs, and steer weekly.",
+      "title": "Gemini Setup Guide (4-Step Setup Flow)",
+      "summary": "Chapter 01: Step-by-step Gemini walkthrough to add the 4 Markdown skills, enable Google Workspace so Gemini creates your private tracking Google Sheet automatically, ask Gemini in chat to create the two Scheduled Actions (no pre-built settings toggles), and review weekly with Approve or Hold.",
       "section": "Docs",
       "scope": "projects",
       "pillar": "Projects",
@@ -162,17 +164,18 @@
       "keywords": [
         "gemini setup guide",
         "4 steps",
-        "4-step gemini setup flow",
+        "4-step setup",
         "skills",
-        "6-tab ledger",
-        "schedules",
-        "steering"
+        "google workspace",
+        "gmail tracking sheet",
+        "scheduled actions",
+        "weekly review list"
       ]
     },
     {
       "id": "gmail-skill-schedules-observing",
-      "title": "Two Recurring Schedules & Safe Observing Mode",
-      "summary": "Chapter 02: Two Recurring Schedules & Safe Observing Mode (WF-02 & WF-03)—watch-only Nightly Observing Backfill and Weekly Read-Only Report schedules with non-destructive Observing Mode safeguards.",
+      "title": "Two Recurring Schedules & Safe Daily Checks",
+      "summary": "Chapter 02: Contrasts the Daily Inbox Check (sorts already-approved senders, stars and returns buried human replies to your inbox, clears mistaken Important markers on pure store promotions, and logs unfamiliar senders without touching them) with the 100% read-only Weekly Summary Report.",
       "section": "Docs",
       "scope": "projects",
       "pillar": "Projects",
@@ -181,20 +184,19 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/docs/#schedules-observing",
       "keywords": [
         "schedules",
+        "scheduled actions",
         "two recurring schedules",
-        "observing mode",
-        "nightly backfill",
-        "weekly report",
-        "wf-02",
-        "wf-03",
-        "proposed",
-        "auto-starred"
+        "daily inbox check",
+        "weekly summary report",
+        "read-only",
+        "sender suggestions",
+        "buried replies"
       ]
     },
     {
       "id": "gmail-skill-lifecycle",
-      "title": "Nightly Observing Backfill & Weekly Report (WF-02 & WF-03)",
-      "summary": "Chapter 02 card: Two Recurring Schedules & Safe Observing Mode (WF-02 & WF-03)—watch-only Nightly Observing Backfill updates the 6-tab Ledger and Weekly Read-Only Report renders a Quiet UI digest with Drive No-JS parity.",
+      "title": "Daily Inbox Check & Weekly Summary Report",
+      "summary": "Chapter 02 card: The Daily Inbox Check stars and returns buried human replies to your inbox and updates your Gmail Tracking Sheet while leaving unfamiliar senders untouched, and the 100% read-only Weekly Summary Report builds an interactive digest that also works inside Google Drive's static preview.",
       "section": "Docs",
       "scope": "projects",
       "pillar": "Projects",
@@ -203,19 +205,19 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/docs/#lifecycle",
       "keywords": [
         "two schedules",
-        "wf-02",
-        "wf-03",
-        "nightly observing backfill",
-        "weekly read-only report",
-        "observing mode",
-        "6-tab ledger",
-        "drive no-js"
+        "daily inbox check",
+        "weekly summary report",
+        "read-only",
+        "buried replies",
+        "gmail tracking sheet",
+        "google drive",
+        "static preview"
       ]
     },
     {
       "id": "gmail-skill-observing-mode",
-      "title": "Observing Mode & Non-Destructive Safeguards",
-      "summary": "Unknown senders stay unlabeled in Gmail while logged as proposed in Rules, using 12 flat macro categories, 7 utility pills, Auto-Starred rescue, and pure-promo IMPORTANT cleanup.",
+      "title": "Safe Defaults & Non-Destructive Safeguards",
+      "summary": "Unfamiliar senders stay untouched and unlabeled in Gmail while logged as sender suggestions in your sheet—never deleting, unsubscribing, or creating filters without your approval—while starring and returning buried human replies to your inbox and clearing mistaken Important markers on pure store promotions.",
       "section": "Safety",
       "scope": "projects",
       "pillar": "Projects",
@@ -223,19 +225,19 @@
       "path": "./docs/#observing-mode",
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/docs/#observing-mode",
       "keywords": [
-        "observing mode",
-        "proposed",
-        "auto-starred",
+        "safe defaults",
+        "sender suggestions",
+        "buried replies",
         "important cleanup",
         "flat labels",
-        "12 categories",
-        "7 pills"
+        "12 everyday categories",
+        "7 action tags"
       ]
     },
     {
       "id": "gmail-skill-hygiene-trials",
-      "title": "Receipt Trials & 90-Day Promo Probation",
-      "summary": "Chapter 03: Three-part Paperless/Candidate receipt rubric (settled payment + itemized/PDF + masked ID) and 90-day zero-engagement promo probation with RFC 8058 gating.",
+      "title": "Receipt Spotter & 90-Day Mailing-List Check",
+      "summary": "Chapter 03: Optional Receipt Spotter checks for a settled payment, itemized breakdown or PDF, and masked payment/invoice ID for a Paperless archive tag; the optional 90-day unread mailing-list check flags ignored promotions with zero engagement for your review.",
       "section": "Hygiene",
       "scope": "projects",
       "pillar": "Projects",
@@ -243,20 +245,19 @@
       "path": "./docs/#hygiene-trials",
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/docs/#hygiene-trials",
       "keywords": [
-        "hygiene trials",
-        "receipt trials",
-        "paperless/candidate",
-        "90-day promo probation",
-        "sender_hygiene",
-        "rfc 8058",
-        "eligible_unsub_trash",
-        "eligible_trash_no_click"
+        "hygiene",
+        "receipt spotter",
+        "paperless",
+        "90-day mailing-list check",
+        "inbox hygiene",
+        "unsubscribe",
+        "opt-in"
       ]
     },
     {
       "id": "gmail-skill-approve-hold",
-      "title": "Approve & Hold Steering & Filter Compilation",
-      "summary": "Chapter 04: Green Approve promotes routing rules to bin-packed native Gmail filter compilation, Paperless/Candidate receipts, or RFC 8058 unsubscribe; blue Hold keeps observing with zero Gmail changes.",
+      "title": "Approve & Hold Review & Gmail Filter Builder",
+      "summary": "Chapter 04: Green Approve promotes suggested routing rules to native Gmail filters, optional Paperless receipt tags, or sender unsubscribe/cleanup actions; blue Hold keeps watching with zero Gmail changes.",
       "section": "Steering",
       "scope": "projects",
       "pillar": "Projects",
@@ -266,17 +267,16 @@
       "keywords": [
         "approve",
         "hold",
-        "steering queue",
-        "filter compilation",
-        "rfc 8058",
-        "paperless/candidate",
+        "weekly review list",
+        "gmail filters",
+        "paperless",
         "decision bar"
       ]
     },
     {
       "id": "gmail-skill-glossary",
       "title": "Common Terms & Everyday Definitions",
-      "summary": "Chapter 05: Everyday definitions for Release Distribution Folder, 6-Tab Google Sheet Ledger, Observing Mode, Quiet UI Throughput Report, Steering Queue, and Bin-Packed Filter Shards.",
+      "summary": "Chapter 05: Everyday definitions for Gmail Tracking Sheet, Daily Inbox Check, Weekly Summary Report, Weekly Review List, 12 Everyday Categories & 7 Action Tags, Receipt Spotter (Optional), and Compact Built-In Gmail Filters.",
       "section": "Glossary",
       "scope": "projects",
       "pillar": "Projects",
@@ -286,17 +286,20 @@
       "keywords": [
         "glossary",
         "definitions",
-        "6-tab ledger",
-        "observing mode",
-        "quiet ui",
-        "filter shards",
-        "steering queue"
+        "gmail tracking sheet",
+        "daily inbox check",
+        "weekly summary report",
+        "weekly review list",
+        "12 everyday categories",
+        "7 action tags",
+        "receipt spotter",
+        "compact built-in gmail filters"
       ]
     },
     {
       "id": "gmail-skill-reference-index",
-      "title": "Version Parity & Technical Reference",
-      "summary": "Chapter 06: Navigate directly from Docs to ARCHITECTURE.md, WORKFLOWS.md, llms.txt, release/manifest.json SHA-256 parity, and the interactive Quiet UI demo.",
+      "title": "Maintainer & Technical Reference",
+      "summary": "Chapter 06: Jump directly from Docs to the Architecture Guide, Workflows Guide, llms.txt index, release/manifest.json SHA-256 verification, and the interactive sample Weekly Summary Report.",
       "section": "Reference",
       "scope": "projects",
       "pillar": "Projects",
@@ -316,8 +319,8 @@
     },
     {
       "id": "skill-nexus-email-triage",
-      "title": "Skill: nexus-email-triage.md (Observing Triage)",
-      "summary": "Observing-mode Gmail triage against the 6-tab ledger: 12 Tier B categories, 7 Tier A pills, Paperless/* ingestion, Auto-Starred rescue, and pure-promo IMPORTANT cleanup.",
+      "title": "Skill: nexus-email-triage.md (Daily Inbox Check)",
+      "summary": "Runs the Daily Inbox Check against your Gmail Tracking Sheet: sorts already-approved senders into 12 categories and 7 action tags, stars and returns buried human replies to your inbox, clears mistaken Important flags on pure store promotions, and logs unfamiliar senders without touching them.",
       "section": "Skill",
       "scope": "projects",
       "pillar": "Projects",
@@ -326,18 +329,17 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-email-triage.md",
       "keywords": [
         "nexus-email-triage",
-        "triage",
-        "observing mode",
-        "auto-starred",
-        "category_promotions",
-        "lifecycle sweeps",
-        "6-tab ledger"
+        "daily inbox check",
+        "buried replies",
+        "promotions",
+        "retention",
+        "gmail tracking sheet"
       ]
     },
     {
       "id": "skill-nexus-inbox-hygiene",
-      "title": "Skill: nexus-inbox-hygiene.md (Receipt Trials & Promo Probation)",
-      "summary": "Read-only Sender_Hygiene audits for the 3-part Paperless/Candidate receipt rubric (settled + itemized/PDF + ID) and 90-day promo probation with RFC 8058 AUTOMATIC vs no-click gating.",
+      "title": "Skill: nexus-inbox-hygiene.md (Receipt Spotter & 90-Day Check)",
+      "summary": "Read-only inbox hygiene checks in your Gmail Tracking Sheet for the optional Receipt Spotter (settled payment + itemized/PDF + masked ID for Paperless archive tags) and the optional 90-day unread mailing-list check across zero-engagement promotions—never deleting or unsubscribing without approval.",
       "section": "Skill",
       "scope": "projects",
       "pillar": "Projects",
@@ -346,19 +348,17 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-inbox-hygiene.md",
       "keywords": [
         "nexus-inbox-hygiene",
-        "sender_hygiene",
-        "paperless/candidate",
-        "receipt trial",
-        "90-day promo probation",
-        "rfc 8058",
-        "eligible_unsub_trash",
-        "eligible_trash_no_click"
+        "inbox hygiene",
+        "paperless",
+        "receipt spotter",
+        "90-day mailing-list check",
+        "unsubscribe"
       ]
     },
     {
       "id": "skill-nexus-weekly-report",
-      "title": "Skill: nexus-weekly-report.md (Quiet UI v3.3 Report)",
-      "summary": "Strictly read-only Quiet UI HTML digest embedding Draft 2020-12 JSON, Drive No-JS radio tab parity, aligned stacked bar charts, Sankey/Chord flows, and Approve/Hold controls.",
+      "title": "Skill: nexus-weekly-report.md (Weekly Summary Report)",
+      "summary": "100% read-only Weekly Summary Report builder that never modifies any email, star, or label—renders an interactive HTML digest for Gemini Canvas or any browser, works in Google Drive's static preview, and includes Approve/Hold review controls.",
       "section": "Skill",
       "scope": "projects",
       "pillar": "Projects",
@@ -367,18 +367,19 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-weekly-report.md",
       "keywords": [
         "nexus-weekly-report",
-        "quiet ui",
+        "weekly summary report",
         "nexus-report-data",
-        "drive no-js",
+        "static preview",
+        "google drive",
         "canvas",
-        "steering queue",
+        "weekly review list",
         "read-only"
       ]
     },
     {
       "id": "skill-nexus-filter-compiler",
-      "title": "Skill: nexus-filter-compiler.md (Bin-Packed Filter Shards)",
-      "summary": "Compiles approved Rules into single-label native Gmail filter shards (<= 1,350 chars OR-grouped; ~500-700 / < 850 cross-clause) after older_than:30d backtests and alias discovery.",
+      "title": "Skill: nexus-filter-compiler.md (Gmail Filter Builder)",
+      "summary": "Turns approved rules from your Gmail Tracking Sheet into compact built-in Gmail filters (grouped up to 1,350 characters per filter rule) after 30-day lookback tests and alias discovery, while keeping existing user filters untouched.",
       "section": "Skill",
       "scope": "projects",
       "pillar": "Projects",
@@ -387,18 +388,16 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-filter-compiler.md",
       "keywords": [
         "nexus-filter-compiler",
-        "bin-packed",
-        "filter shards",
-        "1350 chars",
-        "850 chars",
-        "older_than:30d",
-        "protected_do_not_delete"
+        "gmail filters",
+        "compact built-in gmail filters",
+        "30-day lookback",
+        "legacy filters"
       ]
     },
     {
       "id": "example-weekly-report-html",
       "title": "Standalone Sample Report (example-report-v1.0.0.html)",
-      "summary": "Self-contained Quiet UI v3.3 HTML weekly throughput report pre-hydrated with synthetic .example data and Drive No-JS radio tabs.",
+      "summary": "Self-contained HTML Weekly Summary Report (using the Nexus-Lite sample template header) pre-filled with fictional .example senders, interactive charts, and Google Drive static preview compatibility.",
       "section": "Example",
       "scope": "projects",
       "pillar": "Projects",
@@ -408,15 +407,16 @@
       "keywords": [
         "example-report-v1.0.0.html",
         "standalone",
-        "quiet ui",
-        "synthetic",
-        "drive no-js"
+        "weekly summary report",
+        "nexus-lite",
+        "fictional",
+        "static preview"
       ]
     },
     {
       "id": "example-sample-data-json",
-      "title": "Synthetic 12-Week Dataset (sample-data.json)",
-      "summary": "100% synthetic 12-week weekly report payload validated against Draft 2020-12 JSON Schema using fictional .example domains only.",
+      "title": "Fictional 12-Week Dataset (sample-data.json)",
+      "summary": "100% fictional 12-week weekly report dataset validated against the weekly report JSON Schema using fictional .example domains only.",
       "section": "Example",
       "scope": "projects",
       "pillar": "Projects",
@@ -426,15 +426,15 @@
       "keywords": [
         "sample-data.json",
         "12-week",
-        "synthetic",
+        "fictional",
         ".example",
         "json payload"
       ]
     },
     {
       "id": "schema-weekly-report",
-      "title": "Weekly Report JSON Schema (Draft 2020-12)",
-      "summary": "Canonical schema (version 1.0.0, schema_version 1.0.0) governing weekly throughput metrics, receipt trials, promo probation, and Steering Queue payloads.",
+      "title": "Weekly Report JSON Schema (nexus-weekly-report.schema.json)",
+      "summary": "Canonical JSON Schema (version 1.0.0, schema_version 1.0.0) defining weekly volume metrics, Receipt Spotter results, 90-day mailing-list checks, and Approve/Hold review payloads.",
       "section": "Schema",
       "scope": "projects",
       "pillar": "Projects",
@@ -443,7 +443,6 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/release/schemas/nexus-weekly-report.schema.json",
       "keywords": [
         "json schema",
-        "draft 2020-12",
         "nexus-weekly-report.schema.json",
         "check-jsonschema",
         "contract"
@@ -452,7 +451,7 @@
     {
       "id": "release-manifest-sha256",
       "title": "Release v1.0.0 Manifest & SHA-256 Parity",
-      "summary": "Authoritative release/manifest.json inventory tracking byte lengths and SHA-256 checksums across skills/, schemas/, and examples/ for verify_manifest.py.",
+      "summary": "Authoritative release/manifest.json inventory tracking byte sizes and SHA-256 checksums across skills/, schemas/, and examples/ for verify_manifest.py.",
       "section": "Release",
       "scope": "projects",
       "pillar": "Projects",
@@ -465,14 +464,13 @@
         "checksum",
         "parity",
         "verify_manifest.py",
-        "wf-01",
         "release"
       ]
     },
     {
       "id": "architecture-doc",
-      "title": "Architecture & 6-Tab Google Sheet Ledger",
-      "summary": "System architecture covering Labels, Rules, Expirations, History, Legacy_Migration, and Sender_Hygiene, orthogonal color taxonomy, and Apps Script dry-run cleanup.",
+      "title": "Architecture & Gmail Tracking Sheet",
+      "summary": "System architecture covering the Gmail Tracking Sheet (Labels, Rules, Expirations, History, Legacy Migration, and Inbox Hygiene tabs), label color design, filter builder rules, and optional one-time Apps Script old-folder cleanup.",
       "section": "Architecture",
       "scope": "projects",
       "pillar": "Projects",
@@ -481,20 +479,20 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/architecture/ARCHITECTURE.md",
       "keywords": [
         "architecture",
-        "6-tab ledger",
+        "gmail tracking sheet",
         "labels",
         "rules",
         "expirations",
         "history",
-        "legacy_migration",
-        "sender_hygiene",
+        "legacy migration",
+        "inbox hygiene",
         "apps script"
       ]
     },
     {
       "id": "workflows-doc",
-      "title": "Workflows (WF-01 to WF-04) & Pre-Release Gates",
-      "summary": "Operational contracts for manifest parity (WF-01), observing triage (WF-02), weekly report & hygiene steering (WF-03), filter shard compilation (WF-04), and verification gates.",
+      "title": "Workflows Guide & Pre-Release Checks",
+      "summary": "Step-by-step operational contracts for manifest checksum verification, Daily Inbox Check, 100% read-only Weekly Summary Report & Weekly Review List, native Gmail filter building, and pre-release verification checks.",
       "section": "Workflows",
       "scope": "projects",
       "pillar": "Projects",
@@ -503,19 +501,17 @@
       "url": "https://projects.oaworkbench.org/gemini-gmail-skill/WORKFLOWS.md",
       "keywords": [
         "workflows",
-        "wf-01",
-        "wf-02",
-        "wf-03",
-        "wf-04",
-        "pre-release gates",
+        "pre-release checks",
         "pii_scan",
-        "stage_pages"
+        "stage_pages",
+        "daily inbox check",
+        "weekly summary report"
       ]
     },
     {
       "id": "llms-txt-index",
-      "title": "llms.txt · Machine-Readable Agent Index",
-      "summary": "Concise AI-crawler summary listing verification commands, core skill contracts, JSON schema, synthetic sample data, and GitHub Pages portal links.",
+      "title": "llms.txt · Machine-Readable Gemini Index",
+      "summary": "Concise index for AI tools and crawlers listing maintainer verification commands, the 4 Gemini skill contracts, JSON Schema, fictional sample data, and portal links.",
       "section": "Index",
       "scope": "projects",
       "pillar": "Projects",
@@ -525,7 +521,7 @@
       "keywords": [
         "llms.txt",
         "ai index",
-        "gemini agent",
+        "built for gemini",
         "verification",
         "skills",
         "release bundle"

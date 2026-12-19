@@ -126,17 +126,27 @@
   window.addEventListener("resize", () => { if (active && isOpen(active.el)) clampPopover(active.el, active.trigger); }, { passive: true });
 
   const copyTimers = new WeakMap();
+  let lastCopyMsg = "";
   const copyText = async (text) => {
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       try { await navigator.clipboard.writeText(text); return true; } catch { /* fallback */ }
     }
+    const prevFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const ta = Object.assign(document.createElement("textarea"), { value: text });
     ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
     ta.style.cssText = "position:fixed;opacity:0;inset-inline-start:-9999px";
-    document.body.appendChild(ta); ta.select();
     let ok = false;
-    try { ok = document.execCommand("copy"); } catch { ok = false; }
-    ta.remove();
+    try {
+      document.body.appendChild(ta);
+      ta.select();
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    } finally {
+      ta.remove();
+      if (prevFocus?.isConnected) prevFocus.focus({ preventScroll: true });
+    }
     return ok;
   };
   const findCopyTip = (btn) => {
@@ -166,12 +176,21 @@
       delete btn.dataset.failed;
       btn.dataset.copied = "true";
       setCopyBtnLabel(btn, "Copied");
-      if (tip) { delete tip.dataset.failed; tip.textContent = "Copied"; }
+      if (tip) {
+        delete tip.dataset.failed;
+        const msg = lastCopyMsg === "Copied" ? "Copied\u00A0" : "Copied";
+        lastCopyMsg = msg;
+        tip.textContent = msg;
+      }
     } else {
       delete btn.dataset.copied;
       btn.dataset.failed = "true";
       setCopyBtnLabel(btn, "Failed");
-      if (tip) { tip.dataset.failed = "true"; tip.textContent = "Copy failed"; }
+      if (tip) {
+        tip.dataset.failed = "true";
+        lastCopyMsg = "Copy failed";
+        tip.textContent = lastCopyMsg;
+      }
     }
     copyTimers.set(btn, window.setTimeout(() => resetCopyState(btn, tip), 1800));
   };
@@ -191,32 +210,39 @@
   });
 
   const QUICKSTART_DEFAULTS = {
-    prompt: "Load the 4 skills from release/skills/ (nexus-email-triage.md, nexus-inbox-hygiene.md, nexus-weekly-report.md, nexus-filter-compiler.md). Connect Gmail and my private 6-tab Google Sheet Ledger (Labels, Rules, Expirations, History, Legacy_Migration, Sender_Hygiene) in Observing mode only. Never delete or unsubscribe automatically—emit proposed rows and a read-only weekly Quiet UI report for my Approve or Hold review.",
-    verify: "python3 scripts/verify_manifest.py --strict --json",
-    captionPrompt: "Ready-to-paste prompt for Gemini — zero CLI or MCP setup needed.",
-    captionVerify: "Optional local SHA-256 parity check for maintainers (WF-01).",
+    captionSetup: "Paste into Gemini chat once — creates your private sheet without deleting mail or labeling unfamiliar senders.",
+    captionSchedule: "Paste into Gemini chat to set up both recurring Scheduled Actions using Google Workspace.",
   };
   const setQuickstartMode = (box, mode) => {
-    const nextMode = mode === "verify" ? "verify" : "prompt";
-    const cmdEl = box.querySelector("#quickstart-cmd") || document.getElementById("quickstart-cmd");
-    if (!cmdEl) return;
-    const codeEl = cmdEl.tagName === "PRE" && cmdEl.firstElementChild?.tagName === "CODE" ? cmdEl.firstElementChild : cmdEl;
-    const modeAttr = nextMode === "verify" ? "data-mode-verify" : "data-mode-prompt";
-    const capAttr = nextMode === "verify" ? "data-caption-verify" : "data-caption-prompt";
-    codeEl.textContent = cmdEl.getAttribute(modeAttr) || box.getAttribute(modeAttr) || QUICKSTART_DEFAULTS[nextMode];
+    if (!box) return;
+    const nextMode = mode === "schedule" ? "schedule" : "setup";
+    box.querySelectorAll(".quickstart-panel[data-quickstart-panel]").forEach((panel) => {
+      const match = panel.getAttribute("data-quickstart-panel") === nextMode;
+      panel.hidden = match ? false : "until-found";
+    });
     box.setAttribute("data-mode", nextMode);
     box.querySelectorAll(".quickstart-toggle-btn[data-quickstart-mode]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-quickstart-mode") === nextMode));
     });
-    const caption = box.querySelector("#quickstart-caption") || document.getElementById("quickstart-caption");
-    if (caption) caption.textContent = cmdEl.getAttribute(capAttr) || box.getAttribute(capAttr) || QUICKSTART_DEFAULTS[nextMode === "verify" ? "captionVerify" : "captionPrompt"];
-    const copyBtn = box.querySelector(".oaw-copy-btn[data-copy-target], .copy-btn[data-copy-target]");
-    if (copyBtn) resetCopyState(copyBtn);
+    const caption = box.querySelector(".quickstart-caption, #quickstart-caption");
+    if (caption) {
+      const capAttr = nextMode === "schedule" ? "data-caption-schedule" : "data-caption-setup";
+      const capDefault = nextMode === "schedule" ? QUICKSTART_DEFAULTS.captionSchedule : QUICKSTART_DEFAULTS.captionSetup;
+      caption.textContent = box.getAttribute(capAttr) || caption.getAttribute(capAttr) || capDefault;
+    }
+    box.querySelectorAll(".copy-btn, .oaw-copy-btn").forEach((btn) => resetCopyState(btn));
   };
   document.addEventListener("click", (ev) => {
     const toggle = ev.target.closest?.(".quickstart-toggle-btn[data-quickstart-mode]");
     const box = toggle?.closest(".quickstart-box");
     if (toggle && box) setQuickstartMode(box, toggle.getAttribute("data-quickstart-mode"));
+  });
+  document.addEventListener("beforematch", (ev) => {
+    const target = ev.target instanceof Element ? ev.target : null;
+    const panel = target?.closest?.(".quickstart-panel[data-quickstart-panel]");
+    const box = panel?.closest?.(".quickstart-box");
+    const mode = panel?.getAttribute("data-quickstart-panel");
+    if (box && mode) setQuickstartMode(box, mode);
   });
 
   const highlightTimers = new WeakMap();
@@ -244,9 +270,12 @@
     if (pill) handlePillScroll(pill, ev);
   });
 
+  const DEMO_THEME_LABELS = { white: "Pure White", paper: "Warm Paper", dark: "Dark", "dark-paper": "Dark Paper" };
   const syncDemoThemeLabel = (theme) => {
     const label = document.getElementById("demoThemeLabel");
-    if (label && theme) label.textContent = theme;
+    if (label && theme) {
+      label.textContent = Object.prototype.hasOwnProperty.call(DEMO_THEME_LABELS, theme) ? DEMO_THEME_LABELS[theme] : theme;
+    }
   };
   syncDemoThemeLabel(root.getAttribute("data-theme") || "white");
   window.addEventListener("oaw:theme-change", (ev) => syncDemoThemeLabel(ev.detail?.theme || root.getAttribute("data-theme")));

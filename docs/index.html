@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Built for Gemini Agent: 4 drop-in Markdown skills that organize Gmail with a private 6-tab Google Sheet Ledger, weekly Approve/Hold reports, and built-in Gmail filters—no CLI, IDE plugin, or MCP server required.">
-<title>Gmail Management Skill · Built for Gemini Agent</title>
+<meta name="description" content="Built for Gemini: four drop-in Markdown skills that organize Gmail using your private tracking Google Sheet, a weekly visual summary report, and compact built-in Gmail filters—no command line, plugin, or server required.">
+<title>Gmail Management Skill · Built for Gemini</title>
 <link rel="canonical" href="https://projects.oaworkbench.org/gemini-gmail-skill/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OAW Projects">
-<meta property="og:title" content="Gmail Management Skill · Built for Gemini Agent">
-<meta property="og:description" content="Built for Gemini Agent: 4 drop-in Markdown skills that organize Gmail with a private 6-tab Google Sheet Ledger, weekly Approve/Hold reports, and built-in Gmail filters—no CLI, IDE plugin, or MCP server required.">
+<meta property="og:title" content="Gmail Management Skill · Built for Gemini">
+<meta property="og:description" content="Built for Gemini: four drop-in Markdown skills that organize Gmail using your private tracking Google Sheet, a weekly visual summary report, and compact built-in Gmail filters—no command line, plugin, or server required.">
 <meta property="og:url" content="https://projects.oaworkbench.org/gemini-gmail-skill/">
 <link rel="icon" href="data:,">
 <script>
@@ -48,7 +48,7 @@
         <ul class="oaw-pop-list">
           <li><a class="oaw-pop-row is-active" href="./" aria-current="page">
             <span class="oaw-pop-icon-well" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.75" y="3.75" width="12.5" height="8.75" rx="1.6"/><path d="M2.25 4.75L8 8.85l5.75-4.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 1.1l.45 1.15 1.15.45-1.15.45-.45 1.15-.45-1.15-1.15-.45 1.15-.45z" fill="currentColor" stroke="none"/></svg></span>
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 drop-in Gemini skills, Quiet UI report &amp; filter shards</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 Gemini skills, weekly report &amp; built-in Gmail filters</span></span>
             <svg class="oaw-pop-check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/agy-nexus-mcp/" rel="noopener noreferrer">
@@ -161,12 +161,12 @@
   <section class="portal-hero" aria-labelledby="hero-title">
     <p class="portal-hero-kicker">OPEN AGENTIC WORKBENCH &middot; V1 RELEASE &middot; 4 GEMINI SKILLS &middot; MIT</p>
     <h1 id="hero-title" class="portal-hero-title">Calm, human-reviewed Gmail organization for Gemini</h1>
-    <p class="portal-hero-subtitle">Built for Gemini Agent: four drop-in Markdown skills connect Gmail to a private 6-tab Google Sheet Ledger for weekly Approve/Hold reports and native filters&mdash;no CLI, IDE plugin, or MCP server required.</p>
+    <p class="portal-hero-subtitle">Built for Gemini: four Markdown skills connect Gmail and Google Drive to your private tracking Google Sheet for safe daily triage, weekly Approve or Hold reports, and compact built-in Gmail filters&mdash;no command line, plugin, or server required.</p>
     <div class="hero-cmd-strip" role="group" aria-label="Jump to modular skill">
-      <button type="button" class="hero-cmd-pill is-selected" data-scroll-target="skill-email-triage" aria-pressed="true"><span class="cmd-caret" aria-hidden="true">&gt;</span><span>email triage</span><span class="cmd-cursor" aria-hidden="true">_</span></button>
-      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-inbox-hygiene" aria-pressed="false"><span class="cmd-caret" aria-hidden="true">&gt;</span><span>inbox hygiene</span><span class="cmd-cursor" aria-hidden="true">_</span></button>
-      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-weekly-report" aria-pressed="false"><span class="cmd-caret" aria-hidden="true">&gt;</span><span>weekly report</span><span class="cmd-cursor" aria-hidden="true">_</span></button>
-      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-filter-compiler" aria-pressed="false"><span class="cmd-caret" aria-hidden="true">&gt;</span><span>filter compiler</span><span class="cmd-cursor" aria-hidden="true">_</span></button>
+      <button type="button" class="hero-cmd-pill is-selected" data-scroll-target="skill-email-triage" aria-pressed="true"><span class="pill-num">1</span><span aria-hidden="true">&middot;</span><span>Daily Triage</span></button>
+      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-inbox-hygiene" aria-pressed="false"><span class="pill-num">2</span><span aria-hidden="true">&middot;</span><span>Receipts &amp; Mailing Lists</span></button>
+      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-weekly-report" aria-pressed="false"><span class="pill-num">3</span><span aria-hidden="true">&middot;</span><span>Weekly Summary</span></button>
+      <button type="button" class="hero-cmd-pill" data-scroll-target="skill-filter-compiler" aria-pressed="false"><span class="pill-num">4</span><span aria-hidden="true">&middot;</span><span>Built-In Gmail Filters</span></button>
     </div>
     <div class="hero-cta-row">
       <a class="site-btn site-btn-primary" href="./demo/">Explore Live Demo</a>
@@ -180,43 +180,66 @@
     <div class="how-steps-grid">
       <article class="how-step-item">
         <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2L13.5 5 8 8 2.5 5 8 2Z" stroke-linejoin="round"/><path d="M2.5 8L8 11l5.5-3M2.5 11L8 14l5.5-3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3 class="how-step-title">1 &mdash; Add the 4 Skills</h3>
-        <p class="how-step-desc">Drop the four Markdown files from <code>release/skills/</code> directly into Gemini. No plugin, CLI, or MCP server needed.</p>
+        <h3 class="how-step-title">1 &mdash; Add the 4 Skills to Gemini</h3>
+        <p class="how-step-desc">Upload or paste the four Markdown skill files in Gemini Skills&mdash;or use the Tab 1 prompt below with their public links.</p>
       </article>
       <article class="how-step-item">
         <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M2 6.5h12M6 6.5V13M10 6.5V13" stroke-linecap="round"/></svg></span>
-        <h3 class="how-step-title">2 &mdash; Connect Gmail &amp; Sheet</h3>
-        <p class="how-step-desc">Connect <strong>Gmail</strong> and a private <strong>6-tab Google Sheet Ledger</strong> in Drive. Mail stays inside your Google account.</p>
+        <h3 class="how-step-title">2 &mdash; Enable Google Workspace &amp; Let Gemini Create Your Sheet</h3>
+        <p class="how-step-desc">Turn on the Google Workspace connection (Gmail and Drive) in Gemini settings. On first run, Gemini creates your private tracking Google Sheet automatically so you never build spreadsheet tabs by hand.</p>
       </article>
       <article class="how-step-item">
         <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8.5" r="5.25"/><path d="M8 5.5v3l2 1.25M6 2h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3 class="how-step-title">3 &mdash; Run Two Schedules</h3>
-        <p class="how-step-desc">Turn on <strong>Nightly Observing Backfill</strong> and <strong>Weekly Read-Only Report</strong> for calm, watch-only triage.</p>
+        <h3 class="how-step-title">3 &mdash; Schedule Daily &amp; Weekly Checks in Chat</h3>
+        <p class="how-step-desc">Ask Gemini in chat to create two Scheduled Actions&mdash;there are no pre-built settings toggles to hunt for. Use the Tab 2 prompt below.</p>
       </article>
       <article class="how-step-item">
         <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2l5 2v3.8c0 3.2-2.1 5.4-5 6.2-2.9-.8-5-3-5-6.2V4l5-2Z" stroke-linejoin="round"/><path d="M5.75 8.25l1.5 1.5 3-3.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3 class="how-step-title">4 &mdash; Review &amp; Steer Weekly</h3>
-        <p class="how-step-desc">Open the weekly Canvas / HTML report, click green <strong>Approve</strong> or blue <strong>Hold</strong>, and paste your decision back in chat.</p>
+        <h3 class="how-step-title">4 &mdash; Review Weekly with Approve or Hold</h3>
+        <p class="how-step-desc">Open your weekly report in Gemini Canvas or Google Drive, check suggestions with <strong>Open in Gmail</strong> links, click green <strong>Approve</strong> or blue <strong>Hold</strong>, click <strong>Copy decisions</strong>, and paste that line back into Gemini chat.</p>
       </article>
     </div>
 
-    <div id="quickstartBox" class="quickstart-box" data-mode="prompt">
+    <div id="quickstartBox" class="quickstart-box" data-mode="setup" data-caption-setup="Paste into Gemini chat once — creates your private sheet without deleting mail or labeling unfamiliar senders." data-caption-schedule="Paste into Gemini chat to set up both recurring Scheduled Actions using Google Workspace.">
       <div class="quickstart-box-top">
         <span class="quickstart-kicker">Quickstart</span>
-        <div class="quickstart-toggle" role="group" aria-label="Quickstart mode">
-          <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="prompt" aria-pressed="true">Gemini Setup Prompt</button>
-          <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="verify" aria-pressed="false">Maintainer Checksum Verify</button>
+        <div class="quickstart-toggle" role="group" aria-label="Quickstart prompt step">
+          <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="setup" aria-pressed="true">1 &middot; Save Skills &amp; Create Sheet</button>
+          <button type="button" class="quickstart-toggle-btn" data-quickstart-mode="schedule" aria-pressed="false">2 &middot; Schedule Daily &amp; Weekly Runs</button>
         </div>
       </div>
-      <div class="copy-box">
-        <pre tabindex="0"><code id="quickstart-cmd" data-mode-prompt="Load the 4 skills from release/skills/ (nexus-email-triage.md, nexus-inbox-hygiene.md, nexus-weekly-report.md, nexus-filter-compiler.md). Connect Gmail and my private 6-tab Google Sheet Ledger (Labels, Rules, Expirations, History, Legacy_Migration, Sender_Hygiene) in Observing mode only. Never delete or unsubscribe automatically—emit proposed rows and a read-only weekly Quiet UI report for my Approve or Hold review." data-mode-verify="python3 scripts/verify_manifest.py --strict --json" data-caption-prompt="Ready-to-paste prompt for Gemini — zero CLI or MCP setup needed." data-caption-verify="Optional local SHA-256 parity check for maintainers (WF-01).">Load the 4 skills from release/skills/ (nexus-email-triage.md, nexus-inbox-hygiene.md, nexus-weekly-report.md, nexus-filter-compiler.md). Connect Gmail and my private 6-tab Google Sheet Ledger (Labels, Rules, Expirations, History, Legacy_Migration, Sender_Hygiene) in Observing mode only. Never delete or unsubscribe automatically—emit proposed rows and a read-only weekly Quiet UI report for my Approve or Hold review.</code></pre>
-        <div class="copy-actions">
-          <button type="button" class="copy-btn" data-copy-target="quickstart-cmd" aria-label="Copy quickstart snippet"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
-          <span class="copy-tip" role="status" aria-live="polite"></span>
+      <div class="quickstart-panels">
+        <div class="quickstart-panel" data-quickstart-panel="setup">
+          <div class="copy-box">
+            <pre tabindex="0"><code id="quickstart-prompt-setup">Please save these 4 custom Gmail management skills from their public Markdown files:
+1. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-email-triage.md
+2. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-inbox-hygiene.md
+3. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-weekly-report.md
+4. https://projects.oaworkbench.org/gemini-gmail-skill/release/skills/nexus-filter-compiler.md
+
+Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail Tracking Sheet in my Drive with the default 12 everyday categories and 7 action tags. Run an initial scan of the last 14 days of my inbox to suggest recurring senders in the sheet. Do not delete any emails, do not unsubscribe from anything, do not create Gmail filters, and leave unfamiliar senders completely unlabeled for my review.</code></pre>
+            <div class="copy-actions">
+              <button type="button" class="copy-btn" data-copy-target="quickstart-prompt-setup" aria-label="Copy Step 1 Gemini prompt"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
+              <span class="copy-tip" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+        <div class="quickstart-panel" data-quickstart-panel="schedule" hidden="until-found">
+          <div class="copy-box">
+            <pre tabindex="0"><code id="quickstart-prompt-schedule">Please create two recurring Scheduled Actions using my Google Workspace connection (Gmail and Google Drive) and my Gmail Tracking Sheet:
+
+1. Daily Inbox Check (runs every night): sort mail from senders I have already approved, star and return real human replies buried outside my inbox, clear Google's mistaken Important markers on pure store promotions, and log new recurring senders as suggestions in my sheet without touching them in Gmail. Never delete emails, unsubscribe, or create filters without my approval.
+
+2. Weekly Summary Report (runs once a week): generate a 100% read-only visual summary report in Gemini Canvas or Google Drive showing inbox trends, optional receipt and mailing-list checks, and my weekly review list with Open in Gmail links plus Approve and Hold buttons. Never modify any email, star, or label during this report run.</code></pre>
+            <div class="copy-actions">
+              <button type="button" class="copy-btn" data-copy-target="quickstart-prompt-schedule" aria-label="Copy Step 2 Gemini prompt"><svg class="icon-copy" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="8.5" height="8.5" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" stroke-linecap="round"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="copy-btn-label">Copy</span></button>
+              <span class="copy-tip" role="status" aria-live="polite"></span>
+            </div>
+          </div>
         </div>
       </div>
       <div class="quickstart-box-bottom">
-        <span id="quickstart-caption" class="quickstart-caption">Ready-to-paste prompt for Gemini &mdash; zero CLI or MCP setup needed.</span>
+        <span id="quickstart-caption" class="quickstart-caption">Paste into Gemini chat once &mdash; creates your private sheet without deleting mail or labeling unfamiliar senders.</span>
         <div class="quickstart-box-links"><a href="./demo/">Interactive Demo</a><a href="./docs/#gemini-setup-guide">Setup Guide</a><a href="./release/manifest.json">Release Manifest</a><a href="https://github.com/FrankXLT/gemini-gmail-skill" rel="noopener noreferrer">GitHub</a></div>
       </div>
     </div>
@@ -232,10 +255,10 @@
       <article id="skill-email-triage" class="skill-card" tabindex="-1">
         <div class="skill-card-head">
           <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5L8 8.5l5.5-4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span class="skill-meta-pill">WF-02</span>
+          <span class="skill-meta-pill">Daily</span>
         </div>
-        <h3 class="card-title">Observing Triage</h3>
-        <p class="card-body">Leaves unknown senders unlabeled while logging <code>proposed</code> rows to your 6-tab Google Sheet Ledger, rescuing human replies with <code>Auto-Starred</code>, and stripping mistaken <code>IMPORTANT</code> flags from pure promotions.</p>
+        <h3 class="card-title">Daily Inbox Check</h3>
+        <p class="card-body">Sorts mail from senders you already approved, stars and returns real human replies buried outside your inbox, and clears Google&rsquo;s mistaken yellow Important flags on pure store promotions. Leaves unfamiliar senders completely untouched and logs suggestions in your tracking sheet&mdash;never deletes mail, unsubscribes, or creates filters without approval.</p>
         <div class="skill-card-links">
           <a href="./release/skills/nexus-email-triage.md">Open skill file</a>
           <code class="skill-filename">nexus-email-triage.md</code>
@@ -244,10 +267,10 @@
       <article id="skill-inbox-hygiene" class="skill-card" tabindex="-1">
         <div class="skill-card-head">
           <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.25l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" stroke-linejoin="round"/><path d="M3 13h10" stroke-linecap="round"/></svg></span>
-          <span class="skill-meta-pill">WF-03</span>
+          <span class="skill-meta-pill">Optional</span>
         </div>
-        <h3 class="card-title">Inbox Hygiene &amp; Receipt Trials</h3>
-        <p class="card-body">Audits receipts with the 3-part <code>Paperless/Candidate</code> rubric and tracks 90-day zero-engagement promo probation with RFC 8058 safe unsubscribe gating in <code>Sender_Hygiene</code>.</p>
+        <h3 class="card-title">Receipt Spotter &amp; Mailing-List Check</h3>
+        <p class="card-body"><em>Optional extras:</em> spots real paid itemized receipts and PDF invoices (with an optional tag if you use a Paperless document archive) and flags unread store mailing lists after 90 quiet days. Never unsubscribes or trashes mail until you click Approve.</p>
         <div class="skill-card-links">
           <a href="./release/skills/nexus-inbox-hygiene.md">Open skill file</a>
           <code class="skill-filename">nexus-inbox-hygiene.md</code>
@@ -256,10 +279,10 @@
       <article id="skill-weekly-report" class="skill-card" tabindex="-1">
         <div class="skill-card-head">
           <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13V8M8 13V4.5M13 13V6.5" stroke-linecap="round"/><path d="M2 13h12" stroke-linecap="round"/></svg></span>
-          <span class="skill-meta-pill">WF-03</span>
+          <span class="skill-meta-pill">Weekly &middot; Read-Only</span>
         </div>
-        <h3 class="card-title">Weekly Canvas Report &amp; Steering Queue</h3>
-        <p class="card-body">Generates a read-only Quiet UI HTML digest with Drive No-JS parity, three stacked bar charts, Sankey and Chord views, and green <strong>Approve</strong> / blue <strong>Hold</strong> controls.</p>
+        <h3 class="card-title">Weekly Summary Report &amp; Review List</h3>
+        <p class="card-body">Creates a 100% read-only weekly visual summary report that never modifies a single email, star, or label. Opens interactively in Gemini Canvas or any browser&mdash;even inside Google Drive&rsquo;s static preview&mdash;with green <strong>Approve</strong> and blue <strong>Hold</strong> buttons.</p>
         <div class="skill-card-links">
           <a href="./release/skills/nexus-weekly-report.md">Open skill file</a>
           <code class="skill-filename">nexus-weekly-report.md</code>
@@ -269,10 +292,10 @@
       <article id="skill-filter-compiler" class="skill-card" tabindex="-1">
         <div class="skill-card-head">
           <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2.5 3.5h11L9.5 8.2v4l-3 1.3V8.2L2.5 3.5Z" stroke-linejoin="round"/></svg></span>
-          <span class="skill-meta-pill">WF-04</span>
+          <span class="skill-meta-pill">Built-In Filters</span>
         </div>
-        <h3 class="card-title">Built-In Filter Compiler</h3>
-        <p class="card-body">Backtests approved rules on 30+ days of history and packs them into single-label native Gmail filter shards within character ceilings&mdash;zero AI tokens required afterward.</p>
+        <h3 class="card-title">Compact Built-In Gmail Filters</h3>
+        <p class="card-body">Double-checks approved sender rules against past mail and bundles them into compact built-in Gmail filters so everyday mail sorts itself automatically afterward&mdash;with zero ongoing AI usage. Old-folder cleanup is an optional one-time helper only if you are retiring hundreds of nested labels.</p>
         <div class="skill-card-links">
           <a href="./release/skills/nexus-filter-compiler.md">Open skill file</a>
           <code class="skill-filename">nexus-filter-compiler.md</code>
@@ -289,8 +312,8 @@
     </div>
     <div class="privacy-callout">
       <span class="step-icon-tile" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke-linecap="round"/></svg></span>
-      <p>Every sample file in this repository&mdash;including the 12-week dataset and interactive weekly report preview&mdash;uses synthetic <code>.example</code> domains only. There are <strong>zero</strong> real email addresses, personal domains, Google Drive or Sheet IDs, mailbox counts, or auth tokens anywhere in the project.</p>
-      <p>When you run the skills in Gemini, your messages and 6-tab Google Sheet Ledger remain privately inside your own Google account; nothing is sent to a third-party server.</p>
+      <p>Every sample file in this repository&mdash;including the 12-week dataset and interactive weekly report preview&mdash;uses fictional <code>.example</code> domains only. There are <strong>zero</strong> real email addresses, personal domains, Google Drive or Sheet IDs, mailbox counts, or auth tokens anywhere in the project.</p>
+      <p>When you run the skills in Gemini, your messages and private tracking Google Sheet remain privately inside your own Google account; nothing is sent to a third-party server.</p>
     </div>
   </section>
 
@@ -298,7 +321,7 @@
     <div class="section-header">
       <span class="section-kicker">Key Files &amp; Architecture</span>
       <h2 id="resources-heading" class="section-title">Everyday Guides &amp; Technical Reference</h2>
-      <p class="section-lead">Start with the everyday guides on the left; developers and maintainers can audit the contracts on the right.</p>
+      <p class="section-lead">Start with the everyday guides on the left; developers and maintainers can review the technical files on the right.</p>
     </div>
     <div class="resources-grid">
       <article class="resource-card">
@@ -306,19 +329,15 @@
         <div class="resource-list">
           <div class="resource-item">
             <a href="./demo/">Interactive Demo</a>
-            <span class="card-body">Live 4-theme weekly Quiet UI report preview with synthetic <code>.example</code> data.</span>
+            <span class="card-body">Live 4-theme weekly visual summary report preview with fictional <code>.example</code> senders.</span>
           </div>
           <div class="resource-item">
             <a href="./docs/">Docs &amp; Setup Hub</a>
-            <span class="card-body">Step-by-step Gemini Agent setup, 6-tab ledger guide, and everyday definitions glossary.</span>
+            <span class="card-body">Four-step Gemini setup, tracking sheet guide, and everyday definitions glossary.</span>
           </div>
           <div class="resource-item">
             <a href="./release/examples/example-report-v1.0.0.html">Standalone Sample Report</a>
-            <span class="card-body">Self-contained Drive-compatible HTML report file (<code>example-report-v1.0.0.html</code>).</span>
-          </div>
-          <div class="resource-item">
-            <a href="./WORKFLOWS.md">Operational Workflows (WF-01..WF-04)</a>
-            <span class="card-body">End-to-end schedules, observing triage, weekly review, and filter compilation.</span>
+            <span class="card-body">Self-contained HTML report you can open in any browser or Google Drive.</span>
           </div>
         </div>
       </article>
@@ -326,24 +345,28 @@
         <h3 class="card-title">Developer &amp; Release Reference</h3>
         <div class="resource-list">
           <div class="resource-item">
-            <a href="./release/manifest.json">v1.0.0 Inventory &amp; SHA-256</a>
-            <span class="card-body">Official release bundle manifest and checksums verified by WF-01.</span>
+            <a href="./release/manifest.json">Release Inventory &amp; Checksums</a>
+            <span class="card-body">Official file list, versions, and checksums for verifying unmodified downloads.</span>
           </div>
           <div class="resource-item">
-            <a href="./release/schemas/nexus-weekly-report.schema.json">Draft 2020-12 Schema</a>
-            <span class="card-body">JSON Schema contract for weekly digest payloads and steering actions.</span>
+            <a href="./release/schemas/nexus-weekly-report.schema.json">Report Data Format</a>
+            <span class="card-body">Formal data structure used to keep weekly summary reports consistent.</span>
           </div>
           <div class="resource-item">
-            <a href="./release/examples/sample-data.json">Synthetic 12-Week JSON</a>
-            <span class="card-body">Depersonalized 12-week fixture dataset using <code>.example</code> domains only.</span>
+            <a href="./release/examples/sample-data.json">Sample 12-Week Data File</a>
+            <span class="card-body">Fictional 12-week dataset using <code>.example</code> domains only.</span>
           </div>
           <div class="resource-item">
-            <a href="./architecture/ARCHITECTURE.md">6-Tab Ledger &amp; Ceilings</a>
-            <span class="card-body">Flat label taxonomy, safety ceilings, and single-label shard design.</span>
+            <a href="./architecture/ARCHITECTURE.md">System Design &amp; Tab Layout</a>
+            <span class="card-body">Spreadsheet columns, label colors, and safety limits for developers.</span>
           </div>
           <div class="resource-item">
-            <a href="./llms.txt">AI Agent Index</a>
-            <span class="card-body">Machine-readable repository map (<code>llms.txt</code>) for LLM agents.</span>
+            <a href="./WORKFLOWS.md">Step-by-Step Workflow Details</a>
+            <span class="card-body">Maintainer walkthrough covering setup checks, daily runs, weekly reports, and built-in filters.</span>
+          </div>
+          <div class="resource-item">
+            <a href="./llms.txt">AI Assistant Index</a>
+            <span class="card-body">Concise repository directory (<code>llms.txt</code>) for AI tools and crawlers.</span>
           </div>
         </div>
       </article>

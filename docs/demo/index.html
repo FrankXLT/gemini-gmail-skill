@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="description" content="Interactive preview of the Quiet UI v3.3 Weekly Throughput &amp; Steering Report built on a 100% synthetic 12-week .example dataset.">
-<title>Gmail Management Skill · Report Preview</title>
+<meta name="description" content="Interactive preview of the weekly visual summary report populated with fictional .example sample senders and Approve or Hold review buttons.">
+<title>Gmail Management Skill · Interactive Demo</title>
 <link rel="canonical" href="https://projects.oaworkbench.org/gemini-gmail-skill/demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OAW Projects">
-<meta property="og:title" content="Gmail Management Skill · Report Preview">
-<meta property="og:description" content="Interactive preview of the Quiet UI v3.3 Weekly Throughput &amp; Steering Report built on a 100% synthetic 12-week .example dataset.">
+<meta property="og:title" content="Gmail Management Skill · Interactive Demo">
+<meta property="og:description" content="Interactive preview of the weekly visual summary report populated with fictional .example sample senders and Approve or Hold review buttons.">
 <meta property="og:url" content="https://projects.oaworkbench.org/gemini-gmail-skill/demo/">
 <link rel="icon" href="data:,">
 <script>
@@ -48,7 +48,7 @@
         <ul class="oaw-pop-list">
           <li><a class="oaw-pop-row is-active" href="../">
             <span class="oaw-pop-icon-well" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.75" y="3.75" width="12.5" height="8.75" rx="1.6"/><path d="M2.25 4.75L8 8.85l5.75-4.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.6 1.1l.45 1.15 1.15.45-1.15.45-.45 1.15-.45-1.15-1.15-.45 1.15-.45z" fill="currentColor" stroke="none"/></svg></span>
-            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 drop-in Gemini skills, Quiet UI report &amp; filter shards</span></span>
+            <span class="oaw-pop-row-body"><span class="oaw-pop-row-title">Gmail Management Skill</span><span class="oaw-pop-row-sub">4 Gemini skills, weekly report &amp; built-in Gmail filters</span></span>
             <svg class="oaw-pop-check" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a></li>
           <li><a class="oaw-pop-row" href="https://projects.oaworkbench.org/agy-nexus-mcp/" rel="noopener noreferrer">
@@ -153,18 +153,19 @@
 <main id="main" class="site-container">
   <noscript>
     <div class="nojs-banner" role="region" aria-label="No-JavaScript report fallback">
-      <span><strong>JavaScript is off.</strong> Browse <a href="../">Overview</a> · <a href="../docs/">Docs</a>, or open the self-contained Quiet UI report directly (Drive No-JS radio tabs work without JS):</span>
+      <span><strong>JavaScript is off.</strong> Browse <a href="../">Overview</a> &middot; <a href="../docs/">Docs</a>, or open the standalone sample report directly (tabs still work inside Google Drive&rsquo;s static preview):</span>
       <a class="site-btn site-btn-primary" href="../release/examples/example-report-v1.0.0.html">Open Standalone Report &#8599;</a>
     </div>
   </noscript>
   <section class="demo-toolbar" aria-labelledby="preview-title">
     <div class="demo-toolbar-left">
       <div class="demo-toolbar-meta">
-        <span class="demo-badge">Fictional .example data only</span>
-        <span class="portal-hero-kicker">QUIET UI v3.3 &middot; 12-WEEK SAMPLE</span>
+        <span class="demo-badge">Fictional .example senders only</span>
+        <span class="portal-hero-kicker">12-WEEK SAMPLE REPORT</span>
       </div>
-      <h1 id="preview-title" class="demo-toolbar-title">Interactive Weekly Report Preview</h1>
-      <p class="card-body">Test 3 aligned stacked bar charts, Sankey &amp; Chord views, Drive No-JS parity, and green Approve / blue Hold buttons.</p>
+      <h1 id="preview-title" class="demo-toolbar-title">Interactive Weekly Summary Report</h1>
+      <p class="card-body">Explore 12 weeks of inbox trends, flow charts, and green Approve / blue Hold buttons in the weekly review list (shown as the Steering Queue section at the bottom). Works interactively in any browser and inside Google Drive&rsquo;s static preview.</p>
+      <p class="demo-note">Note: <strong>Nexus-Lite</strong> in the sample report header is the template name populated with fictional sample senders.</p>
     </div>
     <div class="demo-toolbar-actions">
       <div class="demo-theme-group" role="group" aria-label="Shell color theme">
@@ -181,10 +182,10 @@
   </section>
   <section class="site-section" aria-label="Embedded weekly report preview">
     <div class="report-frame-shell">
-      <iframe id="reportFrame" class="report-iframe" title="Quiet UI Weekly Throughput Report Preview" src="../release/examples/example-report-v1.0.0.html" loading="eager"></iframe>
+      <iframe id="reportFrame" class="report-iframe" title="Weekly Summary Report Sample Preview" src="../release/examples/example-report-v1.0.0.html" loading="eager"></iframe>
       <div id="reportEmptyState" class="empty-state-card" hidden>
         <h2>Embedded report preview unavailable</h2>
-        <p>Inline frame rendering was blocked or empty preview mode was selected. Open the standalone report directly or inspect the underlying synthetic JSON contract.</p>
+        <p>Inline frame rendering was blocked or empty preview mode was selected. Open the standalone report directly or inspect the underlying fictional sample data file.</p>
         <div class="hero-cta-row">
           <a class="site-btn site-btn-primary" href="../release/examples/example-report-v1.0.0.html" target="_blank" rel="noopener noreferrer">Open Standalone Report &#8599;</a>
           <a class="site-btn site-btn-secondary" href="../release/examples/sample-data.json">Inspect Sample JSON</a>
