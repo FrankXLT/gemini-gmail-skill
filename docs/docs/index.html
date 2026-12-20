@@ -192,11 +192,11 @@
       </div>
     </noscript>
     <header class="docs-hero">
-      <p class="section-kicker">Documentation &middot; Gmail Management Skill &middot; v1.1.0</p>
+      <p class="section-kicker">Documentation &middot; Gmail Management Skill &middot; v1.1.1</p>
       <h1 class="section-title">Gemini Setup Guide &amp; Everyday Docs</h1>
       <p class="section-lead">Built for Gemini: four drop-in Markdown skills&mdash;no command line, plugin, or server required. Turn on Google Workspace, let Gemini create your private tracking Google Sheet automatically, and stay in charge with a weekly Approve or Hold review.</p>
       <div class="docs-meta-line">
-        <span class="docs-chip">v1.1.0</span>
+        <span class="docs-chip">v1.1.1</span>
         <span class="docs-chip">6 chapters</span>
         <span class="docs-chip">4 Gemini skills</span>
         <span class="docs-chip">MIT</span>
@@ -422,7 +422,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
       </div>
     </section>
 
-    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms ledger tier a tier b cfg-cursor rfc 8058 shards quiet ui drive no-js sankey chord trifecta draft 2020-12 json schema wf-01 wf-02 wf-03 wf-04 receipts statements">
+    <section id="reference-index" class="doc-chapter" tabindex="-1" data-keywords="parity checksum verify_manifest skills architecture workflows schema sample-data example-report manifest llms ledger tier a tier b cfg-cursor rfc 8058 shards quiet ui hybrid v3.5.1 3.5.1-hybrid-quiet-trifecta drive no-js sankey chord trifecta draft 2020-12 json schema wf-01 wf-02 wf-03 wf-04 receipts statements build_sample_report">
       <header class="docs-chapter-header">
         <span class="docs-chapter-kicker">06 &middot; Maintainer &amp; Technical Reference</span>
         <h2 class="docs-chapter-title">Maintainer &amp; Technical Reference</h2>
@@ -440,24 +440,24 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
         <ul>
           <li><strong>6-Tab Google Sheet Ledger:</strong> <code>Labels</code>, <code>Rules</code> (holds <code>CFG-CURSOR</code>), <code>Expirations</code>, <code>History</code>, <code>Legacy_Migration</code> (<code>protected_do_not_delete</code> / <code>ready_to_delete_apps_script</code>), and <code>Sender_Hygiene</code> (<code>summary_only</code>, <code>exempt_engaged</code>, <code>eligible_unsub_trash</code>, <code>eligible_trash_no_click</code>).</li>
           <li><strong>Taxonomy, Hygiene &amp; Filter Shard Limits:</strong> Orthogonal flat taxonomy (12 flat Tier B categories + 9 Tier A utility labels including <code>Orders</code>, <code>Receipts</code> <code>#a46a21</code>/<code>#ffffff</code>, <code>Statements</code> <code>#434343</code>/<code>#ffffff</code>, and <code>Auto-Starred</code>), orthogonal 3-part <code>Paperless/Candidate</code> rubric (<code>filename:pdf</code>; document type vs. ingestion trial flag), <code>orders_count</code> checking both <code>Orders</code> and <code>Receipts</code>, <code>CATEGORY_PROMOTIONS</code> <code>-is:starred</code> false-positive cleanup, <code>RFC 8058</code> <code>AUTOMATIC</code> gating, <code>older_than:30d</code> backtest across <code>in:anywhere</code>, and bin-packed single-label filter shards (<code>&lt;= 1,350</code> chars OR-grouped; <code>~500&ndash;700</code> chars target, <code>&lt; 850</code> hard ceiling) with separate subject-gated pill patterns.</li>
-          <li><strong>Weekly Report Contract:</strong> Quiet UI v3.3 HTML with Drive No-JS radio parity, embedded <code>&lt;script type="application/json" id="nexus-report-data"&gt;</code>, Draft 2020-12 JSON Schema (<code>1.0.0</code>), 3 aligned stacked bar charts, Trifecta Sankey &amp; 3-sector Chord visualizations (9 Tier A pills in <code>chord.pills</code>), synthetic <code>.example</code> fixtures, and WF-01 SHA-256 manifest verification.</li>
+          <li><strong>Weekly Report Contract:</strong> Hybrid v3.5.1 HTML (<code>schema_version: 3.5.1-hybrid-quiet-trifecta</code>, payload <code>version: 1.0.0</code> backward compat) with single-source JSON hydration (<code>&lt;script type="application/json" id="nexus-report-data"&gt;</code>), Draft 2020-12 JSON Schema, Quiet UI 12-variable palette, single-row toolbar (<code>12w</code>/<code>30d</code>/<code>7d</code> horizons + 6 tab pills, no layout switcher row), 6-card operational KPI strip, 3 aligned 12-week stacked bar charts with 28 unified <code>.nx-leg-pill</code> pills (<code>6 + 12 + 10</code>, including <code>Receipts</code> <code>#a46a21</code>/<code>#ffffff</code> and <code>Statements</code> <code>#434343</code>/<code>#ffffff</code>), 4-column Sankey (<code>8px</code> caps, right-aligned col-3 labels), 3-sector Trifecta Radial Chord (proportional closed-polygon ribbons, outer brackets, elbow leaders, 8 visible Tier A pills + <code>IMPORTANT</code> + <code>STARRED</code> in <code>chord.pills</code> / <code>signal_series</code>, with <code>Auto-Starred</code> hidden provenance in <code>labels</code> rolled into <code>STARRED</code>), SSR 3-row Steering Queue nested table (<code>Approve</code>/<code>Move</code>/<code>Hold</code> toggles, live counters, <code>Copy Reply</code> + <code>Cleaned</code> split-tab strip), <code>html.no-js</code> Drive parity, synthetic <code>.example</code> fixtures, deterministic <code>scripts/build_sample_report.py --check</code>, and WF-01 SHA-256 manifest verification.</li>
         </ul>
       </div>
       <div class="docs-prose"><h3>4 Modular Gemini Skills</h3></div>
       <ul class="docs-ref-list">
         <li><a href="../release/skills/nexus-email-triage.md">nexus-email-triage.md</a><span>WF-02 observing triage, 12 flat Tier B categories + 9 Tier A utility labels (<code>Orders</code>/<code>Receipts</code>/<code>Statements</code> split), <code>Auto-Starred</code> rescue, and tab retention gates.</span></li>
         <li><a href="../release/skills/nexus-inbox-hygiene.md">nexus-inbox-hygiene.md</a><span>WF-03 3-part <code>Paperless/Candidate</code> receipt rubric (orthogonal to <code>Receipts</code>/<code>Statements</code>) and 90-day promo probation with <code>Orders</code>+<code>Receipts</code> zero-engagement and RFC 8058 gating.</span></li>
-        <li><a href="../release/skills/nexus-weekly-report.md">nexus-weekly-report.md</a><span>WF-03 read-only Quiet UI Weekly Report generator with Drive No-JS parity, 9 Tier A <code>chord.pills</code> hex parity, and Steering Queue.</span></li>
+        <li><a href="../release/skills/nexus-weekly-report.md">nexus-weekly-report.md</a><span>WF-03 read-only Hybrid v3.5.1 Weekly Report generator (<code>schema_version: 3.5.1-hybrid-quiet-trifecta</code>, payload <code>version: 1.0.0</code>) with single-source JSON hydration, Quiet UI 12-variable palette, single-row toolbar (<code>12w</code>/<code>30d</code>/<code>7d</code> + 6 tab pills), 6-card KPI strip, 3 stacked bar charts with 28 <code>.nx-leg-pill</code> pills (<code>6 + 12 + 10</code> incl. <code>Receipts</code>/<code>Statements</code>), 4-column Sankey, 3-sector Trifecta Radial Chord (8 visible Tier A pills + <code>IMPORTANT</code> + <code>STARRED</code> in <code>chord.pills</code> with hex parity, <code>Auto-Starred</code> hidden provenance in <code>labels</code> rolled into <code>STARRED</code>), SSR 3-row Steering Queue (<code>Approve</code>/<code>Move</code>/<code>Hold</code>, live counters, <code>Copy Reply</code>, <code>Cleaned</code> strip), and <code>html.no-js</code> Drive parity.</span></li>
         <li><a href="../release/skills/nexus-filter-compiler.md">nexus-filter-compiler.md</a><span>WF-04 <code>older_than:30d</code> backtesting, separate <code>Orders</code>/<code>Receipts</code>/<code>Statements</code> subject pills, and bin-packed native Gmail filter shards (<code>&lt;= 1,350</code> chars).</span></li>
       </ul>
       <div class="docs-prose"><h3>Background Architecture, Schema &amp; Release Files</h3></div>
       <ul class="docs-ref-list">
         <li><a href="../architecture/ARCHITECTURE.md">architecture/ARCHITECTURE.md</a><span>System overview, 6-tab Google Sheet Ledger schema, orthogonal taxonomy, and safety ceilings.</span></li>
         <li><a href="../WORKFLOWS.md">WORKFLOWS.md</a><span>Operational WF-01 through WF-04 specifications, glossary, and pre-release parity gates.</span></li>
-        <li><a href="../release/schemas/nexus-weekly-report.schema.json">release/schemas/nexus-weekly-report.schema.json</a><span>Draft 2020-12 JSON Schema (<code>1.0.0</code>) for weekly report payloads.</span></li>
-        <li><a href="../release/examples/sample-data.json">release/examples/sample-data.json</a><span>100% synthetic 12-week dataset using fictional <code>.example</code> domains only.</span></li>
-        <li><a href="../release/examples/example-report-v1.0.0.html">release/examples/example-report-v1.0.0.html</a><span>Standalone Quiet UI sample report rendered from synthetic <code>.example</code> data.</span></li>
-        <li><a href="../release/manifest.json">release/manifest.json</a><span>Official v1.1.0 inventory, byte lengths, and SHA-256 checksums (WF-01).</span></li>
+        <li><a href="../release/schemas/nexus-weekly-report.schema.json">release/schemas/nexus-weekly-report.schema.json</a><span>Draft 2020-12 JSON Schema (<code>schema_version: 3.5.1-hybrid-quiet-trifecta</code>, payload <code>version: 1.0.0</code> backward compat) for weekly report payloads.</span></li>
+        <li><a href="../release/examples/sample-data.json">release/examples/sample-data.json</a><span>100% synthetic Hybrid v3.5.1 12-week dataset (12 Tier B categories, 9 Tier A utility pills incl. <code>Orders</code>/<code>Receipts</code>/<code>Statements</code>, 3-row <code>Approve</code>/<code>Move</code>/<code>Hold</code> Steering Queue) using fictional <code>.example</code> domains only.</span></li>
+        <li><a href="../release/examples/example-report-v1.0.0.html">release/examples/example-report-v1.0.0.html</a><span>Standalone Hybrid v3.5.1 sample report deterministically built from synthetic <code>.example</code> data (verified via <code>scripts/build_sample_report.py --check</code>) with <code>html.no-js</code> Drive parity.</span></li>
+        <li><a href="../release/manifest.json">release/manifest.json</a><span>Official v1.1.1 inventory, byte lengths, and SHA-256 checksums (WF-01).</span></li>
         <li><a href="../llms.txt">llms.txt</a><span>Machine-readable repository and documentation index for AI crawlers and agents.</span></li>
       </ul>
     </section>
@@ -481,7 +481,7 @@ Then use Google Workspace (Gmail and Google Drive) to create a new private Gmail
 </dialog>
 <footer class="oaw-site-footer">
   <div class="oaw-footer-inner">
-    <span>Gmail Management Skill &middot; v1.1.0 &middot; MIT Open Source</span>
+    <span>Gmail Management Skill &middot; v1.1.1 &middot; MIT Open Source</span>
     <nav class="oaw-footer-links" aria-label="Footer navigation">
       <a href="../">Overview</a>
       <a href="../demo/">Demo</a>

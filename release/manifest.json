@@ -1,9 +1,9 @@
 {
   "name": "Gmail Management Skill for Gemini",
   "slug": "gemini-gmail-skill",
-  "version": "1.1.0",
-  "schema_version": "1.0.0",
-  "release_date": "2026-12-19",
+  "version": "1.1.1",
+  "schema_version": "3.5.1-hybrid-quiet-trifecta",
+  "release_date": "2026-12-20",
   "license": "MIT",
   "repository_target": "https://github.com/FrankXLT/gemini-gmail-skill (Pages: https://projects.oaworkbench.org/gemini-gmail-skill/)",
   "files": [
@@ -37,38 +37,38 @@
     {
       "path": "skills/nexus-weekly-report.md",
       "type": "skill",
-      "version": "1.1.0",
-      "release_date": "2026-12-19",
-      "sha256": "861536997a41ebdd2dba6d3b4fc36865c13bcadb40edbfdd60c919a763625c8b",
-      "bytes": 3037,
-      "description": "Dual-mode Quiet UI weekly report generator (Canvas + Drive No-JS parity), 9 Tier A chord.pills hex parity (including Receipts/Statements), and JSON data contract."
+      "version": "1.1.1",
+      "release_date": "2026-12-20",
+      "sha256": "aad9372a2ff2abbe328eac4c7e6fd6f0612fa87e6e156c14797681981a22ef30",
+      "bytes": 5571,
+      "description": "Hybrid v3.5.1 Quiet UI weekly report generator (single-source JSON hydration, Drive html.no-js parity), 6 KPI cards, 28 .nx-leg-pill legend pills (9 Tier A hex parity incl. Receipts/Statements), 4-col Sankey, 3-sector Trifecta Chord, and 3-row Approve/Move/Hold Steering Queue with Copy Reply."
     },
     {
       "path": "schemas/nexus-weekly-report.schema.json",
       "type": "schema",
       "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "dbf790874166873406a08273bec40131d828c2d2d9474ae6dab0328e532968f2",
-      "bytes": 13039,
-      "description": "JSON Schema (Draft 2020-12) for the v3.3 Trifecta Quiet UI Weekly Throughput & Steering Report."
+      "release_date": "2026-12-20",
+      "sha256": "5bdbad07e6b069aebfb1dabd9a313411df538d71f0d62a110280a816f6aa12b0",
+      "bytes": 16022,
+      "description": "JSON Schema (Draft 2020-12) for the Hybrid v3.5.1 Quiet UI Weekly Outcomes & Steering Report (schema_version 3.5.1-hybrid-quiet-trifecta, payload version 1.0.0 compat)."
     },
     {
       "path": "examples/sample-data.json",
       "type": "sample_data",
       "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "e25982eab794382b78bb9da6b749d673fed5ad11d44c4a43ecdf50c38a61ed52",
-      "bytes": 95299,
-      "description": "100% anonymized synthetic 12-week dataset using fictional .example domains."
+      "release_date": "2026-12-20",
+      "sha256": "2624c05d686587cc64f3f5b427808fe4850b99c2bfa66d7182c805164703a7e9",
+      "bytes": 133075,
+      "description": "100% anonymized synthetic 12-week Hybrid v3.5.1 dataset (Sep 27\u2013Dec 19, 2026) using fictional .example domains, all 12 Tier B domains, all 10 Axis 3 signals (incl. Receipts/Statements), 3 Steering Queue rows, and 4 cleaned split-tab rows."
     },
     {
       "path": "examples/example-report-v1.0.0.html",
       "type": "example_report",
       "version": "1.0.0",
-      "release_date": "2026-12-18",
-      "sha256": "c44e2290653a2c05cf3db5facc834c24a298784efbad8fd32200a4f0d7e25e29",
-      "bytes": 422484,
-      "description": "Pre-hydrated standalone Quiet UI v3.3 example report with UTF-8 title, Drive No-JS parity, 3 stacked bar charts, Sankey, 3-sector Chord, and green Approve / blue Hold buttons."
+      "release_date": "2026-12-20",
+      "sha256": "3272f17000c0aac78000822bc0386a5cd9c0dabcdcce3fe102c7beba40f06502",
+      "bytes": 1246344,
+      "description": "Pre-hydrated standalone Hybrid v3.5.1 Quiet UI sample report with literal UTF-8 title, zero external CDNs, single-row toolbar, 6 KPI cards, 3 aligned 12w stacked bar charts (28 .nx-leg-pill pills), 4-col Sankey, 3-sector Chord, 3-row Approve/Move/Hold Steering Queue with Copy Reply, and html.no-js Drive parity."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "version": "1",
   "project": "gemini-gmail-skill",
   "projectTitle": "Gmail Management Skill",
-  "release": "1.1.0",
+  "release": "1.1.1",
   "items": [
     {
       "id": "gmail-skill-overview",
@@ -22,7 +22,7 @@
         "built for gemini",
         "human-in-the-loop",
         "overview",
-        "v1.1.0"
+        "v1.1.1"
       ]
     },
     {
@@ -453,7 +453,7 @@
     },
     {
       "id": "release-manifest-sha256",
-      "title": "Release v1.1.0 Manifest & SHA-256 Parity",
+      "title": "Release v1.1.1 Manifest & SHA-256 Parity",
       "summary": "Authoritative release/manifest.json inventory tracking byte sizes and SHA-256 checksums across skills/, schemas/, and examples/ for verify_manifest.py.",
       "section": "Release",
       "scope": "projects",

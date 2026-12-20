@@ -5,6 +5,25 @@ All notable changes to `gemini-gmail-skill` (**Gmail Management Skill for Gemini
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-20
+
+> Wave 6 (`v1.1.1`, Schema `3.5.1-hybrid-quiet-trifecta` / payload `version: "1.0.0"` backward-compatible) — Aligns the weekly report skill, sample dataset, standalone HTML report, schema, docs, and manifest to Hybrid v3.5.1 parity with a modular reproducible Python builder and CI/Pages workflow hardening.
+
+### Added
+- **Modular Stdlib Report Builder (`scripts/report_builder/` & `scripts/build_sample_report.py`):** Cohesive zero-dependency modules (`__init__.py`, `sample_data_gen.py`, `styles.py`, `charts_svg.py`, `client_js.py`, all `<= 500L`) plus `python3 scripts/build_sample_report.py --check` reproducibility verification.
+- **Hybrid Report Test Suite (`tests/test_hybrid_report.py`):** 13 new tests (`43/43` total suite) verifying JSON↔SSR parity, literal UTF-8 `<title>`, Quiet UI 12-variable palette, single-row toolbar, 28 `.nx-leg-pill` pills, `html.no-js` scoping, per-tab Sankey conservation, parenthesized Gmail `OR` queries, zero `aria-selected` on `<label>`, `node --check` on extracted inline JS, and `.example`-only domains.
+
+### Changed
+- **Hybrid v3.5.1 Weekly Report Parity (`release/`):**
+  - Single-source `#nexus-report-data` JSON hydration matching SSR header/KPI/count output, literal UTF-8 `·` and `&` in `<title>`, and zero external `<link>`/CDN dependencies (`data:,` favicon only).
+  - Single-row toolbar (6 tab pills + `12w`/`30d`/`7d` horizon toggles, zero layout switcher row), `GMAIL QUERY` bar with `Copy query` (`document.execCommand('copy')` iframe fallback), and 6-card operational KPI strip (`7-Day Volume`, `Filter Hit Rate`, `Gray-Zone Review`, `Protected Signals`, `Split-Tab Threads`, `Unread Backlog`).
+  - 3 aligned 12-week stacked bar charts (`Sep 27–Oct 3` through `Dec 13–19`, normalized baseline footnote) with 28 unified `.nx-leg-pill` pills (`6` Axis 1 + `12` Axis 2 + `10` Axis 3 signals including `Orders`, `Receipts`, `Statements`, `IMPORTANT`, and `STARRED`, with `Auto-Starred` tracked as hidden `LABEL_HIDE` provenance in `labels`).
+  - 4-column bar-cap Sankey (`SOURCE` → `AXIS 1` → `AXIS 2` → `AXIS 3`) with bottom-pinned tail nodes, white label halos, wide hitboxes, upstream/downstream highlight, and strict per-tab flow conservation across all 5 tabs and `ALL`.
+  - 3-sector Trifecta Radial Chord with proportional closed-polygon ribbons sorted to eliminate same-arc crossings (`0` across all 6 tabs), outer concentric brackets, and collision-free horizontal elbow leader lines.
+  - SSR pre-hydrated 3-row mobile-safe nested Steering Queue table with live counter pills (`Approved`, `Move`, `Hold`, `Pending`), Green `Approve` / Neutral `Move` / Blue `Hold` toggles (`aria-pressed`), `Open in Gmail ↗`, `Copy Reply` builder (with empty-selection guard and `execCommand` fallback), `Cleaned` split-tab strip, and `html.no-js` Drive previewer parity.
+- **CI & Pages Workflow Upgrade (`c31f37e`):** Dropped tag trigger from GitHub Pages deployment so Pages publishes solely from `main` and bumped GitHub Actions versions (PRs #1–#5).
+- **Manifest, Skill & Docs (`v1.1.1`):** Bumped `release/manifest.json` top-level version and `skills/nexus-weekly-report.md` to `1.1.1` (`2026-12-20`, `schema_version: "3.5.1-hybrid-quiet-trifecta"`, keeping the 3 untouched Wave 5 skills at `1.1.0` and recomputing `7/7` strict SHA-256 digests). Removed stale `v1.0.0` `Receipts`/`Statements` disclaimer from `docs/demo/index.html` and synced docs/portal references (`docs/docs/index.html` Ch. 06, `docs/WORKFLOWS.md`, `architecture/`, `docs/llms.txt`, `docs/search-index.json`, `README.md`, `AGENTS.md`, `CONTRIBUTING.md`).
+
 ## [1.1.0] - 2026-12-19
 
 > Wave 5 (`v1.1.0`, Schema `1.0.0` backward-compatible) — Expands Tier A utility labels from 7 to 9 (adding `Receipts` and `Statements`), normalizes manifest naming to `Gmail Management Skill for Gemini`, and keeps `release/manifest.json` SHA-256 parity at `7/7`.

@@ -2,10 +2,10 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://frankxlt.github.io/gemini-gmail-skill/release/schemas/nexus-weekly-report.schema.json",
   "title": "GeminiGmailSkillWeeklyReportPayload",
-  "description": "Decoupled JSON data contract for the v3.3 Trifecta Quiet UI Weekly Throughput & Steering Report.",
+  "description": "Decoupled JSON data contract for the v3.5.1-hybrid-quiet-trifecta Quiet UI Weekly Outcomes & Steering Report.",
   "version": "1.0.0",
-  "schema_version": "1.0.0",
-  "release_date": "2026-12-18",
+  "schema_version": "3.5.1-hybrid-quiet-trifecta",
+  "release_date": "2026-12-20",
   "license": "MIT",
   "upstream_slug": "gemini-gmail-skill",
   "type": "object",
@@ -30,7 +30,11 @@
     },
     "schema_version": {
       "type": "string",
-      "description": "Semver schema identifier (e.g. 1.0.0)."
+      "description": "Schema identifier (e.g. 3.5.1-hybrid-quiet-trifecta or 1.0.0)."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
     },
     "report_meta": {
       "type": "object",
@@ -69,6 +73,91 @@
         "active_labels": {
           "type": "integer",
           "minimum": 0
+        },
+        "gray_zone_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "axis_legend_footnote": {
+          "type": "string"
+        }
+      }
+    },
+    "kpi_posture": {
+      "type": "object",
+      "properties": {
+        "volume_7d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "filter_hit_rate_active_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "filter_hit_rate_projected_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "gray_zone_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gray_zone_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "protected_signals_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "protected_starred_7d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "protected_important_7d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "split_tab_review_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "split_tab_cleaned_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unread_backlog_14d": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "axis1_series": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "color",
+          "stroke",
+          "qterm"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "stroke": {
+            "type": "string"
+          },
+          "qterm": {
+            "type": "string"
+          }
         }
       }
     },
@@ -212,6 +301,9 @@
           "has_full_census": {
             "type": "boolean"
           },
+          "is_normalized_baseline": {
+            "type": "boolean"
+          },
           "uncat_total": {
             "type": "integer",
             "minimum": 0
@@ -295,6 +387,9 @@
           "stroke": {
             "type": "string"
           },
+          "text_color": {
+            "type": "string"
+          },
           "qterm": {
             "type": "string"
           }
@@ -320,6 +415,9 @@
             "type": "string"
           },
           "group": {
+            "type": "string"
+          },
+          "visibility": {
             "type": "string"
           },
           "bg": {
@@ -557,6 +655,9 @@
               "type": "string"
             }
           },
+          "action_type": {
+            "type": "string"
+          },
           "proposed_primary": {
             "type": "string"
           },
@@ -583,6 +684,40 @@
             "items": {
               "type": "string"
             }
+          }
+        }
+      }
+    },
+    "split_tab_cleaned": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sender",
+          "domain",
+          "label",
+          "signal",
+          "tab",
+          "gmail_query"
+        ],
+        "properties": {
+          "sender": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "signal": {
+            "type": "string"
+          },
+          "tab": {
+            "type": "string"
+          },
+          "gmail_query": {
+            "type": "string"
           }
         }
       }

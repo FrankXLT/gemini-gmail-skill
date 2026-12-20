@@ -1,6 +1,6 @@
-# Architecture — Gmail Management Skill for Gemini (`v1.1.0`)
+# Architecture — Gmail Management Skill for Gemini (`v1.1.1`)
 
-**Release:** `v1.1.0` · **Report Schema:** `1.0.0` · **Date:** `2026-12-19` · **Slug:** `gemini-gmail-skill`
+**Release:** `v1.1.1` · **Report Schema:** `3.5.1-hybrid-quiet-trifecta` (payload `version: 1.0.0`) · **Date:** `2026-12-20` · **Slug:** `gemini-gmail-skill`
 
 ## 1. System Overview & Component Interaction
 
@@ -11,11 +11,11 @@ The system connects four modular Gemini skills ([`release/skills/*.md`](../relea
    - Unwraps `Fwd:` messages, rescues genuine human replies on non-inbox threads (`Auto-Starred`), strips false-positive `IMPORTANT` strictly on pure `Promotions` (`-is:starred`), and logs newly spotted recurring senders as `proposed` in `Rules`.
    - Paginates every page of `in:inbox newer_than:14d has:nouserlabels` to monitor unmapped drift.
 2. **Weekly Report Schedule** ([`release/skills/nexus-weekly-report.md`](../release/skills/nexus-weekly-report.md), strictly read-only):
-   - Builds the decoupled JSON payload matching [`release/schemas/nexus-weekly-report.schema.json`](../release/schemas/nexus-weekly-report.schema.json) (`v1.0.0`).
-   - Renders the self-contained Quiet UI HTML report with SSR pre-hydration + pure-CSS Drive No-JS radio tab parity.
-   - Surfaces unknown senders and hygiene trials in the **Steering Queue**.
-3. **Human Approval Gate (Approve / Hold)**:
-   - User reviews the Steering Queue and clicks **Approve** (green) or **Hold** (blue), producing a copy-ready decision string.
+   - Builds the single-source JSON payload (`schema_version: 3.5.1-hybrid-quiet-trifecta`, backward-compatible payload `version: 1.0.0`) matching [`release/schemas/nexus-weekly-report.schema.json`](../release/schemas/nexus-weekly-report.schema.json).
+   - Renders the self-contained Hybrid v3.5.1 Quiet UI HTML report (zero external dependencies) with SSR pre-hydration across all 6 `[data-tab-pane]` panels, `html.no-js`-scoped Drive radio parity, 6-card operational KPI strip, 3 time-domain stacked bar charts with 28 `.nx-leg-pill` pills, 4-column Sankey, and 3-sector Trifecta Radial Chord.
+   - Surfaces unknown senders, hygiene trials, and split-tab threads in the SSR pre-hydrated 3-row **Steering Queue** and compact **Cleaned** split-tab strip.
+3. **Human Approval Gate (Approve / Move / Hold)**:
+   - User reviews the Steering Queue and toggles **Approve** (green), **Move** (neutral), or **Hold** (blue), updating live counters (`Approved`, `Move`, `Hold`, `Pending`) and generating a copy-ready decision block via **Copy Reply**.
 4. **Filter Compilation** ([`release/skills/nexus-filter-compiler.md`](../release/skills/nexus-filter-compiler.md)):
    - Backtests approved rules on `older_than:30d`, splits mixed-stream senders, bin-packs single-label shards (`<= 1,350` chars), emits a dry-run preview, and creates native Gmail filters sequentially (1 per wave), recording filter IDs back in `Rules`.
 5. **Apps Script Bulk Cleanup**:
@@ -32,13 +32,14 @@ The system connects four modular Gemini skills ([`release/skills/*.md`](../relea
 | `Legacy_Migration` | `batch_id`, `labelId`, `name`, `threads_total_active`, `messages_total_active`, `target_nexus_mapping`, `status` | Tracks legacy retirements (`ready_to_delete_apps_script` -> `deleted_apps_script`) while locking `protected_do_not_delete` hooks. |
 | `Sender_Hygiene` | `record_id`, `workflow`, `merchant_or_brand`, `sender_pattern`, `first_seen`, `last_seen`, `promo_count`, `orders_count`, `replies_count`, `opened_count`, `starred_count`, `legit_brand`, `unsub_method`, `receipt_tier_or_probation_status`, `evidence_notes` | Tracks `receipt_trial` (`candidate_pdf`, `candidate_itemized_html`, `summary_only`, `excluded_shipping_or_preorder`) and `promo_probation` (`monitoring`, `exempt_engaged`, `eligible_unsub_trash`, `eligible_trash_no_click`, `approved_active`). |
 
-## 3. The Approve-and-Hold Workflow
+## 3. The Approve-Move-Hold Workflow
 
-Every item awaiting judgment enters the weekly report's **Steering Queue**:
+Every item awaiting judgment enters the weekly report's SSR pre-hydrated 3-row **Steering Queue** (with a compact **Cleaned** split-tab strip rendered underneath for already-remediated threads):
 
-- **Approve** (green pill `#ecfdf5` / `#065f46`, active `#059669`): Marks the item approved in the copy-ready decision bar. Approved routing proposals graduate from `proposed` -> `approved` in `Rules` and compile into native Gmail filter shards (`compiled`). Approved hygiene trials graduate to `Paperless/Candidate` tagging, `Unsubscribe + Trash` (RFC 8058 `AUTOMATIC` legitimate brands only), or silent filter-to-Trash (`eligible_trash_no_click`).
-- **Hold** (blue pill `#eff6ff` / `#1e40af`, active `#2563eb`): Leaves the item cleanly queued without creating filters, tagging, or unsubscribing. Ideal when observing seasonal senders or low-volume contacts.
-- **Action Context & Verification**: Every row displays the target action (`Route to ...`, `Unsubscribe + Trash`, `Route to Trash (No Click)`, or `Split-Tab`) alongside an **Open in Gmail** link so users can inspect matching threads directly before deciding.
+- **Approve** (green pill `#ecfdf5` / `#065f46`, active `#059669`, `aria-pressed`): Marks the item approved in live counters and the **Copy Reply** builder. Approved routing proposals graduate from `proposed` -> `approved` in `Rules` and compile into native Gmail filter shards (`compiled`). Approved hygiene trials graduate to `Paperless/Candidate` tagging, `Unsubscribe + Trash` (RFC 8058 `AUTOMATIC` legitimate brands only), or silent filter-to-Trash (`eligible_trash_no_click`).
+- **Move** (neutral pill `#f3f4f6` / `#374151`, active `#475569`, `aria-pressed`): Requests reassignment to an alternate macro label, action tag, or Gmail category tab before filter compilation.
+- **Hold** (blue pill `#eff6ff` / `#1e40af`, active `#2563eb`, `aria-pressed`): Leaves the item cleanly queued without creating filters, tagging, or unsubscribing. Ideal when observing seasonal senders or low-volume contacts.
+- **Action Context & Verification**: Every row displays the target action (`Route to ...`, `Unsubscribe + Trash`, `Route to Trash (No Click)`, or `Split-Tab`) alongside an **Open in Gmail ↗** link so users can inspect matching threads directly before clicking **Copy Reply** (with `document.execCommand('copy')` iframe fallback).
 
 ## 4. Core Functionalities & Safeguards
 

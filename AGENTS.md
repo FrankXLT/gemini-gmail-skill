@@ -8,7 +8,7 @@ This guide helps AI coding and runtime agents (Gemini, Antigravity, and compatib
 
 Use **`release/`** as the canonical, self-contained distribution directory for runtime skill loading and validation:
 
-- [`release/manifest.json`](release/manifest.json) — Authoritative `v1.1.0` inventory, schema version (`1.0.0`), and SHA-256 checksums.
+- [`release/manifest.json`](release/manifest.json) — Authoritative `v1.1.1` inventory, schema version (`3.5.1-hybrid-quiet-trifecta` / payload `1.0.0`), and SHA-256 checksums.
 - [`release/skills/*.md`](release/skills/) — Core skill definitions:
   - `release/skills/nexus-email-triage.md` (Observing-mode triage, `Auto-Starred` rescue, lifecycle sweeps)
   - `release/skills/nexus-inbox-hygiene.md` (`Paperless/Candidate` 3-part rubric, 90-day promo probation & RFC 8058 gate)

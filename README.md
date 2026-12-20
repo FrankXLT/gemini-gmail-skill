@@ -1,7 +1,7 @@
 # Gmail Management Skill for Gemini (`gemini-gmail-skill`)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-v1.1.0-brightgreen.svg)](release/manifest.json)
+[![Version](https://img.shields.io/badge/Version-v1.1.1-brightgreen.svg)](release/manifest.json)
 [![Built for Gemini](https://img.shields.io/badge/Built%20for-Gemini-4285F4.svg)](#get-started-in-gemini-four-steps)
 [![Live Hub](https://img.shields.io/badge/Live%20Hub-OAW%20Projects-0ea5e9.svg)](https://projects.oaworkbench.org/gemini-gmail-skill/)
 [![OAW Projects](https://img.shields.io/badge/OAW-Projects-6366f1.svg)](https://projects.oaworkbench.org/)
@@ -74,7 +74,7 @@ Everything needed to load the skills or inspect the sample output lives inside *
 - [`release/examples/example-report-v1.0.0.html`](release/examples/example-report-v1.0.0.html) — Standalone interactive sample report that opens in any modern browser or Google Drive's static preview.
 - [`release/examples/sample-data.json`](release/examples/sample-data.json) — Fictional 12-week example data file using `.example` domains only.
 - [`release/schemas/nexus-weekly-report.schema.json`](release/schemas/nexus-weekly-report.schema.json) — Report data format file defining the weekly summary payload structure.
-- [`release/manifest.json`](release/manifest.json) — Official `v1.1.0` release manifest with file inventory and SHA-256 checksums.
+- [`release/manifest.json`](release/manifest.json) — Official `v1.1.1` release manifest with file inventory and SHA-256 checksums.
 
 <details>
 <summary><strong>Optional: Verify Checksums Locally (Maintainers &amp; Developers)</strong></summary>
